@@ -147,11 +147,12 @@ public final class MainActivity extends Activity {
                 serverDown = true;                          // no server: straight from the inverter
                 return json(inverter.json());
             }
-            if ("/api/day".equals(path) || "/api/days".equals(path)) {
+            if ("/api/day".equals(path) || "/api/days".equals(path) || "/api/billing".equals(path)) {
                 String body = server.isEmpty() ? null : fetch(full, 4000);
                 if (body != null) { serverDown = false; return json(body); }
                 serverDown = true;
                 if ("/api/days".equals(path)) return json("{\"offline\":true,\"first\":0,\"days\":[]}");
+                if ("/api/billing".equals(path)) return json("{\"offline\":true,\"days\":0,\"import_kwh\":0,\"slots\":[]}");
                 Calendar c = Calendar.getInstance();
                 int nowMin = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE);
                 String today = String.format("%04d-%02d-%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1,
@@ -175,15 +176,22 @@ public final class MainActivity extends Activity {
     /** /api/config/save?inverter_ip=&transport=&server=&capacity_kwh=&charge_limit=&sun_mode=&sunrise=&sunset= */
     private void save(Uri u) {
         SharedPreferences.Editor e = prefs.edit();
-        for (String k : new String[] { "inverter_ip", "transport", "server", "sun_mode", "sunrise", "sunset", "lat", "lon" }) {
+        for (String k : new String[] { "inverter_ip", "transport", "server", "sun_mode", "sunrise", "sunset", "lat", "lon", "bill_cur", "bill_tou" }) {
             String v = u.getQueryParameter(k);
             if (v != null) e.putString(k, v.trim());
         }
-        for (String k : new String[] { "capacity_kwh", "charge_limit" }) {
+        for (String k : new String[] { "capacity_kwh", "charge_limit", "bill_rate" }) {
             String v = u.getQueryParameter(k);
             try { if (v != null) e.putFloat(k, Float.parseFloat(v)); } catch (NumberFormatException ignored) { }
         }
-        e.putBoolean("configured", true).apply();
+        String bd = u.getQueryParameter("bill_day");
+        if (bd != null) {
+            try { int d = Integer.parseInt(bd.trim()); e.putInt("bill_day", (d >= 1 && d <= 31) ? d : 0); } catch (NumberFormatException ignored) { }
+        }
+        String bt = u.getQueryParameter("bill_tou_on");
+        if (bt != null) e.putBoolean("bill_tou_on", "1".equals(bt.trim()) || "true".equalsIgnoreCase(bt.trim()));
+        if (u.getQueryParameter("bill_only") == null) e.putBoolean("configured", true);
+        e.apply();
         serverDown = false;
         applyConfig();
     }
@@ -191,11 +199,14 @@ public final class MainActivity extends Activity {
     private String configJson() {
         return String.format(Locale.US,
             "{\"app\":true,\"configured\":%s,\"inverter_ip\":%s,\"transport\":%s,\"server\":%s,"
-            + "\"capacity_kwh\":%.1f,\"charge_limit\":%.0f,\"sun_mode\":%s,\"sunrise\":%s,\"sunset\":%s,\"lat\":%s,\"lon\":%s,\"version\":%s}",
+            + "\"capacity_kwh\":%.1f,\"charge_limit\":%.0f,\"sun_mode\":%s,\"sunrise\":%s,\"sunset\":%s,\"lat\":%s,\"lon\":%s,\"version\":%s,"
+            + "\"bill_day\":%d,\"bill_cur\":%s,\"bill_rate\":%.2f,\"bill_tou_on\":%s,\"bill_tou\":%s}",
             prefs.getBoolean("configured", false), q(prefs.getString("inverter_ip", "")), q(prefs.getString("transport", "tcp")),
             q(server()), prefs.getFloat("capacity_kwh", 0), prefs.getFloat("charge_limit", 100),
             q(prefs.getString("sun_mode", "auto")), q(prefs.getString("sunrise", "06:00")), q(prefs.getString("sunset", "18:00")),
-            num(prefs.getString("lat", "")), num(prefs.getString("lon", "")), q(versionName()));
+            num(prefs.getString("lat", "")), num(prefs.getString("lon", "")), q(versionName()),
+            prefs.getInt("bill_day", 0), q(prefs.getString("bill_cur", "Rs")), prefs.getFloat("bill_rate", 0),
+            prefs.getBoolean("bill_tou_on", false), q(prefs.getString("bill_tou", "")));
     }
 
     private String versionName() {

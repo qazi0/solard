@@ -121,25 +121,34 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
 
 /* energy balance (NOW page) */
 .bal-head{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline}
-.bal-head b{margin-left:auto;font-size:3.1vh;font-weight:600;color:#e3e6ea}
-.bal{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:1.8vh}
-.bal .k{width:64px;font-size:2.3vh;font-weight:600;letter-spacing:1.5px;color:#80858f}
-.bar{-webkit-flex:1;flex:1;height:3vh;border-radius:7px;background:#23262d;overflow:hidden;display:-webkit-flex;display:flex}
+.bal-head b{margin-left:auto;font-size:3vh;font-weight:600;color:#e3e6ea}
+.bal{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:1.3vh}
+.bal .k{width:64px;font-size:2.1vh;font-weight:600;letter-spacing:1.5px;color:#80858f}
+.bar{-webkit-flex:1;flex:1;height:2.6vh;border-radius:7px;background:#23262d;overflow:hidden;display:-webkit-flex;display:flex}
 .bar i{display:block;height:100%;-webkit-transition:width .8s;transition:width .8s}
-.legend{display:-webkit-flex;display:flex;margin:1vh 0 0 64px}
-.legend div{margin-right:4.2vh;white-space:nowrap}
+.legend{display:-webkit-flex;display:flex;margin:.8vh 0 0 64px}
+.legend div{margin-right:4vh;white-space:nowrap}
 .legend b small{font-size:.5em;font-weight:500;color:#a3a8b1;margin-left:5px}
-.legend b{font-size:3.8vh;font-weight:600}
-.legend span{display:block;font-size:2.1vh;color:#a3a8b1;margin-top:2px}
+.legend b{font-size:3.4vh;font-weight:600}
+.legend span{display:block;font-size:1.95vh;color:#a3a8b1;margin-top:1px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.bill-strip{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;-webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:1.35vh;padding-top:.95vh;border-top:1px solid #262a32;font-size:1.95vh;color:#a3a8b1;line-height:1.3;cursor:pointer}
+.bill-strip:hover .bv{color:#ffffff}
+.bill-strip .bk{font-size:1.65vh;font-weight:600;letter-spacing:1.2px;color:#80858f;white-space:nowrap;margin-right:10px}
+.bill-strip .bv{color:#c4c8cf;font-weight:500;white-space:nowrap}
+.bill-strip .bv strong{font-weight:600;color:#ffc94d}
+.bill-strip .bv em{font-style:normal;font-weight:600;color:#9cbdf7}
+.bill-strip .bv .bch{color:#6f7683;margin-left:5px}
+.bill-strip .bset{color:#7d828c;font-size:1.85vh}
 
 /* scene text (SVG) */
 .lbl{font-size:14px;font-weight:600;letter-spacing:1.8px;fill:#8b919c;text-anchor:middle}
 .val{font-size:30px;font-weight:500;fill:#ffffff;text-anchor:middle}
-.sv{font-size:34px;font-weight:600;fill:#ffffff}
-.su{font-size:16px;font-weight:500;fill:#9ba0aa}
-.sp{font-size:20px;font-weight:600;fill:#3ddc84}
-.sl{font-size:17px;fill:#9ba0aa}
+.sv{font-size:40px;font-weight:600;fill:#ffffff}
+.su{font-size:18px;font-weight:500;fill:#9ba0aa}
+.sp{font-size:23px;font-weight:600;fill:#3ddc84}
+.sl{font-size:18px;fill:#9ba0aa}
 .breathe{-webkit-animation:breathe 1.6s ease-in-out infinite;animation:breathe 1.6s ease-in-out infinite}
 .filling{-webkit-animation:filling 1.8s ease-in-out infinite;animation:filling 1.8s ease-in-out infinite}
 .blink{-webkit-animation:blink 1s steps(2,start) infinite;animation:blink 1s steps(2,start) infinite}
@@ -299,6 +308,47 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
 .ud-sub-act{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;margin-top:10px}
 .ud-link,.ud-no{font-size:13.5px;font-weight:500;color:#9ba0aa;padding:8px 12px;border-radius:10px;text-decoration:none;cursor:pointer;border:2px solid transparent}
 .ud-link:hover,.ud-no:hover{color:#f3f4f6;background:#1d212b}
+/* billing cycle modal & tariff rows */
+#billdlg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:96;background:rgba(7,9,13,.82);display:none;-webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;padding:20px;opacity:0;-webkit-transition:opacity .22s ease;transition:opacity .22s ease}
+#billdlg.open{opacity:1}
+#billdlg .bd-card{background:#15181f;border:1px solid #282d38;border-radius:24px;padding:22px 24px 20px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  box-shadow:0 24px 64px rgba(0,0,0,.68);-webkit-transform:scale(.94) translateY(10px);transform:scale(.94) translateY(10px);
+  -webkit-transition:-webkit-transform .24s cubic-bezier(.16,1,.3,1);transition:transform .24s cubic-bezier(.16,1,.3,1)}
+#billdlg.open .bd-card{-webkit-transform:scale(1) translateY(0);transform:scale(1) translateY(0)}
+.bd-sum{margin-top:14px;background:#0e1015;border:1px solid #20242d;border-radius:14px;padding:13px 16px}
+.bd-top{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.bd-top .bd-big{font-size:26px;font-weight:600;color:#ffc94d;letter-spacing:-.4px}
+.bd-top .bd-u{font-size:15px;font-weight:500;color:#9cbdf7}
+.bd-sub{font-size:12.5px;color:#8b909a;margin-top:3px}
+.bd-tiers{margin-top:10px;padding-top:9px;border-top:1px solid #1e222b;font-size:12.5px;color:#a3a8b1}
+.bd-tier{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;margin:3px 0}
+.bd-tier b{font-weight:500;color:#e3e6ea}
+.bd-form{margin-top:14px}
+.bd-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:10px 0;border-top:1px solid #20242d}
+.bd-row:first-child{border-top:0;padding-top:2px}
+.bd-row .bd-l{-webkit-flex:1;flex:1;padding-right:12px;min-width:0}
+.bd-row .bd-l b{display:block;font-size:14.5px;font-weight:500;color:#f3f4f6}
+.bd-row .bd-l span{display:block;font-size:12px;color:#8b909a;margin-top:2px}
+.bd-pills{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.bd-pill{padding:5px 10px;border-radius:8px;background:#0e1015;border:1px solid #262a34;color:#9ba0aa;font-size:13px;font-weight:500;margin-left:5px;cursor:pointer}
+.bd-pill:first-child{margin-left:0}
+.bd-pill.on{background:#262b36;border-color:#ffb13b;color:#ffc94d}
+.bd-cur-in{width:54px;background:#0e1015;border:1px solid #262a34;border-radius:8px;color:#f3f4f6;font:inherit;font-size:13px;font-weight:500;padding:5px 7px;text-align:center;margin-left:6px;outline:none}
+.tou-box{background:#0e1015;border:1px solid #20242d;border-radius:12px;padding:10px 12px;margin-top:8px;width:100%}
+.tou-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:8px}
+.tou-row:first-child{margin-top:0}
+.tou-row input[type=time]{background:#15181f;border:1px solid #282d38;border-radius:8px;color:#f3f4f6;color-scheme:dark;font:inherit;font-size:12.5px;padding:5px 7px;width:120px;outline:none}
+.tou-row input[type=number]{background:#15181f;border:1px solid #282d38;border-radius:8px;color:#f3f4f6;font:inherit;font-size:13px;font-weight:500;padding:5px 7px;width:68px;text-align:right;outline:none}
+.tou-row .tou-sep{margin:0 6px;color:#6c717b;font-size:12px}
+.tou-row .tou-u{margin-left:5px;color:#8b909a;font-size:11.5px}
+.tou-row .tou-del{margin-left:auto;width:26px;height:26px;border-radius:13px;background:#1e222b;color:#a3a8b1;text-align:center;line-height:25px;font-size:16px;cursor:pointer;-webkit-flex:none;flex:none}
+.tou-row .tou-del:hover{background:#342126;color:#ff6b5e}
+.tou-add{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:500;color:#ffc94d;cursor:pointer;padding:4px 8px;border-radius:7px;background:rgba(255,177,59,.1)}
+.tou-add:hover{background:rgba(255,177,59,.18)}
+.bd-btns{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:14px}
+.bd-btns .ud-pri{-webkit-flex:1;flex:1}
+.bd-btns .ud-no{margin-left:10px;padding:12px 16px}
 #about .card2,#capdlg .card2{background:#16181d;border-radius:22px;padding:28px 30px 20px;width:320px;max-width:86%;text-align:center}
 #about .lg{width:72px;height:72px;border-radius:18px;background:#0f1115;margin:0 auto}
 #about h3,#capdlg h3{font-size:24px;font-weight:600;margin-top:14px}
@@ -502,12 +552,22 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
   #upddlg .ud-card{padding:18px 16px 16px;border-radius:18px}
   .ud-tw h3{font-size:17px} .ud-notes{padding:11px 13px;font-size:12.5px;max-height:42vh}
   .ud-pri{padding:12px 14px;font-size:14.5px} .ud-link,.ud-no{font-size:12.5px;padding:7px 9px}
+  #billdlg{padding:12px}
+  #billdlg .bd-card{padding:18px 14px 16px;border-radius:18px}
+  .bd-top .bd-big{font-size:22px} .bd-row{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .bd-pills{margin-top:8px}
+  .tou-row{padding-bottom:8px;border-bottom:1px solid #1b1f28}
+  .tou-row:last-of-type{padding-bottom:0;border-bottom:0}
+  .tou-row input[type=time]{width:116px;font-size:12px} .tou-row input[type=number]{width:68px;font-size:12.5px;margin-top:6px}
+  .tou-row .tou-sep{margin:0 5px} .tou-row .tou-u,.tou-row .tou-del{margin-top:6px}
+  .bill-strip{margin-top:14px;padding-top:11px;font-size:13.5px}
+  .bill-strip .bk{font-size:11.5px} .bill-strip .bset{font-size:13px}
   #day-power{height:190px !important}
   #day-soc{height:96px !important}
   #hist-bars{height:240px !important}
   .empty{font-size:13px;padding:0 16px}
   .ax{font-size:10px}
-  .scene .sv{font-size:36px} .scene .su{font-size:17px} .scene .sl{font-size:18px}
+  .scene .sv{font-size:46px} .scene .su{font-size:21px} .scene .sp{font-size:26px} .scene .sl{font-size:20px}
   .note{display:block;margin:2px 0 0;width:100%;font-size:11px;white-space:normal}
   .found{padding:10px 10px 10px 14px;margin-bottom:10px;-webkit-flex-wrap:wrap;flex-wrap:wrap} .found b{font-size:14.5px} .found span{font-size:12px}
   .found .go{padding:8px 14px;font-size:13.5px} .found .no{font-size:13px;padding:8px 8px}
@@ -739,14 +799,14 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
             <path d="M325 476 V520"/>
             <path d="M688 478 V520"/>
           </g>
-          <text x="383" y="126" class="sv"><tspan id="v-solar">–</tspan><tspan id="u-solar" class="su"></tspan></text>
-          <text x="383" y="148" class="sl">Solar</text>
-          <text x="80"  y="548" class="sv"><tspan id="v-grid">–</tspan><tspan id="u-grid" class="su"></tspan></text>
-          <text x="80"  y="573" class="sl" id="l-grid">Grid</text>
-          <text x="335" y="548" class="sv"><tspan id="v-home">–</tspan><tspan id="u-home" class="su"></tspan></text>
-          <text x="335" y="573" class="sl">Loads</text>
-          <text x="678" y="548" class="sv" text-anchor="end"><tspan id="v-bat">–</tspan><tspan id="u-bat" class="su"></tspan><tspan id="v-batpct" class="sp"></tspan></text>
-          <text x="678" y="573" class="sl" text-anchor="end" id="l-bat">Battery</text>
+          <text x="383" y="124" class="sv"><tspan id="v-solar">–</tspan><tspan id="u-solar" class="su"></tspan></text>
+          <text x="383" y="149" class="sl">Solar</text>
+          <text x="80"  y="550" class="sv"><tspan id="v-grid">–</tspan><tspan id="u-grid" class="su"></tspan></text>
+          <text x="80"  y="578" class="sl" id="l-grid">Grid</text>
+          <text x="335" y="550" class="sv"><tspan id="v-home">–</tspan><tspan id="u-home" class="su"></tspan></text>
+          <text x="335" y="578" class="sl">Loads</text>
+          <text x="678" y="550" class="sv" text-anchor="end"><tspan id="v-bat">–</tspan><tspan id="u-bat" class="su"></tspan><tspan id="v-batpct" class="sp"></tspan></text>
+          <text x="678" y="578" class="sl" text-anchor="end" id="l-bat">Battery</text>
         </svg>
         <span class="pill" id="pill">Connecting…</span>
         <span class="load-pill" id="load-pill"><span class="ldot" id="ld-light"><i></i>Light</span><span class="lsep"></span><span class="ldot" id="ld-heavy"><i></i>Heavy</span></span>
@@ -767,8 +827,9 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
           <div class="bal-head"><span class="cap">TODAY'S ENERGY</span><b id="bal-total"></b></div>
           <div class="bal"><span class="k">IN</span><div class="bar" id="bar-in"></div></div>
           <div class="legend" id="leg-in"></div>
-          <div class="bal" style="margin-top:12px"><span class="k">OUT</span><div class="bar" id="bar-out"></div></div>
+          <div class="bal" style="margin-top:8px"><span class="k">OUT</span><div class="bar" id="bar-out"></div></div>
           <div class="legend" id="leg-out"></div>
+          <div class="bill-strip" id="bill-strip" title="Configure billing cycle &amp; tariff"></div>
         </div>
       </div>
     </div>
@@ -837,6 +898,20 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
         <a class="ud-link" id="upd-gh" href="#">View Release on GitHub</a>
         <span class="ud-no" id="upd-no">Not Now</span>
       </div>
+    </div>
+  </div></div>
+
+  <!-- ================= BILLING CYCLE MODAL ================= -->
+  <div id="billdlg"><div class="bd-card">
+    <div class="bm-hd">
+      <div class="bm-t"><h3>Monthly Billing Cycle</h3><span class="bm-sub" id="bd-sub"></span></div>
+      <span class="bm-x" id="bd-x" title="Close">&times;</span>
+    </div>
+    <div class="bd-sum" id="bd-sum" style="display:none"></div>
+    <div class="bd-form" id="bd-form"></div>
+    <div class="bd-btns">
+      <span class="ud-pri" id="bd-save">Save Billing Settings</span>
+      <span class="ud-no" id="bd-cancel">Cancel</span>
     </div>
   </div></div>
 
@@ -2084,6 +2159,7 @@ function renderDetails(d){
     : '<div class="st"><span>STATUS</span><b class="off">Grid Off</b></div>' + imp;
   $('d-gridline').innerHTML = 'Mode <em>' + tc(g.mode_label || (g.up ? 'Connected to grid' : 'Not connected to grid')) + '</em>' +
     (g.buy_active && g.buy_since_ts > 0 ? ' · Bought <em>' + (g.buy_kwh || 0).toFixed(1) + ' ' + (Math.abs((g.buy_kwh || 0) - 1) < 0.05 ? 'unit' : 'units') + ' since ' + clock12(new Date(g.buy_since_ts)) + '</em>' : '') +
+    billDetailNote() +
     (g.up ? '' : ' · House Running On Battery / Solar');
   var Q = [['pv', 'SOLAR'], ['load', 'HOUSE'], ['charge', 'BATTERY IN'], ['discharge', 'BATTERY OUT'], ['import', 'GRID IMPORT']];
   var c = t.counter || {}, measured = t.basis === 'measured';
@@ -2228,6 +2304,8 @@ function openSetup(){
   SU = { inv: [], srv: [''], sel: -1, srvI: 0, manual: '', cap: CFG.capacity_kwh > 0 ? CFG.capacity_kwh : 0,
          lat: LAT, lon: LON,
          lim: CFG.charge_limit > 0 ? CFG.charge_limit : 100, sun: CFG.sun_mode || 'auto', rise: hm(CFG.sunrise || '06:00'), set: hm(CFG.sunset || '18:00'),
+         billDay: CFG.bill_day > 0 ? CFG.bill_day : 0, billCur: CFG.bill_cur || 'Rs', billRate: CFG.bill_rate > 0 ? CFG.bill_rate : 0,
+         billTouOn: !!CFG.bill_tou_on, billTou: parseTou(CFG.bill_tou),
          status: '', msg: '' };
   if (CFG.inverter_ip) { SU.inv.push({ ip: CFG.inverter_ip, transport: CFG.transport, name: '', current: true, ok: true }); SU.sel = 0; }
   if (CFG.server) { SU.srv.push(CFG.server); SU.srvI = 1; }
@@ -2266,6 +2344,8 @@ function suItems(){
   it.push({ k: 'sun' });
   if (SU.sun === 'auto') it.push({ k: 'lat' }, { k: 'lon' });
   if (SU.sun === 'manual') it.push({ k: 'rise' }, { k: 'set' });
+  it.push({ k: 'bday' });
+  if (SU.billDay > 0) it.push({ k: 'bcur' }, { k: 'brate' }, { k: 'btou' });
   it.push({ k: 'save' }, { k: 'search' });
   if (CFG.configured) it.push({ k: 'close' });
   it.push({ k: 'about' });
@@ -2326,6 +2406,24 @@ function drawSetup(){
     h += row('<span class="su-t"><b>Sunset</b></span><span class="su-num"><input id="su-set" type="time" value="' + hhmm(SU.set) + '"></span>');
   }
   h += '</div>';
+  /* billing cycle */
+  h += '<div class="su-sec">BILLING CYCLE</div><div class="su-card">';
+  var bSub = SU.billDay > 0 ? billCycleSub(SU.billDay) : 'Off · Set day of month to track monthly units &amp; estimated bill';
+  h += row('<span class="su-t"><b>Bill Generation Day</b><span>' + bSub + '</span></span>' +
+           '<span class="su-num"><input id="su-bday" type="number" inputmode="numeric" min="0" max="31" placeholder="Off" value="' + (SU.billDay > 0 ? SU.billDay : '') + '"><small>day</small></span>');
+  if (SU.billDay > 0) {
+    var curPills = ['Rs', '$', '€', '£'].map(function(c){
+      return '<span class="bd-pill' + (SU.billCur === c ? ' on' : '') + '" data-bcur="' + c + '">' + c + '</span>';
+    }).join('');
+    h += row('<span class="su-t"><b>Currency</b><span>Used for estimated bill display</span></span>' +
+             '<span class="bd-pills">' + curPills + '<input id="su-bcur" class="bd-cur-in" maxlength="8" value="' + escHtml(SU.billCur) + '"></span>');
+    h += row('<span class="su-t"><b>' + (SU.billTouOn ? 'Base / Off-Peak Rate' : 'Price Per Unit') + '</b><span>Cost per kWh imported from grid</span></span>' +
+             '<span class="su-num"><input id="su-brate" type="number" inputmode="decimal" step="0.1" min="0" placeholder="0" value="' + (SU.billRate > 0 ? SU.billRate : '') + '"><small>' + escHtml(SU.billCur) + '</small></span>');
+    h += row('<span class="su-t"><b>Tariff Mode</b><span>' + (SU.billTouOn ? 'Custom rates for peak time windows (advanced)' : 'Single flat rate for all hours') + '</span></span>' +
+             '<span class="su-seg"><span' + (!SU.billTouOn ? ' class="on"' : '') + ' data-tou="0">Flat</span><span' + (SU.billTouOn ? ' class="on"' : '') + ' data-tou="1">Time-of-Use</span></span>' +
+             (SU.billTouOn ? renderTouEditor('su', SU.billTou, SU.billCur) : ''), ' col');
+  }
+  h += '</div>';
   /* buttons */
   h += '<div class="su-foot"><div class="su-msg">' + SU.msg + '</div>';
   h += '<div class="su-btn pri' + (n === suFocus ? ' focus' : '') + '" data-n="' + (n++) + '">' + (CFG.configured ? 'Save' : 'Save And Start') + '</div>';
@@ -2341,6 +2439,14 @@ function drawSetup(){
                      $('su-lon').oninput = function(){ var v = parseFloat(this.value); if (!isNaN(v)) SU.lon = Math.max(-180, Math.min(180, v)); }; }
   if ($('su-rise')) { $('su-rise').onchange = function(){ if (this.value) SU.rise = hm(this.value); };
                       $('su-set').onchange = function(){ if (this.value) SU.set = hm(this.value); }; }
+  if ($('su-bday')) $('su-bday').onchange = function(){
+    var v = parseInt(this.value, 10);
+    SU.billDay = (!isNaN(v) && v >= 1 && v <= 31) ? v : 0;
+    drawSetup();
+  };
+  if ($('su-bcur')) $('su-bcur').oninput = function(){ SU.billCur = this.value.trim() || 'Rs'; };
+  if ($('su-brate')) $('su-brate').oninput = function(){ var v = parseFloat(this.value); SU.billRate = (!isNaN(v) && v >= 0) ? v : 0; };
+  bindTouEditor('su', SU.billTou, function(){ drawSetup(); });
   var f = document.querySelector('#setup .focus'); if (f && f.scrollIntoViewIfNeeded) f.scrollIntoViewIfNeeded(false);
 }
 /* OK / tap on a row; d = -1 / +1 for ◀ ▶ or the − + buttons */
@@ -2360,6 +2466,14 @@ function suAct(it, d){
   }
   else if (k === 'rise') { if (!d) { $('su-rise').focus(); $('su-rise').click(); return; } SU.rise = (SU.rise + d * 5 + 1440) % 1440; }
   else if (k === 'set') { if (!d) { $('su-set').focus(); $('su-set').click(); return; } SU.set = (SU.set + d * 5 + 1440) % 1440; }
+  else if (k === 'bday') { if (!d) { $('su-bday').focus(); return; } SU.billDay = (SU.billDay + d + 32) % 32; }
+  else if (k === 'bcur') { if (!d) { if ($('su-bcur')) $('su-bcur').focus(); return; }
+    var cs = ['Rs', '$', '€', '£'], ci = cs.indexOf(SU.billCur); SU.billCur = cs[(ci + d + cs.length) % cs.length]; }
+  else if (k === 'brate') { if (!d) { if ($('su-brate')) $('su-brate').focus(); return; } SU.billRate = Math.max(0, Math.round((SU.billRate + d) * 10) / 10); }
+  else if (k === 'btou') {
+    SU.billTouOn = d ? (d > 0) : !SU.billTouOn;
+    if (SU.billTouOn && !SU.billTou.length) SU.billTou.push({ f: '18:00', t: '22:00', r: SU.billRate > 0 ? Math.round(SU.billRate * 1.25) : 0 });
+  }
   else if (!d) { suButton(k); return; }
   drawSetup();
 }
@@ -2379,8 +2493,11 @@ function suButton(b){
     var q = 'inverter_ip=' + encodeURIComponent(ip) + '&transport=' + transport + '&server=' + encodeURIComponent(SU.srv[SU.srvI] || '') +
             '&capacity_kwh=' + SU.cap + '&charge_limit=' + (suNeedLimit() ? SU.lim : 0) + '&sun_mode=' + SU.sun +
             '&lat=' + SU.lat.toFixed(4) + '&lon=' + SU.lon.toFixed(4) +
-            '&sunrise=' + pad(Math.floor(SU.rise / 60)) + ':' + pad(SU.rise % 60) + '&sunset=' + pad(Math.floor(SU.set / 60)) + ':' + pad(SU.set % 60);
-    get('/api/config/save?' + q, function(e, r){ if (!e && r) CFG = r; applyLocation(); closeSetup(); showGear(); applyPages(); setRow('tabs'); tick(); show(page); });
+            '&sunrise=' + pad(Math.floor(SU.rise / 60)) + ':' + pad(SU.rise % 60) + '&sunset=' + pad(Math.floor(SU.set / 60)) + ':' + pad(SU.set % 60) +
+            '&bill_day=' + (SU.billDay || 0) + '&bill_cur=' + encodeURIComponent(SU.billCur || 'Rs') +
+            '&bill_rate=' + (SU.billRate || 0) + '&bill_tou_on=' + (SU.billTouOn ? 1 : 0) +
+            '&bill_tou=' + encodeURIComponent(serializeTou(SU.billTou));
+    get('/api/config/save?' + q, function(e, r){ if (!e && r) CFG = r; applyLocation(); loadBilling(); closeSetup(); showGear(); applyPages(); setRow('tabs'); tick(); show(page); });
   }
   if (!manual || !ip) { done(!manual ? SU.inv[SU.sel].transport || 'tcp' : 'tcp'); return; }
   SU.msg = 'Checking ' + ip + '…'; drawSetup();
@@ -2396,7 +2513,7 @@ function setupKey(k){
   var items = suItems(), it = items[suFocus];
   if (k === 38) suFocus = Math.max(0, suFocus - 1);
   else if (k === 40) suFocus = Math.min(items.length - 1, suFocus + 1);
-  else if (k === 37 || k === 39) { if (/^(cap|lim|sun|rise|set|lat|lon)$/.test(it.k)) { suAct(it, k === 37 ? -1 : 1); return; } }
+  else if (k === 37 || k === 39) { if (/^(cap|lim|sun|rise|set|lat|lon|bday|bcur|brate|btou)$/.test(it.k)) { suAct(it, k === 37 ? -1 : 1); return; } }
   else if (k === 13 || k === 23) { suAct(it, 0); return; }
   drawSetup();
 }
@@ -2405,6 +2522,13 @@ $('su-body').addEventListener('click', function(e){
   if (t.tagName === 'INPUT') { var r0 = t; while (r0 && !(r0.getAttribute && r0.getAttribute('data-n'))) r0 = r0.parentNode;
     if (r0) { suFocus = +r0.getAttribute('data-n'); var fo = document.querySelector('#setup .su-row.focus'); if (fo) fo.className = fo.className.replace(' focus', ''); r0.className += ' focus'; }
     return; }
+  if (t.getAttribute && t.getAttribute('data-bcur')) { SU.billCur = t.getAttribute('data-bcur'); drawSetup(); return; }
+  if (t.getAttribute && t.getAttribute('data-tou') != null) {
+    SU.billTouOn = t.getAttribute('data-tou') === '1';
+    if (SU.billTouOn && !SU.billTou.length) SU.billTou.push({ f: '18:00', t: '22:00', r: SU.billRate > 0 ? Math.round(SU.billRate * 1.25) : 0 });
+    drawSetup(); return;
+  }
+  if (t.className && (String(t.className).indexOf('tou-add') >= 0 || String(t.className).indexOf('tou-del') >= 0)) return;
   while (el && el !== this && !(el.getAttribute && el.getAttribute('data-n'))) el = el.parentNode;
   if (!el || el === this) return;
   suFocus = +el.getAttribute('data-n');
@@ -2455,8 +2579,8 @@ $('eta').addEventListener('click', function(e){
   for (var t = e.target; t && t !== this; t = t.parentNode) if (t.className === 'needcap') { askCapacity(); return; }
 }, false);
 
-/* the app: check GitHub releases on launch and show a formatted update modal with direct APK download */
-var updModalOpen = false, updCloseT = null, updFocus = 0, lastUpdCheck = 0, pendingUpd = null;
+/* the app: check GitHub releases once on launch and show a formatted update modal with direct APK download */
+var updModalOpen = false, updCloseT = null, updFocus = 0, lastUpdCheck = 0, pendingUpd = null, curUpdTag = '', dismissedUpdTag = '';
 var APK_ORIGIN = 'https://github.com/qazi0/solard/releases/download/';
 function vnum(v){ var p = String(v || '').replace(/^v/, '').split('.'); return (+p[0] || 0) * 1e6 + (+p[1] || 0) * 1e3 + (+p[2] || 0); }
 function escHtml(s){ return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -2515,6 +2639,7 @@ function openUpdModal(r){
     ? (apk.name + ' · Signed · github.com/qazi0/solard')
     : 'Official release · github.com/qazi0/solard';
   updModalOpen = true;
+  curUpdTag = String(r.tag_name || '');
   setUpdFocus(0);
   m.style.display = '-webkit-flex'; m.style.display = 'flex';
   setTimeout(function(){ if (updModalOpen) m.className = 'open'; }, 16);
@@ -2522,6 +2647,7 @@ function openUpdModal(r){
 function closeUpdModal(){
   if (!updModalOpen) return;
   updModalOpen = false;
+  if (curUpdTag) dismissedUpdTag = curUpdTag;
   var m = $('upddlg'); m.className = '';
   updCloseT = setTimeout(function(){ if (!updModalOpen) m.style.display = 'none'; }, 230);
 }
@@ -2539,6 +2665,7 @@ function checkForUpdate(manual){
       if (manual && st) st.textContent = 'You are on the latest version (v' + String(CFG.version).replace(/^v/, '') + ').';
       return;
     }
+    if (!manual && dismissedUpdTag && String(r.tag_name) === dismissedUpdTag) return;
     if (manual && st) st.textContent = '';
     if (aboutOpen) closeAbout();
     if (setupOpen) { pendingUpd = r; return; }
@@ -2561,6 +2688,301 @@ function closeAbout(){ aboutOpen = false; $('about').style.display = 'none'; }
 $('dots').onclick = openAbout;
 $('about-close').onclick = closeAbout;
 $('about').onclick = function(e){ if (e.target === this) closeAbout(); };
+
+/* ================= BILLING CYCLE & TARIFF ESTIMATOR ================= */
+var billData = null, billModalOpen = false, bdCloseT = null, BD = null;
+var MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function ordDay(d){ var s = ['th','st','nd','rd'], v = d % 100; return d + (s[(v - 20) % 10] || s[v] || s[0]); }
+function fmtShortDate(d){ return d.getDate() + ' ' + MON3[d.getMonth()]; }
+function parseTou(str){
+  var out = [];
+  if (!str) return out;
+  String(str).split(',').forEach(function(part){
+    var m = /^\s*(\d{1,2}:\d{2})-(\d{1,2}:\d{2})@([0-9.]+)\s*$/.exec(part);
+    if (m) out.push({ f: pad(+m[1].split(':')[0]) + ':' + m[1].split(':')[1], t: pad(+m[2].split(':')[0]) + ':' + m[2].split(':')[1], r: parseFloat(m[3]) || 0 });
+  });
+  return out;
+}
+function serializeTou(arr){
+  return (arr || []).filter(function(x){ return x && x.f && x.t; }).slice(0, 4).map(function(x){
+    return x.f + '-' + x.t + '@' + (parseFloat(x.r) || 0);
+  }).join(',');
+}
+function billCycleBounds(billDay, refDate){
+  var d = refDate || new Date();
+  var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+  function clampDate(yr, mo, bd){
+    var last = new Date(yr, mo + 1, 0).getDate();
+    return new Date(yr, mo, Math.min(bd, last));
+  }
+  var startM = day >= billDay ? m : m - 1;
+  var start = clampDate(y, startM, billDay);
+  var next = clampDate(start.getFullYear(), start.getMonth() + 1, billDay);
+  var end = new Date(next.getTime() - 86400000);
+  return { start: start, end: end, next: next, fromNum: ymd(start), toNum: ymd(d) };
+}
+function billCycleSub(billDay){
+  var b = billCycleBounds(billDay);
+  return 'Cycle: ' + fmtShortDate(b.start) + ' – ' + fmtShortDate(b.end) + ' · Resets on ' + ordDay(billDay);
+}
+function fmtMoney(cur, amt){
+  var c = String(cur || 'Rs').trim() || 'Rs';
+  var intLike = /^(Rs|PKR|INR|JPY|KRW)$/i.test(c) || Math.abs(amt) >= 100;
+  var s = intLike ? Math.round(amt).toString() : amt.toFixed(2);
+  var parts = s.split('.');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  var numStr = parts.join('.');
+  return /^[$€£¥₹]$/.test(c) ? (c + numStr) : (c + ' ' + numStr);
+}
+function curBillCfg(){
+  return {
+    day: CFG.bill_day > 0 ? CFG.bill_day : 0,
+    cur: CFG.bill_cur || 'Rs',
+    rate: CFG.bill_rate > 0 ? CFG.bill_rate : 0,
+    touOn: !!CFG.bill_tou_on,
+    tou: parseTou(CFG.bill_tou)
+  };
+}
+function calcBill(data, cfg){
+  var imp = data ? (data.import_kwh || 0) : 0;
+  var rate = cfg.rate > 0 ? cfg.rate : 0;
+  var slots = data && data.slots && data.slots.length === 48 ? data.slots : null;
+  if (!cfg.touOn || !cfg.tou || !cfg.tou.length || !slots) {
+    return { imp: imp, cost: imp * rate, hasSlots: !!slots, tiers: [{ label: 'Flat Rate', kwh: imp, rate: rate, cost: imp * rate }] };
+  }
+  var rules = cfg.tou.map(function(x){
+    return { f: x.f, t: x.t, fm: hm(x.f), tm: hm(x.t), r: parseFloat(x.r) || 0, kwh: 0 };
+  });
+  var baseKwh = 0;
+  for (var s = 0; s < 48; s++) {
+    var k = slots[s] || 0;
+    if (k <= 0) continue;
+    var mid = s * 30 + 15, hit = -1;
+    for (var j = 0; j < rules.length; j++) {
+      var rl = rules[j];
+      if (rl.fm === rl.tm) continue;
+      var inside = rl.fm < rl.tm ? (mid >= rl.fm && mid < rl.tm) : (mid >= rl.fm || mid < rl.tm);
+      if (inside) { hit = j; break; }
+    }
+    if (hit >= 0) rules[hit].kwh += k; else baseKwh += k;
+  }
+  var tiers = [];
+  if (baseKwh > 0.005 || !rules.length) tiers.push({ label: 'Off-Peak / Base', kwh: baseKwh, rate: rate, cost: baseKwh * rate });
+  var total = baseKwh * rate;
+  for (var j = 0; j < rules.length; j++) {
+    var rl = rules[j], c = rl.kwh * rl.r;
+    total += c;
+    tiers.push({ label: minLabel(rl.fm) + ' – ' + minLabel(rl.tm), kwh: rl.kwh, rate: rl.r, cost: c });
+  }
+  return { imp: imp, cost: total, hasSlots: true, tiers: tiers };
+}
+function renderTouEditor(prefix, arr, cur){
+  var h = '<div class="tou-box" id="' + prefix + '-tou-box">';
+  if (!arr.length) h += '<div style="font-size:12px;color:#80858f">No custom windows yet. Base rate applies to all hours.</div>';
+  for (var i = 0; i < arr.length; i++) {
+    var it = arr[i];
+    h += '<div class="tou-row" data-ti="' + i + '">' +
+      '<input type="time" class="tou-f" data-ti="' + i + '" value="' + escHtml(it.f) + '">' +
+      '<span class="tou-sep">to</span>' +
+      '<input type="time" class="tou-t" data-ti="' + i + '" value="' + escHtml(it.t) + '">' +
+      '<span class="tou-sep">@</span>' +
+      '<input type="number" class="tou-r" inputmode="decimal" step="0.1" min="0" data-ti="' + i + '" value="' + (it.r > 0 ? it.r : '') + '" placeholder="Rate">' +
+      '<span class="tou-u">' + escHtml(cur) + '/kWh</span>' +
+      '<span class="tou-del" data-tdel="' + i + '" title="Remove">&times;</span></div>';
+  }
+  if (arr.length < 4) h += '<span class="tou-add" id="' + prefix + '-tou-add">+ Add Time Range</span>';
+  return h + '</div>';
+}
+function bindTouEditor(prefix, arr, onChange){
+  var box = $(prefix + '-tou-box');
+  if (!box) return;
+  [].forEach.call(box.querySelectorAll('.tou-f'), function(el){
+    el.onchange = function(){ var i = +this.getAttribute('data-ti'); if (arr[i] && this.value) { arr[i].f = this.value; onChange && onChange(false); } };
+  });
+  [].forEach.call(box.querySelectorAll('.tou-t'), function(el){
+    el.onchange = function(){ var i = +this.getAttribute('data-ti'); if (arr[i] && this.value) { arr[i].t = this.value; onChange && onChange(false); } };
+  });
+  [].forEach.call(box.querySelectorAll('.tou-r'), function(el){
+    el.oninput = function(){ var i = +this.getAttribute('data-ti'); if (arr[i]) { var v = parseFloat(this.value); arr[i].r = (!isNaN(v) && v >= 0) ? v : 0; onChange && onChange(false); } };
+  });
+  [].forEach.call(box.querySelectorAll('.tou-del'), function(el){
+    el.onclick = function(e){ e.stopPropagation(); var i = +this.getAttribute('data-tdel'); arr.splice(i, 1); onChange && onChange(true); };
+  });
+  var add = $(prefix + '-tou-add');
+  if (add) add.onclick = function(e){
+    e.stopPropagation();
+    if (arr.length < 4) { arr.push({ f: arr.length ? '22:00' : '18:00', t: arr.length ? '06:00' : '22:00', r: 0 }); onChange && onChange(true); }
+  };
+}
+function renderBillStrip(){
+  var el = $('bill-strip');
+  if (!el) return;
+  var cfg = curBillCfg();
+  if (!(cfg.day >= 1 && cfg.day <= 31)) {
+    el.innerHTML = '<span class="bk">BILLING CYCLE</span><span class="bv"><span class="bset">Set bill date &amp; rate &#8250;</span></span>';
+    return;
+  }
+  var bounds = billCycleBounds(cfg.day);
+  var sinceLbl = fmtShortDate(bounds.start).toUpperCase();
+  if (billData && !billData.offline) {
+    var est = calcBill(billData, cfg);
+    var uLbl = est.imp.toFixed(1) + ' ' + (Math.abs(est.imp - 1) < 0.05 ? 'unit' : 'units');
+    var hasPrice = cfg.rate > 0 || (cfg.touOn && cfg.tou.some(function(x){ return x.r > 0; }));
+    el.innerHTML = '<span class="bk">' + (hasPrice ? 'EST. BILL' : 'BILL CYCLE') + ' &middot; SINCE ' + sinceLbl + '</span>' +
+      '<span class="bv"><em>' + uLbl + '</em>' +
+      (hasPrice ? ' &nbsp;&middot;&nbsp; <strong>' + escHtml(fmtMoney(cfg.cur, est.cost)) + '</strong>' : '') +
+      '<span class="bch">&#8250;</span></span>';
+  } else if (directMode()) {
+    el.innerHTML = '<span class="bk">BILL CYCLE &middot; SINCE ' + sinceLbl + '</span><span class="bv"><span class="bset">Needs history server &#8250;</span></span>';
+  } else {
+    el.innerHTML = '<span class="bk">BILL CYCLE &middot; SINCE ' + sinceLbl + '</span><span class="bv"><span class="bset">Loading…</span></span>';
+  }
+}
+function billDetailNote(){
+  var cfg = curBillCfg();
+  if (!(cfg.day >= 1 && cfg.day <= 31) || !billData || billData.offline) return '';
+  var bounds = billCycleBounds(cfg.day);
+  var est = calcBill(billData, cfg);
+  var hasPrice = cfg.rate > 0 || (cfg.touOn && cfg.tou.some(function(x){ return x.r > 0; }));
+  return ' · Cycle (since ' + fmtShortDate(bounds.start) + '): <em>' + est.imp.toFixed(1) + ' units' +
+    (hasPrice ? ' · est. ' + escHtml(fmtMoney(cfg.cur, est.cost)) : '') + '</em>';
+}
+function loadBilling(cb){
+  var cfg = curBillCfg();
+  renderBillStrip();
+  if (!(cfg.day >= 1 && cfg.day <= 31)) { billData = null; if (cb) cb(); return; }
+  var b = billCycleBounds(cfg.day);
+  get('/api/billing?from=' + b.fromNum + '&to=' + b.toNum, function(e, r){
+    if (!e && r && r.import_kwh != null) {
+      billData = r;
+      renderBillStrip();
+      if (billModalOpen) renderBillModalSummary();
+      if (cb) cb();
+      return;
+    }
+    /* fallback for older solard without /api/billing: sum grid import from /api/days */
+    get('/api/days?from=' + b.fromNum + '&to=' + b.toNum, function(e2, r2){
+      if (!e2 && r2 && r2.days) {
+        var imp = 0;
+        for (var i = 0; i < r2.days.length; i++) imp += r2.days[i][5] || 0;
+        billData = { from: b.fromNum, to: b.toNum, days: r2.days.length, import_kwh: imp, slots: null, offline: !!r2.offline };
+      } else {
+        billData = null;
+      }
+      renderBillStrip();
+      if (billModalOpen) renderBillModalSummary();
+      if (cb) cb();
+    });
+  });
+}
+function renderBillModalSummary(){
+  var sum = $('bd-sum');
+  if (!sum || !BD) return;
+  if (!(BD.day >= 1 && BD.day <= 31)) {
+    sum.style.display = 'none';
+    $('bd-sub').textContent = 'Track monthly grid units and estimated bill';
+    return;
+  }
+  var b = billCycleBounds(BD.day);
+  $('bd-sub').textContent = fmtShortDate(b.start) + ' – ' + fmtShortDate(b.end) + ' · Resets on ' + ordDay(BD.day);
+  if (!billData || billData.offline) {
+    sum.style.display = 'block';
+    sum.innerHTML = '<div class="bd-sub">' + (directMode() ? 'Connect a history server (solard) to total units across your billing cycle.' : 'Loading imported units since ' + fmtShortDate(b.start) + '…') + '</div>';
+    return;
+  }
+  var est = calcBill(billData, BD);
+  var hasPrice = BD.rate > 0 || (BD.touOn && BD.tou.some(function(x){ return x.r > 0; }));
+  var h = '<div class="bd-top">' +
+    '<span class="bd-big">' + (hasPrice ? escHtml(fmtMoney(BD.cur, est.cost)) : (est.imp.toFixed(1) + ' units')) + '</span>' +
+    '<span class="bd-u">' + est.imp.toFixed(1) + ' units imported</span></div>' +
+    '<div class="bd-sub">' + (billData.days || 0) + ' ' + ((billData.days || 0) === 1 ? 'day' : 'days') + ' recorded since ' + fmtShortDate(b.start) + ' · Resets ' + fmtShortDate(b.next) + '</div>';
+  if (BD.touOn && BD.tou.length && est.hasSlots) {
+    h += '<div class="bd-tiers">';
+    for (var i = 0; i < est.tiers.length; i++) {
+      var tr = est.tiers[i];
+      h += '<div class="bd-tier"><span>' + escHtml(tr.label) + ' (' + tr.kwh.toFixed(1) + ' u &times; ' + escHtml(BD.cur) + ' ' + tr.rate + ')</span><b>' + escHtml(fmtMoney(BD.cur, tr.cost)) + '</b></div>';
+    }
+    h += '</div>';
+  }
+  sum.style.display = 'block';
+  sum.innerHTML = h;
+}
+function drawBillModalForm(){
+  var f = $('bd-form');
+  if (!f || !BD) return;
+  var curPills = ['Rs', '$', '€', '£'].map(function(c){
+    return '<span class="bd-pill' + (BD.cur === c ? ' on' : '') + '" data-bcur="' + c + '">' + c + '</span>';
+  }).join('');
+  var h = '';
+  h += '<div class="bd-row"><div class="bd-l"><b>Bill Generation Day</b><span>Day of each month when your bill resets (1–31, or 0 for Off)</span></div>' +
+       '<span class="su-num"><input id="bd-day" type="number" inputmode="numeric" min="0" max="31" placeholder="17" value="' + (BD.day > 0 ? BD.day : '') + '"><small>day</small></span></div>';
+  h += '<div class="bd-row"><div class="bd-l"><b>Currency</b><span>Shown on estimated bill</span></div>' +
+       '<span class="bd-pills">' + curPills + '<input id="bd-cur" class="bd-cur-in" maxlength="8" value="' + escHtml(BD.cur) + '"></span></div>';
+  h += '<div class="bd-row"><div class="bd-l"><b>' + (BD.touOn ? 'Off-Peak / Base Rate' : 'Price Per Unit') + '</b><span>Cost per kWh imported from grid</span></div>' +
+       '<span class="su-num"><input id="bd-rate" type="number" inputmode="decimal" step="0.1" min="0" placeholder="55" value="' + (BD.rate > 0 ? BD.rate : '') + '"><small>' + escHtml(BD.cur) + '</small></span></div>';
+  h += '<div class="bd-row" style="-webkit-flex-wrap:wrap;flex-wrap:wrap"><div class="bd-l"><b>Tariff Mode (Advanced)</b><span>' +
+       (BD.touOn ? 'Different rates for peak &amp; off-peak time ranges' : 'Single flat rate across all hours') + '</span></div>' +
+       '<span class="su-seg"><span' + (!BD.touOn ? ' class="on"' : '') + ' id="bd-t0">Flat</span><span' + (BD.touOn ? ' class="on"' : '') + ' id="bd-t1">Time-of-Use</span></span>' +
+       (BD.touOn ? renderTouEditor('bd', BD.tou, BD.cur) : '') + '</div>';
+  f.innerHTML = h;
+  $('bd-day').onchange = function(){
+    var v = parseInt(this.value, 10);
+    BD.day = (!isNaN(v) && v >= 1 && v <= 31) ? v : 0;
+    if (BD.day > 0) {
+      var b = billCycleBounds(BD.day);
+      get('/api/billing?from=' + b.fromNum + '&to=' + b.toNum, function(e, r){
+        if (!e && r && r.import_kwh != null) { billData = r; renderBillModalSummary(); }
+      });
+    }
+    renderBillModalSummary();
+  };
+  [].forEach.call(f.querySelectorAll('.bd-pill'), function(p){
+    p.onclick = function(){ BD.cur = p.getAttribute('data-bcur'); drawBillModalForm(); renderBillModalSummary(); };
+  });
+  $('bd-cur').oninput = function(){ BD.cur = this.value.trim() || 'Rs'; renderBillModalSummary(); };
+  $('bd-rate').oninput = function(){ var v = parseFloat(this.value); BD.rate = (!isNaN(v) && v >= 0) ? v : 0; renderBillModalSummary(); };
+  $('bd-t0').onclick = function(){ BD.touOn = false; drawBillModalForm(); renderBillModalSummary(); };
+  $('bd-t1').onclick = function(){
+    BD.touOn = true;
+    if (!BD.tou.length) BD.tou.push({ f: '18:00', t: '22:00', r: BD.rate > 0 ? Math.round(BD.rate * 1.25) : 0 });
+    drawBillModalForm(); renderBillModalSummary();
+  };
+  bindTouEditor('bd', BD.tou, function(redraw){ if (redraw) drawBillModalForm(); renderBillModalSummary(); });
+  renderBillModalSummary();
+}
+function openBillModal(){
+  var m = $('billdlg');
+  if (bdCloseT) { clearTimeout(bdCloseT); bdCloseT = null; }
+  var c = curBillCfg();
+  BD = { day: c.day, cur: c.cur, rate: c.rate, touOn: c.touOn, tou: c.tou.slice() };
+  billModalOpen = true;
+  drawBillModalForm();
+  m.style.display = '-webkit-flex'; m.style.display = 'flex';
+  setTimeout(function(){ if (billModalOpen) m.className = 'open'; }, 16);
+  if (BD.day > 0) loadBilling();
+}
+function closeBillModal(){
+  if (!billModalOpen) return;
+  billModalOpen = false;
+  var m = $('billdlg'); m.className = '';
+  bdCloseT = setTimeout(function(){ if (!billModalOpen) m.style.display = 'none'; }, 230);
+}
+function saveBillModal(){
+  if (!BD) return;
+  var q = 'bill_only=1&bill_day=' + (BD.day || 0) + '&bill_cur=' + encodeURIComponent(BD.cur || 'Rs') +
+          '&bill_rate=' + (BD.rate || 0) + '&bill_tou_on=' + (BD.touOn ? 1 : 0) +
+          '&bill_tou=' + encodeURIComponent(serializeTou(BD.tou));
+  get('/api/config/save?' + q, function(e, r){
+    if (!e && r) CFG = r;
+    closeBillModal();
+    loadBilling(function(){ if (lastNow && PAGES[page] === 'details') renderDetails(lastNow); });
+  });
+}
+$('bill-strip').onclick = openBillModal;
+$('bd-x').onclick = closeBillModal;
+$('bd-cancel').onclick = closeBillModal;
+$('bd-save').onclick = saveBillModal;
+$('billdlg').onclick = function(e){ if (e.target === this) closeBillModal(); };
 
 /* ================= 24-HOUR BATTERY MODAL ================= */
 function openBatModal(){
@@ -2740,6 +3162,7 @@ $('batmodal').onclick = function(e){ if (e.target === this) closeBatModal(); };
 /* Android / TV / browser Back handler: unwinds modals, Settings, pinned tooltips, and tabs cleanly before exiting */
 window.onBackPress = function(){
   if (updModalOpen) { closeUpdModal(); return true; }
+  if (billModalOpen) { closeBillModal(); return true; }
   if (aboutOpen) { closeAbout(); return true; }
   if ($('capdlg').style.display === 'flex' || $('capdlg').style.display === '-webkit-flex') { closeCap(); return true; }
   if (batModalOpen) { closeBatModal(); return true; }
@@ -2835,6 +3258,7 @@ document.addEventListener('keydown', function(e){
     }
     return;
   }
+  if (billModalOpen) return;
   if (batModalOpen) {
     e.preventDefault();
     if (k === 37) bmSeekIdx(bmIdx - 15);
@@ -2903,7 +3327,7 @@ function clock(){
 }
 setRow('tabs'); clock();
 waiting('Connecting To Your Inverter');
-loadConfig(function(){ applyPages(); show(page); if (CFG.app && !CFG.configured) openSetup(); tick();
+loadConfig(function(){ applyPages(); show(page); if (CFG.app && !CFG.configured) openSetup(); tick(); loadBilling();
   if (CFG.configured) setTimeout(checkForServer, 4000);
   if (CFG.app && CFG.version) setTimeout(function(){ checkForUpdate(false); }, 1500); });
 window.onAppResume = function(){
@@ -2913,6 +3337,7 @@ document.addEventListener('visibilitychange', function(){
   if (!document.hidden && window.onAppResume) window.onAppResume();
 }, false);
 setInterval(tick, 3000); setInterval(clock, 1000);
+setInterval(function(){ loadBilling(); }, 300000);
 setInterval(function(){ var p = PAGES[page]; if (ymd(dayRef) === ymd(new Date())) { if (p === 'day') loadDay(); if (p === 'details') loadDetails(); } }, 60000);
 </script>
 </body></html>

@@ -75,6 +75,11 @@ static int charge_limit = -1;        /* % where the inverter stops charging: rea
                                         -1 = not reported */
 static double site_lat = -9999, site_lon = -9999;   /* for sunrise/sunset on the page; unset = null */
 static int utc_off_min = -9999;      /* fixed UTC offset in minutes, or -9999 = the system's time zone */
+static int bill_day = 0;             /* billing cycle generation day of month (1..31), 0 = off */
+static char bill_cur[16] = "Rs";     /* currency label */
+static double bill_rate = 0;         /* flat / off-peak unit price per kWh */
+static int bill_tou_on = 0;          /* 1 = use time-of-use windows in bill_tou */
+static char bill_tou[160] = "";      /* "HH:MM-HH:MM@rate,..." */
 static char www_dir[512];            /* serve index.html from here instead of the built-in page */
 static char conf_path[600];
 
@@ -1047,6 +1052,11 @@ static void set_opt(const char *k, const char *v) {
     else if (!strcmp(k, "lon")) site_lon = atof(v);
     else if (!strcmp(k, "data")) snprintf(data_dir, sizeof data_dir, "%s", v);
     else if (!strcmp(k, "www")) snprintf(www_dir, sizeof www_dir, "%s", v);
+    else if (!strcmp(k, "bill_day")) { int d = atoi(v); bill_day = (d >= 1 && d <= 31) ? d : 0; }
+    else if (!strcmp(k, "bill_cur")) { snprintf(bill_cur, sizeof bill_cur, "%s", v); }
+    else if (!strcmp(k, "bill_rate")) { double r = atof(v); bill_rate = r >= 0 ? r : 0; }
+    else if (!strcmp(k, "bill_tou_on")) { bill_tou_on = atoi(v) ? 1 : 0; }
+    else if (!strcmp(k, "bill_tou")) { snprintf(bill_tou, sizeof bill_tou, "%s", v); }
     else if (!strcmp(k, "utc_offset") || !strcmp(k, "utc-offset")) {          /* +05:00, -0330, 5 */
         int sg = v[0] == '-' ? -1 : 1, h = 0, m = 0; const char *p = v + (v[0] == '+' || v[0] == '-');
         if (strchr(p, ':')) sscanf(p, "%d:%d", &h, &m); else { int x = atoi(p); if (strlen(p) > 2) { h = x / 100; m = x % 100; } else h = x; }
@@ -1291,6 +1301,87 @@ static void api_days(int fd, const char *q) {
     reply_sb(fd, &b);
 }
 
+/* GET /api/billing?from=YYYYMMDD&to=YYYYMMDD : total grid import + 48 half-hour kWh buckets for TOU estimation */
+static void api_billing(int fd, const char *q) {
+    int now_date, now_min;
+    local_parts(now_ms(), &now_date, &now_min);
+    int from = parse_date(q, "from=", now_date);
+    int to = parse_date(q, "to=", now_date);
+    double slots[48]; memset(slots, 0, sizeof slots);
+    double total_imp = 0; int dc = 0;
+    rec2_t *buf = malloc(sizeof(rec2_t) * MAX_REC);
+    for (int i = 0; i < ndays; i++) {
+        day_t *d = &days[i];
+        if (d->date < from || d->date > to) continue;
+        total_imp += d->imp;
+        dc++;
+        if (d->imp <= 0.0005) continue;
+        const rec2_t *recs = NULL; int rn = 0;
+        if (d->date == today_date) { recs = today_recs; rn = ntoday; }
+        else if (buf) { rn = load_recs(d->date, buf, MAX_REC); recs = buf; }
+        double ds[48]; memset(ds, 0, sizeof ds);
+        double dsum = 0;
+        for (int j = 0; j < rn; j++) {
+            if (recs[j].grid < 0) {
+                int s = (int)(recs[j].t / 30);
+                if (s < 0) s = 0;
+                if (s > 47) s = 47;
+                double kwh = (-recs[j].grid) / 60000.0;
+                ds[s] += kwh;
+                dsum += kwh;
+            }
+        }
+        if (dsum > 0.0005) {
+            double scale = d->imp / dsum;
+            for (int s = 0; s < 48; s++) slots[s] += ds[s] * scale;
+        } else {
+            for (int s = 0; s < 48; s++) slots[s] += d->imp / 48.0;
+        }
+    }
+    free(buf);
+    sb_t b; sb_init(&b, 1024);
+    sb_printf(&b, "{\"from\":%d,\"to\":%d,\"days\":%d,\"import_kwh\":%.2f,\"slots\":[", from, to, dc, total_imp);
+    for (int s = 0; s < 48; s++) sb_printf(&b, "%s%.4f", s ? "," : "", slots[s]);
+    sb_printf(&b, "]}");
+    reply_sb(fd, &b);
+}
+
+static int hexv(int c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    return -1;
+}
+
+static int qparam(const char *q, const char *key, char *out, size_t cap) {
+    if (!q || !cap) return 0;
+    size_t kl = strlen(key);
+    const char *p = q;
+    while (*p) {
+        if (!strncmp(p, key, kl) && p[kl] == '=') {
+            p += kl + 1;
+            size_t i = 0;
+            while (*p && *p != '&' && i + 1 < cap) {
+                if (*p == '%' && p[1] && p[2] && hexv(p[1]) >= 0 && hexv(p[2]) >= 0) {
+                    char ch = (char)((hexv(p[1]) << 4) | hexv(p[2]));
+                    if (ch != '"' && ch != '\\' && ch != '\r' && ch != '\n') out[i++] = ch;
+                    p += 3;
+                } else {
+                    char ch = (*p == '+') ? ' ' : *p;
+                    if (ch != '"' && ch != '\\' && ch != '\r' && ch != '\n') out[i++] = ch;
+                    p++;
+                }
+            }
+            out[i] = 0;
+            return 1;
+        }
+        p = strchr(p, '&');
+        if (!p) break;
+        p++;
+    }
+    return 0;
+}
+
 #if defined(__has_include)
 #if __has_include("index_html.h")
 #include "index_html.h"                  /* the dashboard, generated from index.html at build time */
@@ -1328,20 +1419,28 @@ static void handle(int fd) {
     p++;
     char *q = NULL, *e = strchr(p, ' '); if (e) *e = 0;
     if ((e = strchr(p, '?'))) { *e = 0; q = e + 1; }
-    if (!strcmp(p, "/api/config/save")) {       /* the page sets the battery size (solard's own settings only) */
-        const char *c = q ? strstr(q, "capacity=") : NULL; char v[32];
-        if (c) { double x = atof(c + 9); if (x > 0 && x <= 1000) { capacity_kwh = x; snprintf(v, sizeof v, "%.1f", x); save_key("capacity", v); } }
+    if (!strcmp(p, "/api/config/save")) {       /* the page sets battery size and billing settings */
+        char v[160];
+        if (qparam(q, "capacity", v, sizeof v)) { double x = atof(v); if (x > 0 && x <= 1000) { capacity_kwh = x; snprintf(v, sizeof v, "%.1f", x); save_key("capacity", v); } }
+        if (qparam(q, "bill_day", v, sizeof v)) { int d = atoi(v); bill_day = (d >= 1 && d <= 31) ? d : 0; snprintf(v, sizeof v, "%d", bill_day); save_key("bill_day", v); }
+        if (qparam(q, "bill_cur", v, sizeof v)) { snprintf(bill_cur, sizeof bill_cur, "%.12s", v[0] ? v : "Rs"); save_key("bill_cur", bill_cur); }
+        if (qparam(q, "bill_rate", v, sizeof v)) { double r = atof(v); bill_rate = (r >= 0 && r <= 100000) ? r : 0; snprintf(v, sizeof v, "%.2f", bill_rate); save_key("bill_rate", v); }
+        if (qparam(q, "bill_tou_on", v, sizeof v)) { bill_tou_on = atoi(v) ? 1 : 0; save_key("bill_tou_on", bill_tou_on ? "1" : "0"); }
+        if (qparam(q, "bill_tou", v, sizeof v)) { snprintf(bill_tou, sizeof bill_tou, "%s", v); save_key("bill_tou", bill_tou); }
         p = "/api/config";                       /* answer with the settings */
     }
     if (!strcmp(p, "/api/now")) api_now(fd);
     else if (!strcmp(p, "/api/day")) api_day(fd, q);
     else if (!strcmp(p, "/api/days")) api_days(fd, q);
+    else if (!strcmp(p, "/api/billing")) api_billing(fd, q);
     else if (!strcmp(p, "/ping")) reply(fd, 200, "text/plain", "solard ok", 9);
     else if (!strcmp(p, "/api/config")) {       /* the page's setup, for browsers (the app keeps its own) */
-        char c[320];
+        char c[640];
         int n = snprintf(c, sizeof c, "{\"app\":false,\"server_version\":\"%s\",\"configured\":true,\"capacity_kwh\":%.1f,\"charge_limit\":%d,"
-                         "\"lat\":%s,\"lon\":%s,\"sun_mode\":\"auto\",\"sunrise\":\"06:00\",\"sunset\":\"18:00\"}",
-                         SOLARD_VERSION, capacity_kwh, charge_limit > 0 ? charge_limit : 100, jf(site_lat, 4), jf(site_lon, 4));
+                         "\"lat\":%s,\"lon\":%s,\"sun_mode\":\"auto\",\"sunrise\":\"06:00\",\"sunset\":\"18:00\","
+                         "\"bill_day\":%d,\"bill_cur\":\"%s\",\"bill_rate\":%.2f,\"bill_tou_on\":%s,\"bill_tou\":\"%s\"}",
+                         SOLARD_VERSION, capacity_kwh, charge_limit > 0 ? charge_limit : 100, jf(site_lat, 4), jf(site_lon, 4),
+                         bill_day, bill_cur, bill_rate, bill_tou_on ? "true" : "false", bill_tou);
         reply(fd, 200, "application/json", c, (size_t)n);
     }
     else if (!strcmp(p, "/") || !strcmp(p, "/index.html")) serve_file(fd, "index.html", "text/html; charset=utf-8");
