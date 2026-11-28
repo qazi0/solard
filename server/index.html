@@ -263,6 +263,42 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
   margin-top:10px;font-size:12px;color:#7d828c}
 .bm-leg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin:0 5px 3px 14px;vertical-align:middle}
 .bm-leg i:first-child{margin-left:0}
+/* update available modal */
+#upddlg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:98;background:rgba(7,9,13,.82);display:none;-webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;padding:20px;opacity:0;-webkit-transition:opacity .22s ease;transition:opacity .22s ease}
+#upddlg.open{opacity:1}
+#upddlg .ud-card{background:#15181f;border:1px solid #282d38;border-radius:24px;padding:22px 24px 20px;width:100%;max-width:540px;
+  box-shadow:0 24px 64px rgba(0,0,0,.68);-webkit-transform:scale(.94) translateY(10px);transform:scale(.94) translateY(10px);
+  -webkit-transition:-webkit-transform .24s cubic-bezier(.16,1,.3,1);transition:transform .24s cubic-bezier(.16,1,.3,1)}
+#upddlg.open .ud-card{-webkit-transform:scale(1) translateY(0);transform:scale(1) translateY(0)}
+.ud-hd{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.ud-ico{width:44px;height:44px;border-radius:12px;background:#0e1015;border:1px solid #232833;margin-right:14px;-webkit-flex:none;flex:none}
+.ud-ico svg{width:44px;height:44px;display:block}
+.ud-tw{-webkit-flex:1;flex:1;min-width:0}
+.ud-tw h3{font-size:19px;font-weight:500;letter-spacing:-.2px;color:#f3f4f6}
+.ud-ver{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:4px;font-size:12.5px;color:#8b909a}
+.ud-ver .ud-arr{margin:0 7px;color:#555b66}
+.ud-ver .ud-new{display:inline-block;padding:2px 8px;border-radius:7px;background:rgba(255,177,59,.14);border:1px solid rgba(255,177,59,.35);color:#ffc94d;font-weight:500;font-size:12px}
+.ud-notes{margin-top:16px;background:#0e1015;border:1px solid #20242d;border-radius:14px;padding:13px 16px;max-height:36vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  font-size:13.5px;line-height:1.5;color:#c4c8cf}
+.ud-notes .ud-sec{font-size:11.5px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#ffc94d;margin:12px 0 6px}
+.ud-notes .ud-sec:first-child{margin-top:0}
+.ud-notes .ud-li{position:relative;padding-left:14px;margin:4px 0}
+.ud-notes .ud-li:before{content:'';position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:#6b7280}
+.ud-notes .ud-p{margin:5px 0}
+.ud-notes strong{font-weight:500;color:#f3f4f6}
+.ud-notes code{font-family:monospace;font-size:12px;background:#1a1e27;border:1px solid #272c38;border-radius:5px;padding:1px 5px;color:#e3e6ea}
+.ud-meta{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:12px;padding:0 2px;font-size:12px;color:#80858f}
+.ud-meta i{width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:8px;-webkit-flex:none;flex:none}
+.ud-meta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ud-act{margin-top:16px}
+.ud-pri{display:block;text-align:center;background:#ffb13b;color:#141005;border-radius:13px;padding:13px 16px;font-size:15.5px;font-weight:600;text-decoration:none;
+  cursor:pointer;border:2px solid transparent}
+.ud-pri:hover{background:#ffc05e}
+@media (min-width: 761px) { .ud-pri.focus{border-color:#ffffff} .ud-link.focus,.ud-no.focus{border-color:#f3f4f6;color:#f3f4f6} }
+.ud-sub-act{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;margin-top:10px}
+.ud-link,.ud-no{font-size:13.5px;font-weight:500;color:#9ba0aa;padding:8px 12px;border-radius:10px;text-decoration:none;cursor:pointer;border:2px solid transparent}
+.ud-link:hover,.ud-no:hover{color:#f3f4f6;background:#1d212b}
 #about .card2,#capdlg .card2{background:#16181d;border-radius:22px;padding:28px 30px 20px;width:320px;max-width:86%;text-align:center}
 #about .lg{width:72px;height:72px;border-radius:18px;background:#0f1115;margin:0 auto}
 #about h3,#capdlg h3{font-size:24px;font-weight:600;margin-top:14px}
@@ -462,6 +498,10 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
   .bm-plot{padding:8px 6px 4px} .bm-plot svg{height:185px}
   .bm-foot{font-size:10.5px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
   .bm-leg{margin-top:4px} .bm-leg i{margin-left:10px}
+  #upddlg{padding:14px}
+  #upddlg .ud-card{padding:18px 16px 16px;border-radius:18px}
+  .ud-tw h3{font-size:17px} .ud-notes{padding:11px 13px;font-size:12.5px;max-height:42vh}
+  .ud-pri{padding:12px 14px;font-size:14.5px} .ud-link,.ud-no{font-size:12.5px;padding:7px 9px}
   #day-power{height:190px !important}
   #day-soc{height:96px !important}
   #hist-bars{height:240px !important}
@@ -504,8 +544,6 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
 
   <!-- ================= NOW ================= -->
   <div class="page sel" id="p-now">
-    <div class="found" id="upd"><div class="t"><b id="upd-t"></b><span id="upd-s"></span></div>
-      <a class="go" id="upd-go" href="#" style="text-decoration:none">Download</a><span class="no" id="upd-no">Not Now</span></div>
     <div class="found" id="found"><div class="t"><b>History Server Found On This Network</b><span id="found-s"></span></div>
       <span class="go" id="found-go">Use It</span><span class="no" id="found-no">Not Now</span></div>
     <div class="now">
@@ -764,7 +802,9 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
   <div id="splash"><div class="lg"><svg viewBox="0 0 96 96"><circle cx="48" cy="34" r="12" fill="#ffb13b"/><path d="M48 14v4M48 50v4M28 34h4M64 34h4M34 20l3 3M59 45l3 3M34 48l3-3M59 23l3-3" stroke="#ffb13b" stroke-width="3.5" stroke-linecap="round"/><path d="M26 60h44l7 20H19z M41 60l-3 20M55 60l3 20M22 70h52" stroke="#d9dce1" stroke-width="3" stroke-linejoin="round" fill="none"/></svg></div><h1>QuickSolar</h1><p>Built by <a href="https://github.com/qazi0">@qazi0</a></p></div>
   <div id="about"><div class="card2"><div class="lg"><svg viewBox="0 0 96 96"><circle cx="48" cy="34" r="12" fill="#ffb13b"/><path d="M48 14v4M48 50v4M28 34h4M64 34h4M34 20l3 3M59 45l3 3M34 48l3-3M59 23l3-3" stroke="#ffb13b" stroke-width="3.5" stroke-linecap="round"/><path d="M26 60h44l7 20H19z M41 60l-3 20M55 60l3 20M22 70h52" stroke="#d9dce1" stroke-width="3" stroke-linejoin="round" fill="none"/></svg></div><h3>QuickSolar</h3><div class="ver" id="about-ver"></div>
     <p>Built by Siraj Qazi</p><p><a href="https://github.com/qazi0">github.com/qazi0</a></p>
-    <div class="su-btn sec focus" id="about-close">Close</div></div></div>
+    <div class="ver" id="about-upd-s" style="margin-top:12px;min-height:16px"></div>
+    <div class="su-btn sec" id="about-upd" style="margin-top:6px">Check For Updates</div>
+    <div class="su-btn sec focus" id="about-close" style="margin-top:4px">Close</div></div></div>
 
   <div id="capdlg"><div class="card2"><h3>Battery Size</h3>
     <p>Usable capacity of all battery modules, for the time left estimates. Saved on the server.</p>
@@ -780,6 +820,24 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
     <div class="bm-plot"><svg id="bm-svg" viewBox="0 0 800 230" preserveAspectRatio="none"></svg><div class="empty" id="bm-empty" style="display:none"></div></div>
     <div class="bm-foot"><span>Drag or tap to scrub through the last 24 hours</span>
       <span class="bm-leg"><i style="background:#3ddc84"></i>Battery %<i style="background:#ff8a5c"></i>Discharging<i style="background:#38bdf8"></i>Charging</span></div>
+  </div></div>
+
+  <!-- ================= UPDATE AVAILABLE MODAL ================= -->
+  <div id="upddlg"><div class="ud-card">
+    <div class="ud-hd">
+      <div class="ud-ico"><svg viewBox="0 0 96 96"><circle cx="48" cy="34" r="12" fill="#ffb13b"/><path d="M48 14v4M48 50v4M28 34h4M64 34h4M34 20l3 3M59 45l3 3M34 48l3-3M59 23l3-3" stroke="#ffb13b" stroke-width="3.5" stroke-linecap="round"/><path d="M26 60h44l7 20H19z M41 60l-3 20M55 60l3 20M22 70h52" stroke="#d9dce1" stroke-width="3" stroke-linejoin="round" fill="none"/></svg></div>
+      <div class="ud-tw"><h3>Update Available</h3><div class="ud-ver" id="upd-ver"></div></div>
+      <span class="bm-x" id="upd-x" title="Close">&times;</span>
+    </div>
+    <div class="ud-notes" id="upd-notes"></div>
+    <div class="ud-meta" id="upd-meta"><i></i><span id="upd-meta-t"></span></div>
+    <div class="ud-act">
+      <a class="ud-pri focus" id="upd-go" href="#">Download APK</a>
+      <div class="ud-sub-act">
+        <a class="ud-link" id="upd-gh" href="#">View Release on GitHub</a>
+        <span class="ud-no" id="upd-no">Not Now</span>
+      </div>
+    </div>
   </div></div>
 
   <!-- ================= SETUP ================= -->
@@ -2178,7 +2236,8 @@ function openSetup(){
                                             : 'Connect to your GoodWe inverter. You can change this later from the settings.';
   setupOpen = true; suFocus = 0; $('setup').style.display = 'block'; drawSetup(); discover();
 }
-function closeSetup(){ setupOpen = false; $('setup').style.display = 'none'; }
+function closeSetup(){ setupOpen = false; $('setup').style.display = 'none';
+  if (pendingUpd) { var u = pendingUpd; pendingUpd = null; setTimeout(function(){ openUpdModal(u); }, 250); } }
 function discover(){
   if (suBusy) return;
   suBusy = true; SU.status = ''; drawSetup();
@@ -2396,24 +2455,106 @@ $('eta').addEventListener('click', function(e){
   for (var t = e.target; t && t !== this; t = t.parentNode) if (t.className === 'needcap') { askCapacity(); return; }
 }, false);
 
-/* the app: tell the user when a newer QuickSolar is on GitHub (Android needs them to install it) */
+/* the app: check GitHub releases on launch and show a formatted update modal with direct APK download */
+var updModalOpen = false, updCloseT = null, updFocus = 0, lastUpdCheck = 0, pendingUpd = null;
+var APK_ORIGIN = 'https://github.com/qazi0/solard/releases/download/';
 function vnum(v){ var p = String(v || '').replace(/^v/, '').split('.'); return (+p[0] || 0) * 1e6 + (+p[1] || 0) * 1e3 + (+p[2] || 0); }
-function checkForUpdate(){
+function escHtml(s){ return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function fmtBytes(n){ if (!n || n <= 0) return ''; return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB'; }
+function fmtInlineMd(s){
+  return escHtml(s)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+function renderReleaseNotes(md){
+  var raw = String(md || '').replace(/\r/g, '').trim();
+  if (!raw) return '<div class="ud-p">A newer version of QuickSolar is ready to install.</div>';
+  var lines = raw.split('\n'), out = [];
+  for (var i = 0; i < lines.length; i++) {
+    var l = lines[i].trim();
+    if (!l) continue;
+    if (/^##\s+What'?s New/i.test(l)) continue;
+    if (/^#{2,4}\s+/.test(l)) { out.push('<div class="ud-sec">' + fmtInlineMd(l.replace(/^#{2,4}\s+/, '')) + '</div>'); continue; }
+    if (/^[-*]\s+/.test(l)) { out.push('<div class="ud-li">' + fmtInlineMd(l.replace(/^[-*]\s+/, '')) + '</div>'); continue; }
+    out.push('<div class="ud-p">' + fmtInlineMd(l) + '</div>');
+  }
+  return out.length ? out.join('') : '<div class="ud-p">A newer version of QuickSolar is ready to install.</div>';
+}
+function findApkAsset(r){
+  if (!r || !r.assets || !r.assets.length) return null;
+  for (var i = 0; i < r.assets.length; i++) {
+    var a = r.assets[i], u = a && a.browser_download_url ? String(a.browser_download_url) : '';
+    if (a && /\.apk$/i.test(String(a.name || '')) && u.indexOf(APK_ORIGIN) === 0 && /\.apk$/i.test(u)) return a;
+  }
+  return null;
+}
+function setUpdFocus(idx){
+  updFocus = ((idx % 3) + 3) % 3;
+  var els = [$('upd-go'), $('upd-gh'), $('upd-no')];
+  for (var i = 0; i < els.length; i++) {
+    var base = i === 0 ? 'ud-pri' : i === 1 ? 'ud-link' : 'ud-no';
+    els[i].className = base + (i === updFocus ? ' focus' : '');
+  }
+}
+function openUpdModal(r){
+  var m = $('upddlg');
+  if (updCloseT) { clearTimeout(updCloseT); updCloseT = null; }
+  var nextV = String(r.tag_name || '').replace(/^v/, '');
+  var curV = String(CFG.version || '').replace(/^v/, '');
+  $('upd-ver').innerHTML = (curV ? '<span>Installed v' + escHtml(curV) + '</span><span class="ud-arr">&#8594;</span>' : '') +
+    '<span class="ud-new">v' + escHtml(nextV) + '</span>';
+  $('upd-notes').innerHTML = renderReleaseNotes(r.body);
+  var apk = findApkAsset(r);
+  var relUrl = (r.html_url && String(r.html_url).indexOf('https://github.com/qazi0/solard/') === 0)
+    ? r.html_url : 'https://github.com/qazi0/solard/releases/latest';
+  var sz = apk ? fmtBytes(apk.size) : '';
+  $('upd-go').href = apk ? apk.browser_download_url : relUrl;
+  $('upd-go').textContent = apk ? ('Download APK' + (sz ? ' (' + sz + ')' : '')) : 'Open Release Page';
+  $('upd-gh').href = relUrl;
+  $('upd-meta-t').textContent = apk
+    ? (apk.name + ' · Signed · github.com/qazi0/solard')
+    : 'Official release · github.com/qazi0/solard';
+  updModalOpen = true;
+  setUpdFocus(0);
+  m.style.display = '-webkit-flex'; m.style.display = 'flex';
+  setTimeout(function(){ if (updModalOpen) m.className = 'open'; }, 16);
+}
+function closeUpdModal(){
+  if (!updModalOpen) return;
+  updModalOpen = false;
+  var m = $('upddlg'); m.className = '';
+  updCloseT = setTimeout(function(){ if (!updModalOpen) m.style.display = 'none'; }, 230);
+}
+function checkForUpdate(manual){
   if (!CFG.app || !CFG.version) return;
+  var st = $('about-upd-s');
+  if (manual && st) st.textContent = 'Checking GitHub releases…';
+  lastUpdCheck = Date.now();
   get('/api/latest', function(e, r){
-    if (e || !r || !r.tag_name || vnum(r.tag_name) <= vnum(CFG.version)) return;
-    $('upd-t').textContent = 'QuickSolar ' + r.tag_name.replace(/^v/, '') + ' Is Available';
-    $('upd-s').textContent = 'You have ' + CFG.version + '. Download the new APK and open it to update.';
-    $('upd-go').href = r.html_url || 'https://github.com/qazi0/solard/releases/latest';
-    $('upd').style.display = '-webkit-flex'; $('upd').style.display = 'flex';
+    if (e || !r || !r.tag_name) {
+      if (manual && st) st.textContent = 'Could not reach GitHub right now.';
+      return;
+    }
+    if (vnum(r.tag_name) <= vnum(CFG.version)) {
+      if (manual && st) st.textContent = 'You are on the latest version (v' + String(CFG.version).replace(/^v/, '') + ').';
+      return;
+    }
+    if (manual && st) st.textContent = '';
+    if (aboutOpen) closeAbout();
+    if (setupOpen) { pendingUpd = r; return; }
+    openUpdModal(r);
   }, 15000);
 }
-$('upd-no').onclick = function(){ $('upd').style.display = 'none'; };
+$('upd-no').onclick = closeUpdModal;
+$('upd-x').onclick = closeUpdModal;
+$('upddlg').onclick = function(e){ if (e.target === this) closeUpdModal(); };
+$('about-upd').onclick = function(){ checkForUpdate(true); };
 
 function showGear(){ $('gear').style.display = $('dots').style.display = CFG.app ? 'inline-block' : 'none'; }
 /* About: ⋮ in the header (phone), "About" in Settings (TV remote) */
 var aboutOpen = false, batModalOpen = false, bmPts = [], bmGeo = null, bmIdx = -1, bmDrag = false, bmCloseT = null;
 function openAbout(){ aboutOpen = true;
+  if ($('about-upd-s')) $('about-upd-s').textContent = '';
   $('about-ver').textContent = (CFG.version ? 'Version ' + CFG.version : '') +
     (lastNow && lastNow.server_version ? (CFG.version ? ' · ' : '') + 'Server ' + lastNow.server_version : ''); $('about').style.display = '-webkit-flex'; $('about').style.display = 'flex'; }
 function closeAbout(){ aboutOpen = false; $('about').style.display = 'none'; }
@@ -2598,6 +2739,7 @@ $('batmodal').onclick = function(e){ if (e.target === this) closeBatModal(); };
 
 /* Android / TV / browser Back handler: unwinds modals, Settings, pinned tooltips, and tabs cleanly before exiting */
 window.onBackPress = function(){
+  if (updModalOpen) { closeUpdModal(); return true; }
   if (aboutOpen) { closeAbout(); return true; }
   if ($('capdlg').style.display === 'flex' || $('capdlg').style.display === '-webkit-flex') { closeCap(); return true; }
   if (batModalOpen) { closeBatModal(); return true; }
@@ -2682,6 +2824,17 @@ document.addEventListener('keydown', function(e){
     return;
   }
   if (!((k >= 37 && k <= 40) || k === 13 || k === 23)) return;
+  if (updModalOpen) {
+    e.preventDefault();
+    if (k === 37 || k === 38) setUpdFocus(updFocus - 1);
+    else if (k === 39 || k === 40) setUpdFocus(updFocus + 1);
+    else if (k === 13 || k === 23) {
+      if (updFocus === 0) $('upd-go').click();
+      else if (updFocus === 1) $('upd-gh').click();
+      else closeUpdModal();
+    }
+    return;
+  }
   if (batModalOpen) {
     e.preventDefault();
     if (k === 37) bmSeekIdx(bmIdx - 15);
@@ -2751,7 +2904,14 @@ function clock(){
 setRow('tabs'); clock();
 waiting('Connecting To Your Inverter');
 loadConfig(function(){ applyPages(); show(page); if (CFG.app && !CFG.configured) openSetup(); tick();
-  if (CFG.configured) { setTimeout(checkForServer, 4000); setTimeout(checkForUpdate, 8000); } });
+  if (CFG.configured) setTimeout(checkForServer, 4000);
+  if (CFG.app && CFG.version) setTimeout(function(){ checkForUpdate(false); }, 1500); });
+window.onAppResume = function(){
+  if (CFG.app && CFG.version && !updModalOpen && Date.now() - lastUpdCheck > 21600000) checkForUpdate(false);
+};
+document.addEventListener('visibilitychange', function(){
+  if (!document.hidden && window.onAppResume) window.onAppResume();
+}, false);
 setInterval(tick, 3000); setInterval(clock, 1000);
 setInterval(function(){ var p = PAGES[page]; if (ymd(dayRef) === ymd(new Date())) { if (p === 'day') loadDay(); if (p === 'details') loadDetails(); } }, 60000);
 </script>

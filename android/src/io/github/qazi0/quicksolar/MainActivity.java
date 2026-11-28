@@ -96,6 +96,7 @@ public final class MainActivity extends Activity {
         }, "inverter-poll");
         poller = t;
         t.start();
+        if (web != null) web.evaluateJavascript("window.onAppResume&&window.onAppResume()", null);
     }
 
     @Override protected void onPause() {
@@ -134,8 +135,8 @@ public final class MainActivity extends Activity {
 
             if ("/api/config".equals(path)) return json(configJson());
             if ("/api/config/save".equals(path)) { save(req.getUrl()); return json(configJson()); }
-            if ("/api/latest".equals(path)) {          // newest release on GitHub, for the "update available" notice
-                String body = fetch("https://api.github.com/repos/qazi0/solard/releases/latest", 5000);
+            if ("/api/latest".equals(path)) {          // newest release on GitHub, for the "update available" dialog
+                String body = fetch("https://api.github.com/repos/qazi0/solard/releases/latest", 5000, 8000, "QuickSolar/" + versionName());
                 return json(body != null ? body : "{}");
             }
             if ("/api/discover".equals(path)) return json(Discovery.run("1".equals(req.getUrl().getQueryParameter("servers"))));
@@ -221,10 +222,18 @@ public final class MainActivity extends Activity {
     }
 
     private static String fetch(String url, int readTimeoutMs) {
+        return fetch(url, 1200, readTimeoutMs, null);
+    }
+
+    private static String fetch(String url, int connectTimeoutMs, int readTimeoutMs, String userAgent) {
         try {
             HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-            c.setConnectTimeout(1200);
+            c.setConnectTimeout(connectTimeoutMs);
             c.setReadTimeout(readTimeoutMs);
+            if (userAgent != null) {
+                c.setRequestProperty("User-Agent", userAgent);
+                c.setRequestProperty("Accept", "application/vnd.github+json");
+            }
             if (c.getResponseCode() != 200) { c.disconnect(); return null; }
             InputStream in = c.getInputStream();
             ByteArrayOutputStream out = new ByteArrayOutputStream();
