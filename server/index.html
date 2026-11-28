@@ -64,15 +64,20 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
 .load-pill .ldot.off i{background:#ff6b5e;box-shadow:0 0 8px rgba(255,107,94,.65)}
 .load-pill .lsep{width:1px;height:13px;background:rgba(255,255,255,.16);margin:0 11px}
 .side{-webkit-flex:1;flex:1;margin-left:22px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
-.side .card{-webkit-flex:1 1 auto;flex:1 1 auto;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;padding:2.4vh 28px}
-.side .card + .card{margin-top:18px}
-.socrow{display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end;margin-top:4px}
-.soc{font-weight:300;line-height:.95;letter-spacing:-2px}
-.soc .n{font-size:11vh;font-weight:300}
-.soc .u{font-size:4.6vh;margin-left:6px;color:#a3a8b1;letter-spacing:0}
-.bstate{margin-left:auto;text-align:right;font-size:2.5vh;font-weight:600;color:#a3a8b1;padding-bottom:1vh;letter-spacing:1px}
-.bstate b{display:block;font-size:4.6vh;font-weight:600;color:#f3f4f6;margin-top:2px;letter-spacing:0}
-.batt{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:1.8vh 0}
+.side .card{-webkit-flex:1 1 auto;flex:1 1 auto;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;padding:1.8vh 26px}
+.side .card + .card{margin-top:14px}
+.socrow{display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end;margin-top:2px;cursor:pointer;border-radius:12px}
+.soc{font-weight:300;line-height:.95;letter-spacing:-2px;display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline}
+.soc .n{font-size:9.8vh;font-weight:300}
+.soc .u{font-size:4.2vh;margin-left:6px;color:#a3a8b1;letter-spacing:0}
+.soc .soc-hint{margin-left:10px;font-size:1.6vh;font-weight:600;letter-spacing:1px;color:#6f7683;background:#1e2128;
+  border:1px solid #2b303a;border-radius:7px;padding:3px 7px;vertical-align:middle;line-height:1.2}
+.socrow:hover .soc-hint{color:#ffc94d;border-color:#444b59}
+.buy-line{font-size:2vh;color:#9cbdf7;margin-top:.35vh;font-weight:500;line-height:1.25}
+.buy-line strong{font-weight:600;color:#e9f1ff}
+.bstate{margin-left:auto;text-align:right;font-size:2.3vh;font-weight:600;color:#a3a8b1;padding-bottom:.6vh;letter-spacing:1px}
+.bstate b{display:block;font-size:4.2vh;font-weight:600;color:#f3f4f6;margin-top:2px;letter-spacing:0}
+.batt{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:1.3vh 0}
 .batt-body{position:relative;-webkit-flex:1;flex:1;height:4.4vh;border:2px solid #3a3f49;border-radius:11px;padding:4px}
 .batt-body i{display:block;height:100%;border-radius:6px;background-color:#3ddc84;
   background-image:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 60%);
@@ -99,7 +104,7 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
 .eta-row em .soon.grid{color:#6ea8ff}
 .eta-row em .soon.warn{color:#ff6b5e}
 .bat-rec{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;-webkit-justify-content:space-between;justify-content:space-between;
-  -webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:2.9vh;padding-top:1.1vh;border-top:1px solid #262a32;font-size:2vh;color:#a3a8b1;line-height:1.35}
+  -webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:2.3vh;padding-top:.9vh;border-top:1px solid #262a32;font-size:1.95vh;color:#a3a8b1;line-height:1.3}
 .bat-rec .rk{font-size:1.7vh;font-weight:600;letter-spacing:1.2px;color:#80858f;white-space:nowrap;margin-right:10px}
 .bat-rec .rv{color:#c4c8cf;font-weight:500}
 .bat-rec .rv strong{font-weight:600;color:#ffc94d}
@@ -167,21 +172,41 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
 .tile b .nd{font-size:24px;color:#6c717b;font-weight:400;line-height:44px}
 .tile span{display:block;font-size:18px;color:#a3a8b1;margin-top:4px;white-space:nowrap}
 .chart{background:#16181d;border-radius:20px;margin-top:14px;position:relative;padding:14px 18px 10px}
-.chart .ch{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;height:26px}
-.chart .keys{margin-left:auto;font-size:16px;color:#a3a8b1}
-.key{display:inline-block;padding:4px 11px;margin-left:6px;border-radius:14px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.chart .ch{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;min-height:28px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.chart .keys{margin-left:auto;font-size:15px;color:#a3a8b1;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.key{display:inline-block;padding:4px 10px;margin-left:4px;border-radius:14px;cursor:pointer;-webkit-user-select:none;user-select:none;white-space:nowrap}
 .key:hover{background:#1f2228}
-.key.off{opacity:.38;text-decoration:line-through}
+.key.off{opacity:.35;text-decoration:line-through}
 .key.focus{box-shadow:0 0 0 2px #ffb13b}
-.chart .keys .key i{margin:0 7px 4px 0}
-.reset{margin-left:14px;font-size:14px;color:#1a1204;background:#ffb13b;border-radius:12px;padding:3px 10px;cursor:pointer}
+.chart .keys .key i{margin:0 6px 3px 0}
+.zctl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-left:14px;background:#0f1115;border:1px solid #242832;border-radius:10px;padding:2px;-webkit-user-select:none;user-select:none}
+.zctl span{padding:3px 8px;border-radius:7px;font-size:12px;font-weight:600;letter-spacing:.6px;color:#8b909a;cursor:pointer;line-height:1.3;white-space:nowrap}
+.zctl span:hover{color:#f3f4f6;background:#1c2028}
+.zctl span.on{background:#282d38;color:#ffc94d}
+.zctl span.dis{opacity:.28;pointer-events:none}
+.zctl u{display:inline-block;width:1px;height:14px;background:#262a34;margin:0 3px;text-decoration:none}
+.reset{margin-left:10px;font-size:12px;font-weight:600;color:#1a1204;background:#ffb13b;border-radius:10px;padding:3px 9px;cursor:pointer}
 .chart svg{cursor:crosshair;touch-action:pan-y}
-.tip{position:absolute;top:44px;display:none;background:#0d1015;border:1px solid #2a2f38;border-radius:12px;padding:10px 12px;
-  font-size:14px;color:#e9ecf1;pointer-events:none;z-index:5;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.tip{position:absolute;top:44px;display:none;background:rgba(12,15,20,.95);border:1px solid #2d3340;border-radius:14px;padding:10px 13px;
+  font-size:13.5px;color:#e9ecf1;pointer-events:none;z-index:8;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.55);min-width:176px}
+.tip.pin{pointer-events:auto;border-color:#444d5e}
+.tip-hd{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;
+  margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid #232833}
+.tip-hd b{display:inline;font-weight:600;font-size:14px;margin:0;color:#ffffff}
+.tip-hd .tip-x{margin-left:14px;width:20px;height:20px;line-height:19px;text-align:center;border-radius:10px;background:#232833;
+  color:#a3a8b1;font-size:14px;font-weight:600;cursor:pointer;display:inline-block}
+.tip-hd .tip-x:hover{background:#343b4a;color:#ffffff}
+.tip-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;
+  color:#b9bec8;line-height:1.6;font-size:13px}
+.tip-row em{font-style:normal;font-weight:600;color:#f3f4f6;margin-left:16px}
+.tip-row.sep{margin-top:4px;padding-top:4px;border-top:1px solid #232833}
+.tip-go{display:block;margin-top:7px;padding:5px 0;text-align:center;border-radius:8px;background:#232833;color:#ffc94d;
+  font-size:12px;font-weight:600;letter-spacing:.4px;cursor:pointer}
+.tip-go:hover{background:#2d3444}
 .tip b{display:block;font-weight:600;margin-bottom:4px}
 .tip span{display:block;color:#c4c8cf;line-height:1.55}
 .tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:7px}
-.chart .keys i{display:inline-block;width:14px;height:4px;border-radius:2px;margin:0 7px 4px 20px;vertical-align:middle}
+.chart .keys i{display:inline-block;width:14px;height:4px;border-radius:2px;margin:0 7px 4px 16px;vertical-align:middle}
 .chart svg{display:block;width:100%}
 .empty{position:absolute;left:0;right:0;top:50%;margin-top:-14px;text-align:center;font-size:22px;color:#6c717b}
 .ax{font-size:15px;fill:#7d828c}
@@ -201,6 +226,40 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
 @-webkit-keyframes pop{from{-webkit-transform:scale(.8);opacity:0}} @keyframes pop{from{transform:scale(.8);opacity:0}}
 .dots{width:34px;height:34px;margin-right:6px;border-radius:17px;cursor:pointer;display:none;text-align:center;line-height:34px;font-size:24px;color:#c4c8cf;font-weight:700;opacity:.75}
 #about,#capdlg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:80;background:rgba(8,9,12,.72);display:none;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+#batmodal{position:fixed;left:0;top:0;right:0;bottom:0;z-index:95;background:rgba(7,9,13,.82);display:none;-webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;padding:20px;opacity:0;-webkit-transition:opacity .22s ease;transition:opacity .22s ease}
+#batmodal.open{opacity:1}
+#batmodal .bm-card{background:#15181f;border:1px solid #282d38;border-radius:24px;padding:22px 26px 20px;width:100%;max-width:860px;
+  box-shadow:0 24px 64px rgba(0,0,0,.65);-webkit-transform:scale(.94) translateY(10px);transform:scale(.94) translateY(10px);
+  -webkit-transition:-webkit-transform .24s cubic-bezier(.16,1,.3,1);transition:transform .24s cubic-bezier(.16,1,.3,1)}
+#batmodal.open .bm-card{-webkit-transform:scale(1) translateY(0);transform:scale(1) translateY(0)}
+.bm-hd{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between}
+.bm-hd .bm-t{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.bm-hd h3{font-size:20px;font-weight:600;color:#f3f4f6;margin-right:12px}
+.bm-hd .bm-sub{font-size:13px;color:#8b909a;font-weight:500}
+.bm-x{width:34px;height:34px;border-radius:17px;background:#222630;color:#c4c8cf;font-size:22px;line-height:33px;text-align:center;cursor:pointer;-webkit-flex:none;flex:none}
+.bm-x:hover{background:#2f3544;color:#ffffff}
+.bm-stats{display:-webkit-flex;display:flex;margin-top:14px}
+.bm-st{-webkit-flex:1;flex:1;background:#101217;border:1px solid #20242d;border-radius:14px;padding:10px 14px;margin-left:10px;min-width:0}
+.bm-st:first-child{margin-left:0}
+.bm-st span{display:block;font-size:10.5px;font-weight:600;letter-spacing:1.1px;color:#80858f}
+.bm-st b{display:block;font-size:21px;font-weight:600;color:#f3f4f6;margin-top:2px;white-space:nowrap}
+.bm-st b small{font-size:12px;color:#a3a8b1;font-weight:500;margin-left:3px}
+.bm-read{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:14px;padding:9px 14px;border-radius:12px;background:#0e1015;border:1px solid #222630;
+  font-size:13px;color:#a3a8b1;min-height:40px}
+.bm-read .bm-when{font-weight:600;color:#ffffff;margin-right:12px;white-space:nowrap}
+.bm-read .bm-vals{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center}
+.bm-read .bm-v{margin-left:14px;white-space:nowrap}
+.bm-read .bm-v:first-child{margin-left:0}
+.bm-read .bm-v i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.bm-read .bm-v em{font-style:normal;font-weight:600;color:#f3f4f6;margin-left:4px}
+.bm-plot{position:relative;margin-top:10px;background:#0e1015;border:1px solid #20242d;border-radius:16px;padding:12px 12px 8px}
+.bm-plot svg{display:block;width:100%;height:230px;cursor:crosshair;touch-action:none}
+.bm-foot{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;
+  margin-top:10px;font-size:12px;color:#7d828c}
+.bm-leg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin:0 5px 3px 14px;vertical-align:middle}
+.bm-leg i:first-child{margin-left:0}
 #about .card2,#capdlg .card2{background:#16181d;border-radius:22px;padding:28px 30px 20px;width:320px;max-width:86%;text-align:center}
 #about .lg{width:72px;height:72px;border-radius:18px;background:#0f1115;margin:0 auto}
 #about h3,#capdlg h3{font-size:24px;font-weight:600;margin-top:14px}
@@ -353,6 +412,8 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
   .side .card{padding:14px 16px;-webkit-flex:none;flex:none}
   .cap{font-size:11px;letter-spacing:1.4px}
   .soc .n{font-size:52px} .soc .u{font-size:22px;margin-left:3px}
+  .soc .soc-hint{font-size:9.5px;padding:2px 6px;margin-left:7px}
+  .buy-line{font-size:12.5px;margin-top:3px}
   .bstate{font-size:11px;padding-bottom:4px} .bstate b{font-size:19px}
   .batt{margin:10px 0} .batt-body{height:24px;border-radius:8px;padding:3px} .batt-body i{border-radius:4px} .batt-body u{top:3px;bottom:3px} .batt-nub{width:4px;height:10px}
   .eta b{font-size:24px} .eta b small{font-size:13px;margin:0 6px 0 3px}
@@ -378,12 +439,28 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
   .tile{-webkit-flex:1 1 40%;flex:1 1 40%;margin:0 8px 8px 0 !important;padding:10px 12px;border-radius:12px}
   .tile b{font-size:21px} .tile b small{font-size:11px;margin-left:3px} .tile b .nd{font-size:14px;line-height:25px}
   .tile span{font-size:11px;white-space:normal;margin-top:2px}
-  .chart{padding:10px 10px 6px;border-radius:12px;margin-top:2px}
+  .chart{padding:10px 10px 6px;border-radius:12px;margin-top:8px}
   .chart .ch{height:auto;-webkit-flex-wrap:wrap;flex-wrap:wrap}
-  .chart .keys{margin:4px 0 2px;font-size:11px;width:100%}
-  .chart .keys .key i{width:10px;height:3px;margin:0 4px 3px 0} .key{padding:3px 7px;margin:0 2px 0 0} .tip{font-size:12px;top:56px}
-  #day-power{height:170px !important}
-  #day-soc{height:90px !important}
+  .chart .keys{margin:5px 0 2px;font-size:11px;width:100%}
+  .chart .keys .key i{width:10px;height:3px;margin:0 4px 2px 0} .key{padding:3px 7px;margin:0 2px 0 0}
+  .zctl{margin-left:auto;padding:2px}
+  .zctl span{padding:3px 6px;font-size:10.5px}
+  .tip{font-size:12px;top:74px;padding:8px 11px;min-width:154px}
+  .tip-hd b{font-size:12.5px} .tip-row{font-size:11.5px}
+  #batmodal{padding:12px}
+  #batmodal .bm-card{padding:16px 14px 14px;border-radius:18px}
+  .bm-hd h3{font-size:16px} .bm-hd .bm-sub{font-size:11.5px;width:100%;margin-top:2px}
+  .bm-stats{-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:10px -6px 0 0}
+  .bm-st{-webkit-flex:1 1 44%;flex:1 1 44%;margin:0 6px 6px 0 !important;padding:8px 10px;border-radius:11px}
+  .bm-st b{font-size:16.5px}
+  .bm-read{padding:8px 10px;font-size:11.5px;margin-top:8px}
+  .bm-read .bm-vals{width:100%;margin-top:4px}
+  .bm-read .bm-v{margin:2px 12px 0 0}
+  .bm-plot{padding:8px 6px 4px} .bm-plot svg{height:185px}
+  .bm-foot{font-size:10.5px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .bm-leg{margin-top:4px} .bm-leg i{margin-left:10px}
+  #day-power{height:190px !important}
+  #day-soc{height:96px !important}
   #hist-bars{height:240px !important}
   .empty{font-size:13px;padding:0 16px}
   .ax{font-size:10px}
@@ -624,7 +701,7 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
           <text x="383" y="126" class="sv"><tspan id="v-solar">–</tspan><tspan id="u-solar" class="su"></tspan></text>
           <text x="383" y="148" class="sl">Solar</text>
           <text x="80"  y="548" class="sv"><tspan id="v-grid">–</tspan><tspan id="u-grid" class="su"></tspan></text>
-          <text x="80"  y="573" class="sl">Grid</text>
+          <text x="80"  y="573" class="sl" id="l-grid">Grid</text>
           <text x="335" y="548" class="sv"><tspan id="v-home">–</tspan><tspan id="u-home" class="su"></tspan></text>
           <text x="335" y="573" class="sl">Loads</text>
           <text x="678" y="548" class="sv" text-anchor="end"><tspan id="v-bat">–</tspan><tspan id="u-bat" class="su"></tspan><tspan id="v-batpct" class="sp"></tspan></text>
@@ -638,8 +715,8 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
       <div class="side">
         <div class="card">
           <div class="cap">BATTERY</div>
-          <div class="socrow">
-            <div class="soc"><span class="n" id="soc">–</span><span class="u">%</span></div>
+          <div class="socrow" id="soc-open" title="View 24-Hour Battery Usage">
+            <div class="soc"><span class="n" id="soc">–</span><span class="u">%</span><span class="soc-hint">24H &#8250;</span></div>
             <div class="bstate" id="bstate"></div>
           </div>
           <div class="batt"><div class="batt-body"><i id="gauge" style="width:0"></i><u id="reserve"></u></div><span class="batt-nub"></span></div>
@@ -662,7 +739,12 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
       <span class="hint"></span></div>
     <div class="tiles" id="day-tiles"></div>
     <div class="chart">
-      <div class="ch"><span class="cap">POWER</span><span class="note" id="day-note"></span><span class="reset" id="day-reset" style="display:none">Reset Zoom</span>
+      <div class="ch"><span class="cap">POWER</span><span class="note" id="day-note"></span>
+        <span class="zctl" id="day-zctl">
+          <span data-span="180">3H</span><span data-span="360">6H</span><span data-span="720">12H</span><span data-span="1440">24H</span>
+          <u></u><span data-pan="-1" title="Pan Earlier">&#8249;</span><span data-pan="1" title="Pan Later">&#8250;</span>
+          <u></u><span data-z="1.4" title="Zoom Out">&minus;</span><span data-z="0.7" title="Zoom In">+</span>
+        </span>
         <span class="keys" id="day-keys"></span></div>
       <div class="tip" id="day-tip"></div>
       <svg id="day-power" viewBox="0 0 1180 200" preserveAspectRatio="none" style="height:200px"></svg>
@@ -685,6 +767,17 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
     <p>Usable capacity of all battery modules, for the time left estimates. Saved on the server.</p>
     <span class="su-num"><input id="capdlg-in" type="number" inputmode="decimal" step="0.1" min="0.5" placeholder="15"><small>kWh</small></span>
     <div class="su-btn pri" id="capdlg-save">Save</div><div class="su-btn sec" id="capdlg-cancel">Cancel</div></div></div>
+
+  <!-- ================= 24H BATTERY MODAL ================= -->
+  <div id="batmodal"><div class="bm-card">
+    <div class="bm-hd"><div class="bm-t"><h3>Battery · Last 24 Hours</h3><span class="bm-sub" id="bm-sub"></span></div>
+      <span class="bm-x" id="bm-close" title="Close">&times;</span></div>
+    <div class="bm-stats" id="bm-stats"></div>
+    <div class="bm-read" id="bm-read">Drag or hover on the chart to inspect any minute</div>
+    <div class="bm-plot"><svg id="bm-svg" viewBox="0 0 800 230" preserveAspectRatio="none"></svg><div class="empty" id="bm-empty" style="display:none"></div></div>
+    <div class="bm-foot"><span>Drag or tap to scrub through the last 24 hours</span>
+      <span class="bm-leg"><i style="background:#3ddc84"></i>Battery %<i style="background:#ff8a5c"></i>Discharging<i style="background:#38bdf8"></i>Charging</span></div>
+  </div></div>
 
   <!-- ================= SETUP ================= -->
   <div id="setup"><div class="box">
@@ -731,8 +824,8 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
       <span class="hint" id="hist-hint"></span></div>
     <div class="tiles" id="hist-tiles"></div>
     <div class="chart" style="-webkit-flex:1;flex:1;min-height:0">
-      <div class="ch"><span class="cap" id="hist-cap">ENERGY PER DAY</span><span class="keys">
-        <i style="background:#ffc94d"></i>Solar Made<i style="background:#b388ff"></i>House Used<i style="background:#3ddc84"></i>From Battery</span></div>
+      <div class="ch"><span class="cap" id="hist-cap">ENERGY PER DAY</span><span class="keys" id="hist-keys"></span></div>
+      <div class="tip" id="hist-tip"></div>
       <svg id="hist-bars" viewBox="0 0 1180 400" preserveAspectRatio="none" style="height:400px"></svg>
       <div class="empty" id="hist-empty">No Data Recorded Yet</div>
     </div>
@@ -1003,10 +1096,11 @@ function renderNow(d){
   $('v-batpct').textContent = '  ' + b.soc + '%';
   $('v-batpct').style.fill = bst === 'chg' ? '#ffc94d' : b.soc <= b.reserve + 10 ? '#ff6b5e' : b.soc < 35 ? '#ffc15e' : '#3ddc84';
   $('l-bat').textContent = bst === 'dis' ? 'Battery · Discharging' : bst === 'chg' ? 'Battery · Charging' : atLimit ? 'Battery · Full' : 'Battery';
-  var buying = d.grid.up && d.grid.w < -20, vg = $('v-grid');
+  var buying = d.grid.up && d.grid.w < -20, vg = $('v-grid'), buyActive = !!(d.grid.buy_active && d.grid.buy_since_ts > 0);
   if (!d.grid.up)   { tweens['v-grid'] = null; vg.textContent = 'Grid Off'; vg.style.fill = '#ffc15e'; $('u-grid').textContent = ''; }
   else if (!buying) { tweens['v-grid'] = null; vg.textContent = 'Connected'; vg.style.fill = '#ffffff'; $('u-grid').textContent = ''; }
   else              { vg.style.fill = '#ffffff'; tween('v-grid', d.grid.w, num); $('u-grid').textContent = unit(d.grid.w); }
+  if ($('l-grid')) $('l-grid').textContent = buyActive ? 'Grid · Since ' + clock12(new Date(d.grid.buy_since_ts)) : 'Grid';
 
   /* grid off: pole fades, cable becomes a dashed "disconnected" line */
   $('pole').setAttribute('opacity', d.grid.up ? 1 : .38);
@@ -1109,7 +1203,13 @@ function renderNow(d){
     recHtml = '<div class="bat-rec"><span class="rk">TO REACH SUNRISE</span><span class="rv">Add <strong>+' + ad.addKwh + ' kWh</strong> (' +
       ad.mods + ' &times; ' + ad.mod + ' kWh) &middot; ' + plan.shortKwh.toFixed(1) + ' kWh short</span></div>';
   }
-  var eta = '<span class="cap">' + cap + '</span><b>' + head + '</b>' +
+  var buyHtml = '';
+  if (buyActive) {
+    var bk = d.grid.buy_kwh != null ? d.grid.buy_kwh : 0;
+    var uLbl = Math.abs(bk - 1) < 0.05 ? 'unit' : 'units';
+    buyHtml = '<div class="buy-line">Bought <strong>' + bk.toFixed(1) + ' ' + uLbl + '</strong> since ' + clock12(new Date(d.grid.buy_since_ts)) + '</div>';
+  }
+  var eta = '<span class="cap">' + cap + '</span><b>' + head + '</b>' + buyHtml +
     '<div class="eta-row">' +
     '<div><span>' + (night ? 'SUNRISE IN' : 'SUNSET IN') + '</span><em>' + durText(Math.max(0, horizon)) + '</em></div>' +
     (capKnown ? '<div><span>' + (night ? 'LEFT AT SUNRISE' : 'AT SUNSET') + '</span><em>' + Math.round(projSoc) + '%<small>(' +
@@ -1174,62 +1274,187 @@ var SERIES = [
   { k: 'bat',  idx: 3, sign: 1,  name: 'Battery' },
   { k: 'grid', idx: 4, sign: -1, name: 'Grid' }
 ];
-var keyFocus = 0;
+var keyFocus = 0, dayUserZoom = false;
+var crossPin = null, crossHover = null, pwrGeo = null, socGeo = null;
+function updateZctl(){
+  var zc = $('day-zctl'); if (!zc) return;
+  var span = Math.round(VX1 - VX0);
+  [].forEach.call(zc.children, function(el){
+    var sp = el.getAttribute('data-span'), pan = el.getAttribute('data-pan'), z = el.getAttribute('data-z');
+    if (sp) el.className = Math.abs(span - (+sp)) <= 12 ? 'on' : '';
+    else if (pan) el.className = (+pan < 0 ? VX0 <= 1 : VX1 >= 1439) ? 'dis' : '';
+    else if (z) el.className = (+z > 1 ? span >= 1438 : span <= 32) ? 'dis' : '';
+  });
+}
 function drawKeys(){
   $('day-keys').innerHTML = SERIES.map(function(sr, i){
+    var col = sr.k === 'load' ? '#d4b8ff' : C[sr.k];
     return '<span class="key' + (HIDE[sr.k] ? ' off' : '') + (row === 'series' && i === keyFocus ? ' focus' : '') +
-           '" data-k="' + sr.k + '"><i style="background:' + C[sr.k] + '"></i>' + sr.name + '</span>';
+           '" data-k="' + sr.k + '"><i style="background:' + col + '"></i>' + sr.name + '</span>';
   }).join('');
-  $('day-reset').style.display = VX0 > 0 || VX1 < 1440 ? '' : 'none';
+  updateZctl();
 }
 function toggleSeries(k){ HIDE[k] = !HIDE[k]; drawKeys(); drawPower(); }
 
-/* Power curve: zero in the middle, same scale above and below, scaled to the
-   lines that are visible in the current window. */
+/* Smooth quadratic midpoint path (never overshoots extrema, fast in Chromium 39). */
+function smoothPath(seg){
+  if (!seg.length) return '';
+  if (seg.length === 1) return 'M' + seg[0][0].toFixed(1) + ' ' + seg[0][1].toFixed(1);
+  var d = 'M' + seg[0][0].toFixed(1) + ' ' + seg[0][1].toFixed(1);
+  if (seg.length === 2) return d + ' L' + seg[1][0].toFixed(1) + ' ' + seg[1][1].toFixed(1);
+  for (var i = 1; i < seg.length - 1; i++) {
+    var mx = (seg[i][0] + seg[i + 1][0]) / 2, my = (seg[i][1] + seg[i + 1][1]) / 2;
+    d += ' Q' + seg[i][0].toFixed(1) + ' ' + seg[i][1].toFixed(1) + ' ' + mx.toFixed(1) + ' ' + my.toFixed(1);
+  }
+  var last = seg[seg.length - 1];
+  return d + ' L' + last[0].toFixed(1) + ' ' + last[1].toFixed(1);
+}
+
+/* Sample visible points into clean segments for a series; buckets lightly when zoomed out
+   so 1440 points on a narrow screen don't alias into jitter, while preserving sharp transitions. */
+function seriesSegs(pts, idx, sign, yFn){
+  var span = VX1 - VX0, plotW = Math.max(200, W - PADL - PADR);
+  var bkt = span / plotW > 1.35 ? Math.min(5, Math.max(2, Math.round(span / plotW * 1.4))) : 1;
+  var segs = [], cur = [], prevM = -99, i, p;
+  for (i = 0; i < pts.length; i++) {
+    p = pts[i];
+    if (p[0] < VX0 - 6 || p[0] > VX1 + 6) { if (cur.length) { segs.push(cur); cur = []; } prevM = -99; continue; }
+    if (prevM >= 0 && p[0] - prevM > 5) { if (cur.length) { segs.push(cur); cur = []; } }
+    prevM = p[0];
+    if (bkt === 1) {
+      cur.push([xMin(p[0]), yFn(sign * p[idx] / 1000)]);
+    } else {
+      var v0 = sign * p[idx], sumM = p[0], sumV = v0, cnt = 1;
+      while (cnt < bkt && i + 1 < pts.length) {
+        var nx = pts[i + 1];
+        if (nx[0] > VX1 + 6 || nx[0] - pts[i][0] > 5) break;
+        var vn = sign * nx[idx];
+        if (Math.abs(vn - v0) > 450 || (v0 <= 25 && vn > 80) || (v0 > 80 && vn <= 25)) break;  /* keep sharp transitions */
+        i++; sumM += nx[0]; sumV += vn; cnt++; prevM = nx[0];
+      }
+      cur.push([xMin(sumM / cnt), yFn(sumV / cnt / 1000)]);
+    }
+  }
+  if (cur.length) segs.push(cur);
+  return segs;
+}
+
+/* Power curve: asymmetric tight Y-axis (no wasted negative half when nothing is charging),
+   translucent gradient area fills for Solar / Battery / Grid + crisp House line on top. */
 function drawPower(){
   var pts = dayPts, svg = $('day-power'), compact = window.innerWidth >= 760 && window.innerHeight <= 760;
-  var H = window.innerWidth < 760 ? 170 : compact ? 174 : 200, top = 8, bottom = H - 22;
+  var H = window.innerWidth < 760 ? 190 : compact ? 180 : 210, top = 10, bottom = H - 22;
   svg.style.height = H + 'px'; fit(svg, H);
-  if (!pts.length) { svg.innerHTML = ''; $('day-soc').innerHTML = ''; $('day-pred').style.display = 'none'; $('day-empty').style.display = 'block'; return; }
+  if (!pts.length) { svg.innerHTML = ''; $('day-soc').innerHTML = ''; $('day-pred').style.display = 'none'; $('day-empty').style.display = 'block'; hideCross(true); return; }
   $('day-empty').style.display = 'none';
-  var m = 1, i, p, v;
-  for (i = 0; i < pts.length; i++) { p = pts[i];
+  var hiRaw = 0.8, loRaw = 0, i, p, v;
+  for (i = 0; i < pts.length; i++) {
+    p = pts[i];
     if (p[0] < VX0 - 1 || p[0] > VX1 + 1) continue;
-    SERIES.forEach(function(sr){ if (!HIDE[sr.k]) m = Math.max(m, Math.abs(p[sr.idx]) / 1000); }); }
-  var step = m <= 2 ? 1 : m <= 6 ? 2 : m <= 12 ? 4 : 5, hi = Math.ceil(m / step) * step, lo = -hi;
-  function y(kw){ return (top + (hi - kw) / (hi - lo) * (bottom - top)).toFixed(1); }
-  var s = clipDefs('cp-power', top, bottom);
-  for (v = lo; v <= hi + 1e-9; v += step)
-    s += '<line x1="' + PADL + '" x2="' + (W - PADR) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v === 0 ? '#5b616d' : '#23262d') + '"' +
-         (v === 0 ? ' stroke-width="2"' : '') + '/><text class="ax" x="' + (PADL - 10) + '" y="' + (+y(v) + 5) + '" text-anchor="end">' + v + ' kW</text>';
-  s += hourAxis(H, top) + '<g clip-path="url(#cp-power)">' + gaps(pts, top, bottom, dayIsToday, dayNowMin);
-  for (var j = SERIES.length - 1; j >= 0; j--) {
-    var sr = SERIES[j]; if (HIDE[sr.k]) continue;
-    var d = '', prev = -99;
-    for (i = 0; i < pts.length; i++) { p = pts[i];
-      if (p[0] < VX0 - 6 || p[0] > VX1 + 6) { prev = -99; continue; }
-      d += (p[0] - prev > 5 ? 'M' : 'L') + xMin(p[0]).toFixed(1) + ' ' + y(sr.sign * p[sr.idx] / 1000) + ' '; prev = p[0]; }
-    if (d) s += '<path d="' + d + '" fill="none" stroke="' + C[sr.k] + '" stroke-width="2.5" stroke-linejoin="round"/>';
+    SERIES.forEach(function(sr){
+      if (HIDE[sr.k]) return;
+      var kw = sr.sign * p[sr.idx] / 1000;
+      if (kw > hiRaw) hiRaw = kw;
+      if (kw < loRaw) loRaw = kw;
+    });
   }
-  s += '</g><line id="xh" x1="0" x2="0" y1="' + top + '" y2="' + bottom + '" stroke="#c4c8cf" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>';
+  var hasNeg = loRaw < -0.08;
+  var totalSpan = hiRaw + (hasNeg ? -loRaw : 0);
+  var step = totalSpan <= 2.4 ? 0.5 : totalSpan <= 6 ? 1 : totalSpan <= 12 ? 2 : totalSpan <= 24 ? 4 : 5;
+  var hi = Math.ceil((hiRaw + step * 0.12) / step) * step;
+  var lo = hasNeg ? -Math.ceil((-loRaw + step * 0.12) / step) * step : 0;
+  function y(kw){ return top + (hi - kw) / (hi - lo) * (bottom - top); }
+  var y0 = y(0);
+  pwrGeo = { top: top, bottom: bottom, hi: hi, lo: lo };
+
+  var s = '<defs>' +
+    '<clipPath id="cp-power"><rect x="' + PADL + '" y="' + (top - 4) + '" width="' + (W - PADL - PADR) + '" height="' + (bottom - top + 8) + '"/></clipPath>' +
+    '<clipPath id="cp-pos"><rect x="' + PADL + '" y="' + (top - 4) + '" width="' + (W - PADL - PADR) + '" height="' + Math.max(0, y0 - top + 4).toFixed(1) + '"/></clipPath>' +
+    '<clipPath id="cp-neg"><rect x="' + PADL + '" y="' + y0.toFixed(1) + '" width="' + (W - PADL - PADR) + '" height="' + Math.max(0, bottom - y0 + 4).toFixed(1) + '"/></clipPath>' +
+    '<linearGradient id="gp-pv" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffc94d" stop-opacity=".34"/><stop offset="100%" stop-color="#ffc94d" stop-opacity=".02"/></linearGradient>' +
+    '<linearGradient id="gp-grid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ea8ff" stop-opacity=".34"/><stop offset="100%" stop-color="#6ea8ff" stop-opacity=".03"/></linearGradient>' +
+    '<linearGradient id="gp-batp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3ddc84" stop-opacity=".26"/><stop offset="100%" stop-color="#3ddc84" stop-opacity=".02"/></linearGradient>' +
+    '<linearGradient id="gp-batn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f9d5c" stop-opacity=".04"/><stop offset="100%" stop-color="#1f9d5c" stop-opacity=".30"/></linearGradient>' +
+    '</defs>';
+
+  /* subtle daylight band between sunrise & sunset */
+  var sun = sunTimes(dayRef), rM = sun.rise.getHours() * 60 + sun.rise.getMinutes(), sM = sun.set.getHours() * 60 + sun.set.getMinutes();
+  var dx1 = Math.max(PADL, xMin(rM)), dx2 = Math.min(W - PADR, xMin(sM));
+  if (dx2 > dx1) s += '<rect x="' + dx1.toFixed(1) + '" y="' + top + '" width="' + (dx2 - dx1).toFixed(1) + '" height="' + (bottom - top) + '" fill="rgba(255,201,77,.028)"/>';
+
+  for (v = lo; v <= hi + 1e-6; v = Math.round((v + step) * 100) / 100) {
+    var yv = y(v).toFixed(1), isZ = Math.abs(v) < 1e-6;
+    var lbl = (Math.abs(v - Math.round(v)) < 1e-6 ? String(Math.round(v)) : v.toFixed(1)) + ' kW';
+    s += '<line x1="' + PADL + '" x2="' + (W - PADR) + '" y1="' + yv + '" y2="' + yv + '" stroke="' + (isZ ? '#4c525f' : '#1f232b') + '"' +
+         (isZ ? ' stroke-width="1.5"' : '') + '/><text class="ax" x="' + (PADL - 10) + '" y="' + (+yv + 4) + '" text-anchor="end">' + lbl + '</text>';
+  }
+  s += hourAxis(H, top) + '<g clip-path="url(#cp-power)">' + gaps(pts, top, bottom, dayIsToday, dayNowMin);
+  if (hasNeg) s += '<text class="ax" x="' + (PADL + 8) + '" y="' + (bottom - 5) + '" style="fill:#56606e;font-size:' + (NARROW ? 9 : 10.5) + 'px">Charging &darr;</text>';
+
+  function drawArea(k, idx, sign, strokeCol, fillId, strokeW, clipAttr){
+    if (HIDE[k]) return;
+    var segs = seriesSegs(pts, idx, sign, y);
+    for (var si = 0; si < segs.length; si++) {
+      var seg = segs[si]; if (seg.length < 2) continue;
+      var pd = smoothPath(seg);
+      var area = pd + ' L' + seg[seg.length - 1][0].toFixed(1) + ' ' + y0.toFixed(1) + ' L' + seg[0][0].toFixed(1) + ' ' + y0.toFixed(1) + ' Z';
+      if (fillId) s += '<path d="' + area + '" fill="url(#' + fillId + ')"' + (clipAttr || '') + '/>';
+      if (strokeCol) s += '<path d="' + pd + '" fill="none" stroke="' + strokeCol + '" stroke-width="' + strokeW + '" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+  }
+  /* Back-to-front hierarchy: Grid fill -> Solar fill -> Battery (discharge + charge) -> House foreground line */
+  drawArea('grid', 4, -1, C.grid, 'gp-grid', 2);
+  drawArea('pv', 1, 1, C.pv, 'gp-pv', 2.2);
+  if (!HIDE.bat) {
+    var bSegs = seriesSegs(pts, 3, 1, y);
+    for (var bi = 0; bi < bSegs.length; bi++) {
+      var bs = bSegs[bi]; if (bs.length < 2) continue;
+      var bpd = smoothPath(bs);
+      var bArea = bpd + ' L' + bs[bs.length - 1][0].toFixed(1) + ' ' + y0.toFixed(1) + ' L' + bs[0][0].toFixed(1) + ' ' + y0.toFixed(1) + ' Z';
+      s += '<path d="' + bArea + '" fill="url(#gp-batp)" clip-path="url(#cp-pos)"/>';
+      if (hasNeg) s += '<path d="' + bArea + '" fill="url(#gp-batn)" clip-path="url(#cp-neg)"/>';
+      s += '<path d="' + bpd + '" fill="none" stroke="' + C.bat + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+  }
+  if (!HIDE.load) {
+    var lSegs = seriesSegs(pts, 2, 1, y);
+    for (var li = 0; li < lSegs.length; li++) {
+      var ls = lSegs[li]; if (ls.length < 2) continue;
+      var lpd = smoothPath(ls);
+      /* dark casing makes House line crisp and unmistakable over Grid blue or Battery green */
+      s += '<path d="' + lpd + '" fill="none" stroke="#16181d" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>';
+      s += '<path d="' + lpd + '" fill="none" stroke="#d4b8ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+  }
+
+  s += '</g><line id="xh" x1="0" x2="0" y1="' + top + '" y2="' + bottom + '" stroke="#d4d8e0" stroke-width="1.2" stroke-dasharray="3 3" style="display:none"/>' +
+       '<g id="xh-dots" style="display:none"></g>';
   svg.innerHTML = s;
   drawSoc();
+  /* keep pinned crosshair anchored cleanly across zoom/pan/toggle */
+  if (crossPin != null) {
+    if (crossPin >= VX0 && crossPin <= VX1) renderCrossAt(crossPin, true);
+    else hideCross(false);
+  }
 }
 function drawSoc(){
   var pts = dayPts, svg = $('day-soc'), pred = $('day-pred'), compact = window.innerWidth >= 760 && window.innerHeight <= 760;
-  var H = window.innerWidth < 760 ? 90 : compact ? 86 : 100, top = 6, bottom = H - 22;
+  var H = window.innerWidth < 760 ? 96 : compact ? 84 : 98, top = 6, bottom = H - 22;
   svg.style.height = H + 'px'; fit(svg, H);
   if (!pts.length) { svg.innerHTML = ''; pred.style.display = 'none'; return; }
   function y(v){ return (top + (100 - Math.max(0, Math.min(100, v))) / 100 * (bottom - top)).toFixed(1); }
+  socGeo = { top: top, bottom: bottom };
   var cap = CFG.capacity_kwh > 0 ? CFG.capacity_kwh : (lastNow && lastNow.battery && lastNow.battery.capacity_kwh > 0 ? lastNow.battery.capacity_kwh : 0);
   var res = lastNow && lastNow.battery && lastNow.battery.reserve != null ? lastNow.battery.reserve : 10;
   var lim = lastNow && lastNow.battery && lastNow.battery.charge_limit > 0 ? lastNow.battery.charge_limit : (CFG.charge_limit > 0 ? CFG.charge_limit : 95);
   var sun = sunTimes(dayRef), riseMin = sun.rise.getHours() * 60 + sun.rise.getMinutes(), setMin = sun.set.getHours() * 60 + sun.set.getMinutes();
 
-  var s = clipDefs('cp-soc', top, bottom), i, p, d = '', prev = -99, first = null, last = null;
+  var s = '<defs><clipPath id="cp-soc"><rect x="' + PADL + '" y="' + (top - 4) + '" width="' + (W - PADL - PADR) + '" height="' + (bottom - top + 8) + '"/></clipPath>' +
+          '<linearGradient id="gp-soc" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3ddc84" stop-opacity=".28"/><stop offset="100%" stop-color="#3ddc84" stop-opacity=".02"/></linearGradient></defs>',
+      i, p, d = '', prev = -99, first = null, last = null;
   [0, 50, 100].forEach(function(v){
-    s += '<line x1="' + PADL + '" x2="' + (W - PADR) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#23262d"/>' +
-         '<text class="ax" x="' + (PADL - 10) + '" y="' + (+y(v) + 5) + '" text-anchor="end">' + v + '%</text>'; });
+    s += '<line x1="' + PADL + '" x2="' + (W - PADR) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#1f232b"/>' +
+         '<text class="ax" x="' + (PADL - 10) + '" y="' + (+y(v) + 4) + '" text-anchor="end">' + v + '%</text>'; });
   /* subtle reserve floor line */
   if (res > 0 && res < 50) s += '<line x1="' + PADL + '" x2="' + (W - PADR) + '" y1="' + y(res) + '" y2="' + y(res) + '" stroke="#363b45" stroke-dasharray="2 4"/>';
   s += hourAxis(H, top);
@@ -1245,7 +1470,7 @@ function drawSoc(){
     if (W - PADR - xMin(riseMin) > 54) s += '<text class="ax" x="' + (+sx + 5) + '" y="' + (top + 11) + '" style="fill:#b99c52;font-size:' + (NARROW ? 9 : 11) + 'px">Sunrise</text>';
   }
   if (d) s += '<path d="M' + xMin(first).toFixed(1) + ' ' + y(0) + ' ' + d.replace(/^M/, 'L') + 'L' + xMin(last).toFixed(1) + ' ' + y(0) +
-              ' Z" fill="rgba(61,220,132,.14)"/><path d="' + d + '" fill="none" stroke="' + C.bat + '" stroke-width="2.5"/>';
+              ' Z" fill="url(#gp-soc)"/><path d="' + d + '" fill="none" stroke="' + C.bat + '" stroke-width="2.4" stroke-linejoin="round"/>';
 
   /* overnight projection + extra-battery simulation on the chart */
   var predHtml = '';
@@ -1259,7 +1484,6 @@ function drawSoc(){
       }
     }
     var lastPt = pts[pts.length - 1];
-    /* helper: draw dashed gold "+N kWh" curve from midnight (or first pre-sunrise point) to sunrise */
     function simCurve(ad, endMin, tailRateDc){
       if (!prePts.length) return;
       var t0 = prePts[0][0], s0 = prePts[0][5];
@@ -1290,7 +1514,6 @@ function drawSoc(){
     }
 
     if (dayIsToday && dayNowMin < riseMin) {
-      /* live pre-sunrise night */
       var curSoc = lastNow && lastNow.ok ? lastNow.battery.soc : lastPt[5];
       var liveBat = lastNow && lastNow.ok ? lastNow.battery.w_avg : 0;
       var liveLoad = lastNow && lastNow.ok ? lastNow.home_w : lastPt[2];
@@ -1302,7 +1525,6 @@ function drawSoc(){
         var usableNow = Math.max(0, (curSoc - res) / 100 * cap);
         var needRem = rateDc / 1000 * remainH;
         if (atResNow && liveGridUp) {
-          /* already on grid: draw flat on-grid projection + gold "+N kWh" curve */
           s += '<line x1="' + xMin(dayNowMin).toFixed(1) + '" x2="' + xMin(riseMin).toFixed(1) + '" y1="' + y(curSoc) + '" y2="' + y(curSoc) + '" stroke="#6ea8ff" stroke-width="2" stroke-dasharray="4 4"/>';
           var totShort = preRiseImp * 1.07 + needRem;
           var ad = batteryAddon(totShort, cap, res, lim);
@@ -1312,7 +1534,6 @@ function drawSoc(){
             'On grid (' + watts(liveLoad) + ') &middot; <strong>' + totShort.toFixed(1) + ' kWh</strong> short to sunrise</span>' +
             '<span class="sp-r">Add <span class="sp-add">+' + ad.addKwh + ' kWh (' + ad.mods + ' &times; ' + ad.mod + ' kWh)</span> to stay off-grid till sunrise</span>';
         } else if (needRem > usableNow + 0.2) {
-          /* discharging and will run out before sunrise */
           var hrsLeft = usableNow * 1000 / rateDc, emptyMin = Math.min(riseMin, dayNowMin + hrsLeft * 60);
           s += '<path d="M' + xMin(dayNowMin).toFixed(1) + ' ' + y(curSoc) + ' L' + xMin(emptyMin).toFixed(1) + ' ' + y(res) +
                ' L' + xMin(riseMin).toFixed(1) + ' ' + y(res) + '" fill="none" stroke="#ff6b5e" stroke-width="2" stroke-dasharray="4 4"/>';
@@ -1323,7 +1544,6 @@ function drawSoc(){
           predHtml = '<span class="sp-l"><i class="sp-dot" style="background:#ff6b5e"></i>At <strong>' + watts(rateDc) + '</strong> draw &middot; Runs out ~<strong>' + minLabel(Math.round(emptyMin)) + '</strong> (' + shortK.toFixed(1) + ' kWh short)</span>' +
             '<span class="sp-r">Add <span class="sp-add">+' + ad2.addKwh + ' kWh (' + ad2.mods + ' &times; ' + ad2.mod + ' kWh)</span> to sustain till sunrise (~' + ad2.endSoc + '% left)</span>';
         } else {
-          /* discharging and lasts past sunrise */
           var endSocOk = Math.max(res, curSoc - needRem / cap * 100);
           s += '<line x1="' + xMin(dayNowMin).toFixed(1) + '" x2="' + xMin(riseMin).toFixed(1) + '" y1="' + y(curSoc) + '" y2="' + y(endSocOk) + '" stroke="#3ddc84" stroke-width="2" stroke-dasharray="4 4"/>';
           s += '<circle cx="' + xMin(riseMin).toFixed(1) + '" cy="' + y(endSocOk) + '" r="3.5" fill="#3ddc84"/>';
@@ -1332,7 +1552,6 @@ function drawSoc(){
         }
       }
     } else if (dayIsToday && dayNowMin > setMin && lastNow && lastNow.ok) {
-      /* live evening after sunset: project to midnight on chart + full night to tomorrow's sunrise */
       var nowD = new Date(), tomRise = sunTimes(new Date(nowD.getTime() + 864e5)).rise;
       var horH = (tomRise - nowD) / 3600000;
       var pl = sunrisePlan(lastNow, nowD, sun, horH, lim);
@@ -1358,7 +1577,6 @@ function drawSoc(){
         }
       }
     } else if (preRiseImp > 0.3 && deplMin >= 0) {
-      /* reviewing a completed night where battery hit reserve before sunrise */
       var pastShort = preRiseImp * 1.07;
       var ad4 = batteryAddon(pastShort, cap, res, lim);
       simCurve(ad4, riseMin, 0);
@@ -1366,86 +1584,165 @@ function drawSoc(){
         '<span class="sp-r"><span class="sp-add">+' + ad4.addKwh + ' kWh (' + ad4.mods + ' &times; ' + ad4.mod + ' kWh)</span> would have lasted till sunrise</span>';
     }
   }
-  s += '</g>';
+  s += '</g><line id="xh-soc" x1="0" x2="0" y1="' + top + '" y2="' + bottom + '" stroke="#d4d8e0" stroke-width="1.2" stroke-dasharray="3 3" style="display:none"/>' +
+       '<circle id="xh-soc-dot" cx="0" cy="0" r="4.5" fill="#3ddc84" stroke="#0c0d10" stroke-width="2" style="display:none"/>';
   svg.innerHTML = s;
   if (predHtml) { pred.innerHTML = predHtml; pred.style.display = '-webkit-flex'; pred.style.display = 'flex'; }
   else { pred.style.display = 'none'; }
 }
 
-/* ---- crosshair readout ---- */
-function crosshair(clientX){
-  var svg = $('day-power'), tip = $('day-tip'), xh = $('xh'), pts = dayPts;
-  if (!pts.length || !xh) return;
-  var r = svg.getBoundingClientRect(), x = (clientX - r.left) * W / r.width, m = minAt(x), best = null, bd = 1e9, i;
-  if (x < PADL || x > W - PADR) { hideCross(); return; }
+/* ---- synchronized sticky crosshair & glowing dots ---- */
+function findNearestPt(m){
+  var pts = dayPts, best = null, bd = 1e9, i, tol = Math.max(6, (VX1 - VX0) / 60);
   for (i = 0; i < pts.length; i++) { var dd = Math.abs(pts[i][0] - m); if (dd < bd) { bd = dd; best = pts[i]; } }
-  if (!best || bd > 6) { hideCross(); return; }
+  return best && bd <= tol ? best : null;
+}
+function renderCrossAt(m, pinned){
+  var svg = $('day-power'), tip = $('day-tip'), xh = $('xh'), dots = $('xh-dots'), xhs = $('xh-soc'), sdot = $('xh-soc-dot');
+  if (!dayPts.length || !xh || !pwrGeo) return;
+  var best = findNearestPt(m);
+  if (!best) { if (!pinned) hideCross(false); return; }
   var px = xMin(best[0]);
   xh.setAttribute('x1', px); xh.setAttribute('x2', px); xh.style.display = '';
-  var html = '<b>' + minLabel(best[0]) + '</b>';
-  if (!HIDE.pv)   html += '<span><i style="background:' + C.pv + '"></i>Solar ' + watts(best[1]) + '</span>';
-  if (!HIDE.load) html += '<span><i style="background:' + C.load + '"></i>House ' + watts(best[2]) + '</span>';
-  if (!HIDE.bat)  html += '<span><i style="background:' + C.bat + '"></i>Battery ' + (best[3] > 20 ? 'Out ' : best[3] < -20 ? 'In ' : '') + watts(best[3]) + '</span>';
-  if (!HIDE.grid) html += '<span><i style="background:' + C.grid + '"></i>Grid ' + (best[4] < -20 ? 'Buying ' + watts(best[4]) : '0 W') + '</span>';
-  html += '<span><i style="background:#e9ecf1"></i>Battery ' + best[5] + '%</span>';
-  tip.innerHTML = html; tip.style.display = 'block';
-  var card = tip.parentNode.getBoundingClientRect(), left = clientX - card.left + 14;
-  if (left + tip.offsetWidth > card.width - 8) left = clientX - card.left - tip.offsetWidth - 14;
-  tip.style.left = Math.max(8, left) + 'px';
+  if (xhs) { xhs.setAttribute('x1', px); xhs.setAttribute('x2', px); xhs.style.display = ''; }
+  if (sdot && socGeo) {
+    var sy = socGeo.top + (100 - Math.max(0, Math.min(100, best[5]))) / 100 * (socGeo.bottom - socGeo.top);
+    sdot.setAttribute('cx', px.toFixed(1)); sdot.setAttribute('cy', sy.toFixed(1)); sdot.style.display = '';
+  }
+  if (dots) {
+    var dh = '';
+    SERIES.forEach(function(sr){
+      if (HIDE[sr.k]) return;
+      var kw = sr.sign * best[sr.idx] / 1000;
+      var py = pwrGeo.top + (pwrGeo.hi - kw) / (pwrGeo.hi - pwrGeo.lo) * (pwrGeo.bottom - pwrGeo.top);
+      var col = sr.k === 'load' ? '#d4b8ff' : C[sr.k];
+      dh += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4.5" fill="' + col + '" stroke="#0c0d10" stroke-width="2"/>';
+    });
+    dots.innerHTML = dh; dots.style.display = '';
+  }
+  var html = '<div class="tip-hd"><b>' + minLabel(best[0]) + '</b>' + (pinned ? '<span class="tip-x" id="day-tip-x">&times;</span>' : '') + '</div>';
+  if (!HIDE.pv)   html += '<div class="tip-row"><span><i style="background:' + C.pv + '"></i>Solar</span><em>' + watts(best[1]) + '</em></div>';
+  if (!HIDE.load) html += '<div class="tip-row"><span><i style="background:#d4b8ff"></i>House</span><em>' + watts(best[2]) + '</em></div>';
+  if (!HIDE.bat)  html += '<div class="tip-row"><span><i style="background:' + C.bat + '"></i>Battery</span><em>' + (best[3] > 20 ? 'Out ' : best[3] < -20 ? 'In ' : '') + watts(best[3]) + '</em></div>';
+  if (!HIDE.grid) html += '<div class="tip-row"><span><i style="background:' + C.grid + '"></i>Grid</span><em>' + (best[4] < -20 ? 'Buying ' + watts(best[4]) : '0 W') + '</em></div>';
+  html += '<div class="tip-row sep"><span><i style="background:#3ddc84"></i>Battery Level</span><em>' + best[5] + '%</em></div>';
+  tip.innerHTML = html;
+  tip.className = 'tip' + (pinned ? ' pin' : '');
+  tip.style.display = 'block';
+  var r = svg.getBoundingClientRect(), card = tip.parentNode.getBoundingClientRect();
+  var screenX = r.left + px / W * r.width;
+  var left = screenX - card.left + 16;
+  if (left + tip.offsetWidth > card.width - 8) left = screenX - card.left - tip.offsetWidth - 16;
+  tip.style.left = Math.max(8, Math.min(card.width - tip.offsetWidth - 8, left)) + 'px';
+  var tx = $('day-tip-x');
+  if (tx) tx.onclick = function(e){ e.stopPropagation(); hideCross(true); };
 }
-function hideCross(){ var xh = $('xh'); if (xh) xh.style.display = 'none'; $('day-tip').style.display = 'none'; }
+function crosshair(clientX, pin){
+  var svg = $('day-power');
+  if (!dayPts.length || !svg) return;
+  var r = svg.getBoundingClientRect(), x = (clientX - r.left) * W / r.width;
+  if (x < PADL || x > W - PADR) { if (!pin && crossPin == null) hideCross(false); return; }
+  var m = minAt(x), best = findNearestPt(m);
+  if (!best) { if (!pin && crossPin == null) hideCross(false); return; }
+  if (pin) {
+    if (crossPin === best[0]) { hideCross(true); return; }
+    crossPin = best[0];
+    renderCrossAt(crossPin, true);
+  } else if (crossPin == null) {
+    crossHover = best[0];
+    renderCrossAt(best[0], false);
+  }
+}
+function hideCross(clearPin){
+  if (clearPin) crossPin = null;
+  if (crossPin != null && !clearPin) return;
+  crossHover = null;
+  ['xh', 'xh-dots', 'xh-soc', 'xh-soc-dot'].forEach(function(id){ var el = $(id); if (el) el.style.display = 'none'; });
+  $('day-tip').style.display = 'none';
+}
 
-/* ---- zoom & pan (mouse wheel / drag, pinch / swipe; double-tap resets) ---- */
-function setWindow(a, b){
+/* ---- zoom & pan (toolbar, mouse wheel / drag, pinch / swipe, tap to pin overlay) ---- */
+function setWindow(a, b, manual){
   var span = Math.max(30, Math.min(1440, b - a));
   if (a < 0) a = 0; if (a + span > 1440) a = 1440 - span;
-  VX0 = a; VX1 = a + span; redrawWindow();
+  VX0 = a; VX1 = a + span;
+  if (manual) dayUserZoom = true;
+  redrawWindow();
 }
 function redrawWindow(){ if (PAGES[page] === 'details') drawDetails(); else { drawKeys(); drawPower(); } }
-function zoomAt(m, factor){ var span = (VX1 - VX0) * factor; setWindow(m - (m - VX0) * factor, m - (m - VX0) * factor + span); }
-function resetZoom(){ setWindow(0, 1440); }
-/* svgs: the charts that share the window; cross(svg, clientX) / hide(): crosshair readout */
+function zoomAt(m, factor){ var span = (VX1 - VX0) * factor; setWindow(m - (m - VX0) * factor, m - (m - VX0) * factor + span, true); }
+function resetZoom(){ dayUserZoom = true; setWindow(0, 1440, true); }
+function setSpan(span){
+  dayUserZoom = true;
+  if (span >= 1440) { setWindow(0, 1440, true); return; }
+  if (dayIsToday) {
+    var sun = sunTimes(dayRef), riseMin = sun.rise.getHours() * 60 + sun.rise.getMinutes();
+    var end = Math.min(1440, Math.max(dayNowMin + 45, dayNowMin < riseMin ? riseMin + 30 : dayNowMin + 30));
+    setWindow(Math.max(0, end - span), Math.max(span, end), true);
+  } else {
+    var mid = crossPin != null ? crossPin : (VX0 + VX1) / 2;
+    setWindow(mid - span / 2, mid + span / 2, true);
+  }
+}
+$('day-zctl').addEventListener('click', function(e){
+  var t = e.target; if (!t || t.tagName !== 'SPAN') return;
+  var sp = t.getAttribute('data-span'), pan = t.getAttribute('data-pan'), z = t.getAttribute('data-z');
+  if (sp) setSpan(+sp);
+  else if (pan) { var d = (VX1 - VX0) * 0.35 * (+pan); setWindow(VX0 + d, VX1 + d, true); }
+  else if (z) zoomAt(crossPin != null ? crossPin : (VX0 + VX1) / 2, +z);
+}, false);
+
+/* svgs: the charts that share the window; cross(svg, clientX, pin) / hide(): crosshair readout */
 function zoomable(svgs, cross, hide){
   var drag = null, pinch = null, lastTap = 0;
   function mAt(svg, clientX){ var r = svg.getBoundingClientRect(); return minAt((clientX - r.left) * W / r.width); }
   svgs.forEach(function(svg){
     svg.addEventListener('wheel', function(e){ e.preventDefault(); zoomAt(mAt(svg, e.clientX), e.deltaY > 0 ? 1.25 : 0.8); }, false);
-    svg.addEventListener('mousedown', function(e){ drag = { x: e.clientX, a: VX0, b: VX1, w: svg.getBoundingClientRect().width }; e.preventDefault(); }, false);
+    svg.addEventListener('mousedown', function(e){ drag = { x: e.clientX, a: VX0, b: VX1, w: svg.getBoundingClientRect().width, moved: false, svg: svg }; e.preventDefault(); }, false);
     svg.addEventListener('dblclick', resetZoom, false);
-    svg.addEventListener('mousemove', function(e){ if (!drag) cross(svg, e.clientX); }, false);
-    svg.addEventListener('mouseleave', hide, false);
+    svg.addEventListener('mousemove', function(e){ if (!drag) cross(svg, e.clientX, false); }, false);
+    svg.addEventListener('mouseleave', function(){ hide(false); }, false);
     svg.addEventListener('touchstart', function(e){
       if (e.touches.length === 2) {
         var a = e.touches[0].clientX, b = e.touches[1].clientX;
         pinch = { d: Math.abs(a - b) || 1, m: mAt(svg, (a + b) / 2), a: VX0, b: VX1 }; drag = null;
       } else if (e.touches.length === 1) {
         var now = Date.now(); if (now - lastTap < 300) { resetZoom(); lastTap = 0; return; } lastTap = now;
-        drag = { x: e.touches[0].clientX, a: VX0, b: VX1, w: svg.getBoundingClientRect().width, moved: false };
-        cross(svg, e.touches[0].clientX);
+        drag = { x: e.touches[0].clientX, a: VX0, b: VX1, w: svg.getBoundingClientRect().width, moved: false, svg: svg };
       }
     }, false);
     svg.addEventListener('touchmove', function(e){
       if (pinch && e.touches.length === 2) {
         e.preventDefault();
         var d = Math.abs(e.touches[0].clientX - e.touches[1].clientX) || 1, f = pinch.d / d, span = (pinch.b - pinch.a) * f;
-        var a = pinch.m - (pinch.m - pinch.a) * f; setWindow(a, a + span); hide();
+        var a = pinch.m - (pinch.m - pinch.a) * f; setWindow(a, a + span, true);
       } else if (drag && e.touches.length === 1) {
         var dx = e.touches[0].clientX - drag.x;
         if (Math.abs(dx) > 8 || drag.moved) {
-          e.preventDefault(); drag.moved = true; hide();
-          var dm = -dx / drag.w * W / (W - PADL - PADR) * (drag.b - drag.a); setWindow(drag.a + dm, drag.b + dm);
-        } else cross(svg, e.touches[0].clientX);
+          e.preventDefault(); drag.moved = true;
+          var dm = -dx / drag.w * W / (W - PADL - PADR) * (drag.b - drag.a); setWindow(drag.a + dm, drag.b + dm, true);
+        }
       }
     }, false);
-    svg.addEventListener('touchend', function(){ pinch = null; drag = null; }, false);
+    svg.addEventListener('touchend', function(){
+      if (drag && !drag.moved) cross(drag.svg, drag.x, true);   /* tap pins the overlay so it stays */
+      pinch = null; drag = null;
+    }, false);
   });
   document.addEventListener('mousemove', function(e){
     if (!drag) return;
-    var dm = -(e.clientX - drag.x) / drag.w * W / (W - PADL - PADR) * (drag.b - drag.a); setWindow(drag.a + dm, drag.b + dm);
+    var dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 5 || drag.moved) {
+      drag.moved = true;
+      var dm = -dx / drag.w * W / (W - PADL - PADR) * (drag.b - drag.a); setWindow(drag.a + dm, drag.b + dm, true);
+    }
   }, false);
-  document.addEventListener('mouseup', function(){ drag = null; }, false);
+  document.addEventListener('mouseup', function(e){
+    if (drag && !drag.moved) cross(drag.svg, e.clientX, true);  /* click pins the overlay so it stays */
+    drag = null;
+  }, false);
 }
-zoomable([$('day-power'), $('day-soc')], function(svg, x){ if (svg.id === 'day-power') crosshair(x); }, hideCross);
+zoomable([$('day-power'), $('day-soc')], function(svg, x, pin){ crosshair(x, pin); }, hideCross);
 function tiles(id, list){
   $(id).innerHTML = list.map(function(t){ return '<div class="tile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('');
 }
@@ -1455,7 +1752,8 @@ var dayIsToday = true, dayNowMin = 0;
 var dayRef = new Date(); dayRef.setHours(12, 0, 0, 0);
 var loadedDay = 0;
 function loadDay(){
-  if (ymd(dayRef) !== loadedDay) { VX0 = 0; VX1 = 1440; hideCross(); loadedDay = ymd(dayRef); }
+  var switching = ymd(dayRef) !== loadedDay;
+  if (switching) { VX0 = 0; VX1 = 1440; dayUserZoom = false; hideCross(true); loadedDay = ymd(dayRef); }
   var d = dayRef, isToday = ymd(d) === ymd(new Date());
   $('day-title').textContent = (isToday ? 'Today · ' : WDAYS[d.getDay()] + ', ') + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
   get('/api/day?d=' + ymdDash(d) + '&x=0', function(e, r){
@@ -1464,7 +1762,14 @@ function loadDay(){
     $('day-note').textContent = fillNote(s);
     $('day-empty').textContent = r.offline ? histOffline() : 'No Data Recorded For This Day';
     dayIsToday = r.today; dayNowMin = r.now_min;
-    dayPts = pts; drawKeys(); drawPower();
+    dayPts = pts;
+    /* smart default window on Today: don't squish 5 AM into 20% of an empty 24h chart */
+    if (!dayUserZoom && dayIsToday && dayNowMin < 960 && pts.length) {
+      var sun = sunTimes(dayRef), riseMin = sun.rise.getHours() * 60 + sun.rise.getMinutes();
+      var endM = Math.min(1440, Math.ceil(Math.max(dayNowMin + 120, dayNowMin < riseMin ? riseMin + 90 : dayNowMin + 120, 360) / 60) * 60);
+      VX0 = 0; VX1 = endM;
+    } else if (switching) { VX0 = 0; VX1 = 1440; }
+    drawKeys(); drawPower();
     if (!s) { tiles('day-tiles', [[ND, 'Solar Made'], [ND, 'House Used'], [ND, 'From Battery'], [ND, 'Peak Solar'], [ND, 'Self-Powered']]); $('day-socnote').textContent = ''; return; }
     var self = s.load > 0 ? Math.max(0, Math.min(100, 100 * (1 - s.import / s.load))) : 100;
     tiles('day-tiles', [
@@ -1490,15 +1795,34 @@ function fillNote(s){ return tc(fillText(s)).replace(/ Min /, ' min ').replace(/
 
 /* ================= WEEK / MONTH / YEAR ================= */
 var histRef = new Date(), histMode = 'week';
+var HSERIES = [
+  { k: 'pv',   c: '#ffc94d', g: 'gh-pv',   name: 'Solar Made' },
+  { k: 'load', c: '#d4b8ff', g: 'gh-load', name: 'House Used' },
+  { k: 'dis',  c: '#3ddc84', g: 'gh-dis',  name: 'From Battery' },
+  { k: 'imp',  c: '#6ea8ff', g: 'gh-imp',  name: 'Grid Import' }
+];
+var HHIDE = {}, histBuckets = [], histHave = 0, histFirst = 0, histPin = -1;
+function drawHistKeys(){
+  var el = $('hist-keys'); if (!el) return;
+  el.innerHTML = HSERIES.map(function(sr){
+    return '<span class="key' + (HHIDE[sr.k] ? ' off' : '') + '" data-hk="' + sr.k + '"><i style="background:' + sr.c + '"></i>' + sr.name + '</span>';
+  }).join('');
+}
+$('hist-keys').addEventListener('click', function(e){
+  var t = e.target; while (t && t !== this && !(t.getAttribute && t.getAttribute('data-hk'))) t = t.parentNode;
+  if (!t || t === this) return;
+  var k = t.getAttribute('data-hk'); HHIDE[k] = !HHIDE[k]; drawHistKeys(); drawBars(histBuckets, histHave, histFirst);
+}, false);
 function histRange(){
-  var r = new Date(histRef.getFullYear(), histRef.getMonth(), histRef.getDate()), a, b, labels = [];
+  var r = new Date(histRef.getFullYear(), histRef.getMonth(), histRef.getDate()), a, b;
   if (histMode === 'week') { var dow = (r.getDay() + 6) % 7; a = new Date(r); a.setDate(r.getDate() - dow); b = new Date(a); b.setDate(a.getDate() + 6); }
   else if (histMode === 'month') { a = new Date(r.getFullYear(), r.getMonth(), 1); b = new Date(r.getFullYear(), r.getMonth() + 1, 0); }
   else { a = new Date(r.getFullYear(), 0, 1); b = new Date(r.getFullYear(), 11, 31); }
   return [a, b];
 }
 function loadHist(){
-  var rg = histRange(), a = rg[0], b = rg[1];
+  histPin = -1; hideHistTip(true); drawHistKeys();
+  var rg = histRange(), a = rg[0], b = rg[1], todayY = ymd(new Date());
   var title = histMode === 'week' ? a.getDate() + ' ' + MONTHS[a.getMonth()].slice(0, 3) + ' – ' + b.getDate() + ' ' + MONTHS[b.getMonth()].slice(0, 3) + ' ' + b.getFullYear()
             : histMode === 'month' ? MONTHS[a.getMonth()] + ' ' + a.getFullYear() : String(a.getFullYear());
   $('hist-title').textContent = title;
@@ -1508,57 +1832,140 @@ function loadHist(){
     var buckets = [], i, map = {};
     r.days.forEach(function(d){ map[d[0]] = d; });
     if (histMode === 'year') {
-      for (i = 0; i < 12; i++) buckets.push({ label: MONTHS[i].slice(0, 3).toUpperCase(), pv: 0, load: 0, dis: 0, imp: 0, n: 0 });
+      var curMo = new Date().getFullYear() === a.getFullYear() ? new Date().getMonth() : -1;
+      for (i = 0; i < 12; i++) buckets.push({ label: MONTHS[i].slice(0, 3).toUpperCase(), full: MONTHS[i] + ' ' + a.getFullYear(), date: 0, isNow: i === curMo, pv: 0, load: 0, dis: 0, imp: 0, n: 0 });
       r.days.forEach(function(d){ var k = buckets[Math.floor(d[0] / 100) % 100 - 1]; k.pv += d[1]; k.load += d[2]; k.dis += d[4]; k.imp += d[5]; k.n++; });
     } else {
       for (var t = new Date(a); t <= b; t.setDate(t.getDate() + 1)) {
-        var d = map[ymd(t)];
+        var yd = ymd(t), d = map[yd];
+        var fl = (yd === todayY ? 'Today · ' : WDAYS[t.getDay()].slice(0, 3) + ', ') + t.getDate() + ' ' + MONTHS[t.getMonth()].slice(0, 3);
         buckets.push({ label: histMode === 'week' ? WDAYS[t.getDay()].slice(0, 3).toUpperCase() : String(t.getDate()),
+                       sub: histMode === 'week' ? String(t.getDate()) : '', full: fl, date: yd, isNow: yd === todayY,
                        pv: d ? d[1] : 0, load: d ? d[2] : 0, dis: d ? d[4] : 0, imp: d ? d[5] : 0, n: d ? 1 : 0 });
       }
     }
     var tot = { pv: 0, load: 0, dis: 0, imp: 0 }, days = 0;
-    buckets.forEach(function(k){ tot.pv += k.pv; tot.load += k.load; tot.dis += k.dis; tot.imp += k.imp; });
-    days = r.days.filter(function(d){ return d[2] > 0.1; }).length;
+    buckets.forEach(function(k){ tot.pv += k.pv; tot.load += k.load; tot.dis += k.dis; tot.imp += k.imp; if (k.n && (k.load > 0.1 || k.pv > 0.1)) days += k.n; });
     var self = tot.load > 0 ? 100 * (1 - tot.imp / tot.load) : 100;
     tiles('hist-tiles', [
       [kwh(tot.pv), 'Solar Made'], [kwh(tot.load), 'House Used'], [kwh(tot.dis), 'From Battery'],
       [days ? (tot.pv / days).toFixed(1) + '<small>kWh</small>' : ND, 'Solar Per Day (Avg)'],
       [days ? Math.round(self) + '<small>%</small>' : ND, 'Self-Powered']
     ]);
+    histBuckets = buckets; histHave = days; histFirst = r.first;
     drawBars(buckets, days, r.first);
     if (r.offline) { $('hist-empty').style.display = 'block'; $('hist-empty').textContent = histOffline(); }
   });
 }
-function NARROW_H(){ return window.innerWidth < 760 ? 240 : 400; }
+function NARROW_H(){ return window.innerWidth < 760 ? 250 : 400; }
+var histGeo = null;
 function drawBars(bk, have, first){
   var svg = $('hist-bars'), H = NARROW_H(), i;
-  if (window.innerWidth >= 760) { svg.style.height = '0px'; H = Math.max(160, svg.parentNode.clientHeight - 44); }   /* fill the card, never overflow */
+  if (window.innerWidth >= 760) { svg.style.height = '0px'; H = Math.max(160, svg.parentNode.clientHeight - 48); }
   svg.style.height = H + 'px';
-  var top = 30, bottom = H - 30; fit(svg, H);
+  var top = 30, bottom = H - (histMode === 'week' ? 36 : 30); fit(svg, H);
   $('hist-empty').style.display = have ? 'none' : 'block';
   $('hist-empty').textContent = first ? 'No Data Recorded Here · History Starts ' + fromYmd(first).getDate() + ' ' + MONTHS[fromYmd(first).getMonth()] + ' ' + fromYmd(first).getFullYear()
                                       : 'No Data Recorded Yet';
-  var hi = 1; bk.forEach(function(k){ hi = Math.max(hi, k.pv, k.load, k.dis); });
+  var active = HSERIES.filter(function(sr){ return !HHIDE[sr.k]; });
+  if (!active.length) active = [HSERIES[0]];
+  var hi = 1, pvSum = 0, pvDays = 0;
+  bk.forEach(function(k){
+    active.forEach(function(sr){ hi = Math.max(hi, k[sr.k]); });
+    if (k.n && k.pv > 0.1) { pvSum += k.pv; pvDays++; }
+  });
   var step = hi <= 10 ? 2 : hi <= 25 ? 5 : hi <= 100 ? 20 : hi <= 250 ? 50 : 100;
-  hi = Math.ceil(hi / step) * step;
+  hi = Math.ceil((hi + step * 0.1) / step) * step;
   function y(v){ return (top + (hi - v) / hi * (bottom - top)); }
-  var s = '', v, n = bk.length, slot = (W - PADL - PADR) / n, bw = Math.min(26, slot / 4);
-  for (v = 0; v <= hi + 1e-9; v += step)
-    s += '<line x1="' + PADL + '" x2="' + (W - PADR) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v ? '#23262d' : '#5b616d') + '"/>' +
-         '<text class="ax" x="' + (PADL - 10) + '" y="' + (y(v) + 5) + '" text-anchor="end">' + v + '</text>';
+  var n = bk.length || 1, slot = (W - PADL - PADR) / n;
+  var nb = active.length, gap = n > 14 ? 1 : 2.5, bw = Math.min(26, Math.max(3, (slot * (n > 14 ? 0.78 : 0.68) - gap * (nb - 1)) / nb));
+  histGeo = { top: top, bottom: bottom, slot: slot, n: n };
+
+  var s = '<defs>' +
+    '<linearGradient id="gh-pv" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd56b"/><stop offset="100%" stop-color="#e89f24"/></linearGradient>' +
+    '<linearGradient id="gh-load" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dcc5ff"/><stop offset="100%" stop-color="#9668e8"/></linearGradient>' +
+    '<linearGradient id="gh-dis" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#58e89a"/><stop offset="100%" stop-color="#22ad62"/></linearGradient>' +
+    '<linearGradient id="gh-imp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8bbcff"/><stop offset="100%" stop-color="#4582e6"/></linearGradient>' +
+    '</defs>';
+  for (var v = 0; v <= hi + 1e-9; v += step)
+    s += '<line x1="' + PADL + '" x2="' + (W - PADR) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="' + (v ? '#1f232b' : '#4c525f') + '"/>' +
+         '<text class="ax" x="' + (PADL - 10) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end">' + v + '</text>';
   s += '<text class="ax" x="' + (PADL - 10) + '" y="14" text-anchor="end">kWh</text>';
+  /* hover/pin column highlight */
+  s += '<rect id="hist-hi" x="0" y="' + top + '" width="' + (slot - 4).toFixed(1) + '" height="' + (bottom - top) + '" rx="8" fill="rgba(255,255,255,.055)" style="display:none"/>';
   for (i = 0; i < n; i++) {
     var k = bk[i], cx = PADL + slot * (i + .5);
-    [[k.pv, C.pv], [k.load, C.load], [k.dis, C.bat]].forEach(function(b, j){
-      var x = cx + (j - 1.5) * bw + 1, h = b[0] > 0 ? Math.max(2, bottom - y(b[0])) : 0;
-      if (h) s += '<rect x="' + x.toFixed(1) + '" y="' + (bottom - h).toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + b[1] + '"/>';
+    if (k.isNow) s += '<rect x="' + (PADL + slot * i + 3).toFixed(1) + '" y="' + top + '" width="' + Math.max(4, slot - 6).toFixed(1) + '" height="' + (bottom - top) + '" rx="8" fill="rgba(255,201,77,.045)"/>';
+    var totW = nb * bw + (nb - 1) * gap, x0 = cx - totW / 2, maxV = 0, visX0 = 1e9, visX1 = -1e9;
+    active.forEach(function(sr, j){
+      var val = k[sr.k]; if (val > maxV) maxV = val;
+      var x = x0 + j * (bw + gap), h = val > 0.02 ? Math.max(3, bottom - y(val)) : 0;
+      if (h) {
+        if (x < visX0) visX0 = x;
+        if (x + bw > visX1) visX1 = x + bw;
+        s += '<rect x="' + x.toFixed(1) + '" y="' + (bottom - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(4, bw / 2).toFixed(1) + '" fill="url(#' + sr.g + ')"/>';
+      }
     });
-    if ((NARROW ? n <= 7 : n <= 12) && k.n && k.pv > 0) s += '<text class="ax" x="' + cx + '" y="' + (y(Math.max(k.pv, k.load, k.dis)) - 8) + '" text-anchor="middle" style="fill:#c4c8cf">' + k.pv.toFixed(1) + '</text>';
-    if (!NARROW || n <= 12 || i % 5 === 0) s += '<text class="ax" x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle">' + (NARROW && n === 7 ? k.label.charAt(0) : k.label) + '</text>';
+    if ((NARROW ? n <= 7 : n <= 12) && k.n && maxV > 0.1) {
+      var topVal = !HHIDE.pv && k.pv > 0.1 ? k.pv : maxV, lx = visX1 > visX0 ? (visX0 + visX1) / 2 : cx;
+      s += '<text class="ax" x="' + lx.toFixed(1) + '" y="' + (y(maxV) - 7).toFixed(1) + '" text-anchor="middle" style="fill:#c4c8cf;font-size:' + (NARROW ? 10 : 12.5) + 'px">' + topVal.toFixed(1) + '</text>';
+    }
+    if (!NARROW || n <= 12 || i % 5 === 0 || k.isNow) {
+      var axStyle = k.isNow ? ' style="fill:#ffc94d;font-weight:600"' : '';
+      s += '<text class="ax" x="' + cx.toFixed(1) + '" y="' + (H - (histMode === 'week' ? 16 : 6)) + '" text-anchor="middle"' + axStyle + '>' + (NARROW && n === 7 ? k.label.slice(0, 3) : k.label) + '</text>';
+      if (histMode === 'week' && k.sub) s += '<text class="ax" x="' + cx.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle" style="fill:' + (k.isNow ? '#ffc94d' : '#5f6570') + ';font-size:' + (NARROW ? 9.5 : 11) + 'px">' + k.sub + '</text>';
+    }
+  }
+  /* daily average solar reference line */
+  if (pvDays >= 2 && !HHIDE.pv) {
+    var avgPv = pvSum / pvDays, ay = y(avgPv);
+    s += '<line x1="' + PADL + '" x2="' + (W - PADR) + '" y1="' + ay.toFixed(1) + '" y2="' + ay.toFixed(1) + '" stroke="rgba(255,201,77,.36)" stroke-dasharray="4 4"/>' +
+         '<text class="ax" x="' + (W - PADR - 4) + '" y="' + (ay - 5).toFixed(1) + '" text-anchor="end" style="fill:#c9a653;font-size:' + (NARROW ? 9.5 : 11.5) + 'px">Avg Solar ' + avgPv.toFixed(1) + ' kWh</text>';
   }
   svg.innerHTML = s;
+  if (histPin >= 0 && histPin < bk.length) showHistTip(histPin, true);
 }
+function showHistTip(idx, pinned){
+  var bk = histBuckets, tip = $('hist-tip'), hi = $('hist-hi'), svg = $('hist-bars');
+  if (!bk.length || idx < 0 || idx >= bk.length || !histGeo) return;
+  var k = bk[idx];
+  if (!k.n && !pinned) { hideHistTip(false); return; }
+  if (hi) { hi.setAttribute('x', (PADL + histGeo.slot * idx + 2).toFixed(1)); hi.style.display = ''; }
+  var self = k.load > 0.05 ? Math.max(0, Math.min(100, Math.round(100 * (1 - k.imp / k.load)))) : 100;
+  var html = '<div class="tip-hd"><b>' + k.full + '</b>' + (pinned ? '<span class="tip-x" id="hist-tip-x">&times;</span>' : '') + '</div>' +
+    '<div class="tip-row"><span><i style="background:#ffc94d"></i>Solar Made</span><em>' + k.pv.toFixed(1) + ' kWh</em></div>' +
+    '<div class="tip-row"><span><i style="background:#d4b8ff"></i>House Used</span><em>' + k.load.toFixed(1) + ' kWh</em></div>' +
+    '<div class="tip-row"><span><i style="background:#3ddc84"></i>From Battery</span><em>' + k.dis.toFixed(1) + ' kWh</em></div>' +
+    '<div class="tip-row"><span><i style="background:#6ea8ff"></i>Grid Import</span><em>' + k.imp.toFixed(1) + ' kWh</em></div>' +
+    '<div class="tip-row sep"><span>Self-Powered</span><em>' + (k.n ? self + '%' : 'No Data') + '</em></div>' +
+    (pinned && k.date && k.n ? '<span class="tip-go" id="hist-tip-go">Inspect Day &#8250;</span>' : '');
+  tip.innerHTML = html; tip.className = 'tip' + (pinned ? ' pin' : ''); tip.style.display = 'block';
+  var r = svg.getBoundingClientRect(), card = tip.parentNode.getBoundingClientRect();
+  var cx = r.left + (PADL + histGeo.slot * (idx + 0.5)) / W * r.width;
+  var left = cx - card.left + 16;
+  if (left + tip.offsetWidth > card.width - 8) left = cx - card.left - tip.offsetWidth - 16;
+  tip.style.left = Math.max(8, Math.min(card.width - tip.offsetWidth - 8, left)) + 'px';
+  var tx = $('hist-tip-x'); if (tx) tx.onclick = function(e){ e.stopPropagation(); hideHistTip(true); };
+  var tg = $('hist-tip-go'); if (tg) tg.onclick = function(e){ e.stopPropagation(); dayRef = fromYmd(k.date); dayRef.setHours(12, 0, 0, 0); loadedDay = 0; show(PAGES.indexOf('day')); };
+}
+function hideHistTip(clearPin){
+  if (clearPin) histPin = -1;
+  if (histPin >= 0 && !clearPin) return;
+  var hi = $('hist-hi'); if (hi) hi.style.display = 'none';
+  $('hist-tip').style.display = 'none';
+}
+(function(){
+  var svg = $('hist-bars');
+  function idxAt(clientX){
+    if (!histGeo) return -1;
+    var r = svg.getBoundingClientRect(), x = (clientX - r.left) * W / r.width;
+    if (x < PADL || x > W - PADR) return -1;
+    return Math.min(histGeo.n - 1, Math.max(0, Math.floor((x - PADL) / histGeo.slot)));
+  }
+  svg.addEventListener('mousemove', function(e){ if (histPin < 0) { var i = idxAt(e.clientX); if (i >= 0) showHistTip(i, false); else hideHistTip(false); } }, false);
+  svg.addEventListener('mouseleave', function(){ hideHistTip(false); }, false);
+  svg.addEventListener('click', function(e){ var i = idxAt(e.clientX); if (i < 0) { hideHistTip(true); return; } if (histPin === i) hideHistTip(true); else { histPin = i; showHistTip(i, true); } }, false);
+})();
 
 /* ================= DETAILS ================= */
 /* Live cards from /api/now; charts of the selected day from /api/day "x"
@@ -1615,6 +2022,7 @@ function renderDetails(d){
       stW(g.w < -20 ? 'BUYING' : g.w > 20 ? 'SELLING' : 'POWER', g.w) + imp
     : '<div class="st"><span>STATUS</span><b class="off">Grid Off</b></div>' + imp;
   $('d-gridline').innerHTML = 'Mode <em>' + tc(g.mode_label || (g.up ? 'Connected to grid' : 'Not connected to grid')) + '</em>' +
+    (g.buy_active && g.buy_since_ts > 0 ? ' · Bought <em>' + (g.buy_kwh || 0).toFixed(1) + ' ' + (Math.abs((g.buy_kwh || 0) - 1) < 0.05 ? 'unit' : 'units') + ' since ' + clock12(new Date(g.buy_since_ts)) + '</em>' : '') +
     (g.up ? '' : ' · House Running On Battery / Solar');
   var Q = [['pv', 'SOLAR'], ['load', 'HOUSE'], ['charge', 'BATTERY IN'], ['discharge', 'BATTERY OUT'], ['import', 'GRID IMPORT']];
   var c = t.counter || {}, measured = t.basis === 'measured';
@@ -2001,7 +2409,7 @@ $('upd-no').onclick = function(){ $('upd').style.display = 'none'; };
 
 function showGear(){ $('gear').style.display = $('dots').style.display = CFG.app ? 'inline-block' : 'none'; }
 /* About: ⋮ in the header (phone), "About" in Settings (TV remote) */
-var aboutOpen = false;
+var aboutOpen = false, batModalOpen = false, bmPts = [], bmGeo = null, bmIdx = -1, bmDrag = false, bmCloseT = null;
 function openAbout(){ aboutOpen = true;
   $('about-ver').textContent = (CFG.version ? 'Version ' + CFG.version : '') +
     (lastNow && lastNow.server_version ? (CFG.version ? ' · ' : '') + 'Server ' + lastNow.server_version : ''); $('about').style.display = '-webkit-flex'; $('about').style.display = 'flex'; }
@@ -2009,6 +2417,193 @@ function closeAbout(){ aboutOpen = false; $('about').style.display = 'none'; }
 $('dots').onclick = openAbout;
 $('about-close').onclick = closeAbout;
 $('about').onclick = function(e){ if (e.target === this) closeAbout(); };
+
+/* ================= 24-HOUR BATTERY MODAL ================= */
+function openBatModal(){
+  var m = $('batmodal');
+  if (bmCloseT) { clearTimeout(bmCloseT); bmCloseT = null; }
+  batModalOpen = true;
+  m.style.display = '-webkit-flex'; m.style.display = 'flex';
+  setTimeout(function(){ if (batModalOpen) m.className = 'open'; }, 16);
+  var b = lastNow && lastNow.battery;
+  $('bm-sub').textContent = b ? 'Now ' + b.soc + '%' + (b.capacity_kwh > 0 ? ' · ' + (b.soc / 100 * b.capacity_kwh).toFixed(1) + ' / ' + b.capacity_kwh.toFixed(0) + ' kWh' : '') : '';
+  $('bm-empty').style.display = 'block'; $('bm-empty').textContent = 'Loading Last 24 Hours…';
+  $('bm-svg').innerHTML = ''; $('bm-stats').innerHTML = '';
+  var now = new Date(), yest = new Date(now.getTime() - 864e5);
+  var nowMin = now.getHours() * 60 + now.getMinutes();
+  var resA = null, resB = null, done = 0;
+  function finish(){
+    if (++done < 2) return;
+    if (!batModalOpen) return;
+    var pts = [];
+    if (resA && resA.points) {
+      resA.points.forEach(function(p){ if (p[0] >= nowMin) pts.push({ off: p[0] - 1440 - nowMin, m: p[0], day: 'Yesterday', p: p }); });
+    }
+    if (resB && resB.points) {
+      resB.points.forEach(function(p){ if (p[0] <= nowMin + 2) pts.push({ off: p[0] - nowMin, m: p[0], day: 'Today', p: p }); });
+    }
+    bmPts = pts;
+    if (!pts.length) {
+      $('bm-empty').style.display = 'block';
+      $('bm-empty').textContent = (resB && resB.offline) ? histOffline() : 'No 24-Hour History Recorded Yet';
+      $('bm-read').textContent = 'Connect a history server to view 24-hour battery trends';
+      return;
+    }
+    $('bm-empty').style.display = 'none';
+    drawBat24(nowMin);
+    bmSeekIdx(pts.length - 1);
+  }
+  get('/api/day?d=' + ymdDash(yest) + '&x=0', function(e, r){ resA = e ? null : r; finish(); });
+  get('/api/day?d=' + ymdDash(now) + '&x=0', function(e, r){ resB = e ? null : r; finish(); });
+}
+function closeBatModal(){
+  if (!batModalOpen) return;
+  batModalOpen = false;
+  var m = $('batmodal');
+  m.className = '';
+  bmCloseT = setTimeout(function(){ if (!batModalOpen) m.style.display = 'none'; }, 240);
+}
+function drawBat24(nowMin){
+  var pts = bmPts, svg = $('bm-svg');
+  var rect = svg.getBoundingClientRect(), bw = Math.max(300, Math.round(rect.width) || 800), bh = window.innerWidth < 760 ? 185 : 230;
+  svg.setAttribute('viewBox', '0 0 ' + bw + ' ' + bh);
+  var narrow = bw < 520, pl = narrow ? 40 : 48, pr = 12, top = 14, bottom = bh - 24;
+  var disKwh = 0, chgKwh = 0, minS = 101, maxS = -1, peakDraw = 0, peakChg = 0, maxPwr = 1000;
+  for (var i = 0; i < pts.length; i++) {
+    var q = pts[i].p, bat = q[3], sc = q[5];
+    if (sc < minS) minS = sc; if (sc > maxS) maxS = sc;
+    if (bat > 20) { disKwh += bat / 60000; if (bat > peakDraw) peakDraw = bat; }
+    if (bat < -20) { chgKwh += (-bat) / 60000; if (-bat > peakChg) peakChg = -bat; }
+    if (Math.abs(bat) > maxPwr) maxPwr = Math.abs(bat);
+  }
+  $('bm-stats').innerHTML =
+    '<div class="bm-st"><span>24H RANGE</span><b>' + minS + '<small>%</small> – ' + maxS + '<small>%</small></b></div>' +
+    '<div class="bm-st"><span>DISCHARGED</span><b>' + disKwh.toFixed(1) + '<small>kWh</small></b></div>' +
+    '<div class="bm-st"><span>CHARGED</span><b>' + chgKwh.toFixed(1) + '<small>kWh</small></b></div>' +
+    '<div class="bm-st"><span>PEAK DRAW</span><b>' + (peakDraw >= 1000 ? (peakDraw / 1000).toFixed(1) + '<small>kW</small>' : Math.round(peakDraw) + '<small>W</small>') + '</b></div>';
+
+  function x(off){ return pl + (bw - pl - pr) * (off + 1440) / 1440; }
+  function ySoc(v){ return top + (100 - Math.max(0, Math.min(100, v))) / 100 * (bottom - top); }
+  bmGeo = { w: bw, h: bh, pl: pl, pr: pr, top: top, bottom: bottom };
+  var res = lastNow && lastNow.battery && lastNow.battery.reserve != null ? lastNow.battery.reserve : 10;
+
+  var s = '<defs>' +
+    '<clipPath id="cp-bm"><rect x="' + pl + '" y="' + (top - 4) + '" width="' + (bw - pl - pr) + '" height="' + (bottom - top + 8) + '"/></clipPath>' +
+    '<linearGradient id="gbm-soc" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3ddc84" stop-opacity=".34"/><stop offset="100%" stop-color="#3ddc84" stop-opacity=".02"/></linearGradient>' +
+    '</defs>';
+  [0, 25, 50, 75, 100].forEach(function(v){
+    var yy = ySoc(v).toFixed(1);
+    s += '<line x1="' + pl + '" x2="' + (bw - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + (v === 0 ? '#3f4552' : '#1b1f27') + '"/>';
+    if (!narrow || v % 50 === 0) s += '<text class="ax" x="' + (pl - 8) + '" y="' + (+yy + 4) + '" text-anchor="end">' + v + '%</text>';
+  });
+  if (res > 0 && res < 50) s += '<line x1="' + pl + '" x2="' + (bw - pr) + '" y1="' + ySoc(res).toFixed(1) + '" y2="' + ySoc(res).toFixed(1) + '" stroke="#3c4250" stroke-dasharray="2 4"/>';
+
+  /* time ticks every 4h (or 6h on narrow screens) aligned to whole clock hours */
+  var stepM = narrow ? 360 : 240;
+  var firstTickOff = Math.ceil((-1440 + nowMin) / stepM) * stepM - nowMin;
+  for (var off = firstTickOff; off <= 0; off += stepM) {
+    if (off < -1440) continue;
+    var tx = x(off), clockM = ((nowMin + off) % 1440 + 1440) % 1440, isMid = clockM === 0;
+    s += '<line x1="' + tx.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y1="' + top + '" y2="' + bottom + '" stroke="' + (isMid ? '#383e4b' : '#1b1f27') + '"' + (isMid ? ' stroke-dasharray="3 3"' : '') + '/>';
+    var lbl = isMid ? '12 AM' : minLabel(clockM).replace(':00', '');
+    s += '<text class="ax" x="' + tx.toFixed(1) + '" y="' + (bh - 5) + '" text-anchor="' + (tx < pl + 24 ? 'start' : tx > bw - pr - 24 ? 'end' : 'middle') + '">' + lbl + '</text>';
+  }
+  s += '<g clip-path="url(#cp-bm)">';
+  /* subtle battery power bars in the lower 36% band: orange-red = discharging, sky-blue = charging */
+  var pBand = (bottom - top) * 0.34, bin = Math.max(4, Math.round(1440 / (narrow ? 72 : 120)));
+  for (var b0 = -1440; b0 < 0; b0 += bin) {
+    var sumB = 0, cntB = 0;
+    for (var j = 0; j < pts.length; j++) { if (pts[j].off >= b0 && pts[j].off < b0 + bin) { sumB += pts[j].p[3]; cntB++; } }
+    if (!cntB) continue;
+    var avgB = sumB / cntB;
+    if (Math.abs(avgB) < 60) continue;
+    var bh2 = Math.min(pBand, Math.abs(avgB) / maxPwr * pBand);
+    var bx = x(b0), bw2 = Math.max(1.5, x(b0 + bin) - bx - 1);
+    s += '<rect x="' + bx.toFixed(1) + '" y="' + (bottom - bh2).toFixed(1) + '" width="' + bw2.toFixed(1) + '" height="' + bh2.toFixed(1) +
+         '" rx="1.5" fill="' + (avgB > 0 ? 'rgba(255,138,92,.36)' : 'rgba(56,189,248,.36)') + '"/>';
+  }
+  /* smooth SoC curve + emerald gradient fill */
+  var seg = [], prevOff = -9999;
+  function flushBm(){
+    if (seg.length < 2) { seg = []; return; }
+    var pd = smoothPath(seg);
+    s += '<path d="' + pd + ' L' + seg[seg.length - 1][0].toFixed(1) + ' ' + bottom + ' L' + seg[0][0].toFixed(1) + ' ' + bottom + ' Z" fill="url(#gbm-soc)"/>';
+    s += '<path d="' + pd + '" fill="none" stroke="#3ddc84" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    seg = [];
+  }
+  var stepI = pts.length > 500 ? Math.max(1, Math.floor(pts.length / 360)) : 1;
+  for (var k = 0; k < pts.length; k += stepI) {
+    var pt = pts[k];
+    if (prevOff > -9000 && pt.off - prevOff > 15) flushBm();
+    seg.push([x(pt.off), ySoc(pt.p[5])]);
+    prevOff = pt.off;
+  }
+  if (pts.length && (pts.length - 1) % stepI !== 0) seg.push([x(pts[pts.length - 1].off), ySoc(pts[pts.length - 1].p[5])]);
+  flushBm();
+  s += '</g>';
+  s += '<line id="bm-xh" x1="0" x2="0" y1="' + top + '" y2="' + bottom + '" stroke="#e9ecf1" stroke-width="1.3" stroke-dasharray="3 3" style="display:none"/>' +
+       '<circle id="bm-dot" cx="0" cy="0" r="5" fill="#3ddc84" stroke="#0e1015" stroke-width="2.5" style="display:none"/>';
+  svg.innerHTML = s;
+}
+function bmSeekIdx(idx){
+  if (!bmPts.length || !bmGeo) return;
+  idx = Math.max(0, Math.min(bmPts.length - 1, idx));
+  bmIdx = idx;
+  var it = bmPts[idx], q = it.p;
+  var px = bmGeo.pl + (bmGeo.w - bmGeo.pl - bmGeo.pr) * (it.off + 1440) / 1440;
+  var py = bmGeo.top + (100 - Math.max(0, Math.min(100, q[5]))) / 100 * (bmGeo.bottom - bmGeo.top);
+  var xh = $('bm-xh'), dot = $('bm-dot');
+  if (xh) { xh.setAttribute('x1', px.toFixed(1)); xh.setAttribute('x2', px.toFixed(1)); xh.style.display = ''; }
+  if (dot) { dot.setAttribute('cx', px.toFixed(1)); dot.setAttribute('cy', py.toFixed(1)); dot.style.display = ''; }
+  var cap = CFG.capacity_kwh > 0 ? CFG.capacity_kwh : (lastNow && lastNow.battery ? lastNow.battery.capacity_kwh : 0);
+  var kwhTxt = cap > 0 ? ' (' + (q[5] / 100 * cap).toFixed(1) + ' kWh)' : '';
+  var batLbl = q[3] > 30 ? 'Out ' + watts(q[3]) : q[3] < -30 ? 'In ' + watts(q[3]) : 'Idle';
+  var batCol = q[3] > 30 ? '#ff8a5c' : q[3] < -30 ? '#38bdf8' : '#8b909a';
+  $('bm-read').innerHTML =
+    '<span class="bm-when">' + it.day + ' · ' + minLabel(it.m) + '</span>' +
+    '<span class="bm-vals">' +
+      '<span class="bm-v"><i style="background:#3ddc84"></i>Charge<em>' + q[5] + '%' + kwhTxt + '</em></span>' +
+      '<span class="bm-v"><i style="background:' + batCol + '"></i>Battery<em>' + batLbl + '</em></span>' +
+      '<span class="bm-v"><i style="background:#d4b8ff"></i>House<em>' + watts(q[2]) + '</em></span>' +
+      (q[1] > 20 ? '<span class="bm-v"><i style="background:#ffc94d"></i>Solar<em>' + watts(q[1]) + '</em></span>' : '') +
+      (q[4] < -20 ? '<span class="bm-v"><i style="background:#6ea8ff"></i>Grid<em>' + watts(q[4]) + '</em></span>' : '') +
+    '</span>';
+}
+function bmSeekClientX(clientX){
+  if (!bmPts.length || !bmGeo) return;
+  var r = $('bm-svg').getBoundingClientRect();
+  var sx = (clientX - r.left) * bmGeo.w / r.width;
+  var off = ((sx - bmGeo.pl) / (bmGeo.w - bmGeo.pl - bmGeo.pr)) * 1440 - 1440;
+  var best = 0, bd = 1e9;
+  for (var i = 0; i < bmPts.length; i++) { var dd = Math.abs(bmPts[i].off - off); if (dd < bd) { bd = dd; best = i; } }
+  bmSeekIdx(best);
+}
+(function(){
+  var svg = $('bm-svg');
+  svg.addEventListener('mousedown', function(e){ bmDrag = true; bmSeekClientX(e.clientX); e.preventDefault(); }, false);
+  svg.addEventListener('mousemove', function(e){ bmSeekClientX(e.clientX); }, false);
+  document.addEventListener('mouseup', function(){ bmDrag = false; }, false);
+  svg.addEventListener('touchstart', function(e){ if (e.touches.length === 1) { bmDrag = true; bmSeekClientX(e.touches[0].clientX); e.preventDefault(); } }, false);
+  svg.addEventListener('touchmove', function(e){ if (bmDrag && e.touches.length === 1) { bmSeekClientX(e.touches[0].clientX); e.preventDefault(); } }, false);
+  svg.addEventListener('touchend', function(){ bmDrag = false; }, false);
+})();
+$('soc-open').onclick = openBatModal;
+$('battery').style.cursor = 'pointer';
+$('battery').onclick = openBatModal;
+$('bm-close').onclick = closeBatModal;
+$('batmodal').onclick = function(e){ if (e.target === this) closeBatModal(); };
+
+/* Android / TV / browser Back handler: unwinds modals, Settings, pinned tooltips, and tabs cleanly before exiting */
+window.onBackPress = function(){
+  if (aboutOpen) { closeAbout(); return true; }
+  if ($('capdlg').style.display === 'flex' || $('capdlg').style.display === '-webkit-flex') { closeCap(); return true; }
+  if (batModalOpen) { closeBatModal(); return true; }
+  if (setupOpen) { if (CFG.configured) { closeSetup(); return true; } return false; }
+  if (crossPin != null) { hideCross(true); return true; }
+  if (histPin >= 0) { hideHistTip(true); return true; }
+  if (page !== 0) { show(0); setRow('tabs'); return true; }
+  return false;
+};
 /* launch splash, in the app only (the page is loaded from the APK) */
 (function(){
   if (location.protocol !== 'file:') return;
@@ -2079,7 +2674,18 @@ function hints(){
 }
 document.addEventListener('keydown', function(e){
   var k = e.keyCode;
+  if (k === 27 || (k === 8 && !(document.activeElement && document.activeElement.tagName === 'INPUT'))) {
+    if (window.onBackPress && window.onBackPress()) e.preventDefault();
+    return;
+  }
   if (!((k >= 37 && k <= 40) || k === 13 || k === 23)) return;
+  if (batModalOpen) {
+    e.preventDefault();
+    if (k === 37) bmSeekIdx(bmIdx - 15);
+    else if (k === 39) bmSeekIdx(bmIdx + 15);
+    else if (k === 13 || k === 23 || k === 38 || k === 40) closeBatModal();
+    return;
+  }
   if (aboutOpen) { e.preventDefault(); if (k === 13 || k === 23 || k === 38 || k === 40) closeAbout(); return; }
   if (setupOpen) {
     var ae = document.activeElement, typing = ae && ae.tagName === 'INPUT' && ae.type !== 'range';
@@ -2112,7 +2718,7 @@ document.addEventListener('keydown', function(e){
 $('day-keys').addEventListener('click', function(e){ var t = e.target.closest ? e.target.closest('.key') : null;
   if (!t && e.target.parentNode && e.target.parentNode.className && String(e.target.parentNode.className).indexOf('key') === 0) t = e.target.parentNode;
   if (t) toggleSeries(t.getAttribute('data-k')); }, false);
-$('day-reset').onclick = resetZoom; $('det-reset').onclick = resetZoom;
+$('det-reset').onclick = resetZoom;
 [].forEach.call(document.querySelectorAll('.arr'), function(a){ a.onclick = function(){ step(+a.getAttribute('data-step')); }; });
 
 /* redraw the current page when the screen size changes (phone rotation) */

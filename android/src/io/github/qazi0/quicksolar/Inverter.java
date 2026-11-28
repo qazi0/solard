@@ -33,6 +33,9 @@ final class Inverter {
     private int tid;
     private int reserveOn = 10, reserveOff = 10, chargeLimit = -1;   // -1: the inverter doesn't report it
     private int portMode = -1, loadCtrlMode = -1, loadCtrlSwitch = -1, loadCtrlSoc = -1;
+    private boolean buyActive;
+    private long buySinceTs, buyLowTs, buyPrevTs;
+    private double buyKwh, buyPrevW;
     private boolean haveReserve;
     private double batEma;
     private boolean emaInit;
@@ -291,6 +294,21 @@ final class Inverter {
         double emptyH = batEma > 30 && capacityKwh > 0 ? usable * 1000.0 / batEma : -1;
         double fullH = batEma < -30 && capacityKwh > 0 ? toFull * 1000.0 / -batEma : -1;
         long now = System.currentTimeMillis();
+        double impW = gridW < 0 ? -gridW : 0;
+        if (impW > 100.0) {
+            if (!buyActive) { buyActive = true; buySinceTs = now; buyKwh = 0; buyPrevTs = now; buyPrevW = impW; buyLowTs = 0; }
+            else {
+                double dt = buyPrevTs > 0 ? (now - buyPrevTs) / 1000.0 : 0;
+                if (dt > 0 && dt <= 60.0) buyKwh += (buyPrevW + impW) / 2.0 * dt / 3600000.0;
+                buyPrevTs = now; buyPrevW = impW; buyLowTs = 0;
+            }
+        } else if (buyActive) {
+            double dt = buyPrevTs > 0 ? (now - buyPrevTs) / 1000.0 : 0;
+            if (dt > 0 && dt <= 60.0 && impW > 0) buyKwh += (buyPrevW + impW) / 2.0 * dt / 3600000.0;
+            buyPrevTs = now; buyPrevW = impW;
+            if (buyLowTs == 0) buyLowTs = now;
+            else if (now - buyLowTs >= 180000L) { buyActive = false; buySinceTs = 0; buyKwh = 0; buyLowTs = 0; }
+        }
 
         StringBuilder j = new StringBuilder(4096);
         j.append(String.format(Locale.US, "{\"ok\":1,\"ts\":%d,\"age_s\":0,\"err\":\"\",\"source\":\"inverter\",", now));
@@ -300,8 +318,9 @@ final class Inverter {
         j.append(String.format(Locale.US, "\"home_w\":%d,\"backup_w\":%d,\"load_w\":%d,\"dc_net_w\":%d,\"loss_w\":%.0f,",
             houseW, backupW, loadW, ppv + batW - gridW, ppv + batVi - gridW - houseW));
         j.append(String.format(Locale.US, "\"grid\":{\"w\":%d,\"mode\":%d,\"mode_label\":\"%s\",\"up\":%s,\"v\":%.1f,\"a\":%.1f,\"hz\":%.2f,"
-            + "\"inv_port_w\":%d,\"import_total_kwh\":%.1f},",
-            gridW, gridMode, label(GRID_MODES, gridMode), gridMode == 1 ? "true" : "false", vgrid, igrid, fgrid, pgrid, eImpTotal));
+            + "\"inv_port_w\":%d,\"import_total_kwh\":%.1f,\"buy_active\":%s,\"buy_since_ts\":%d,\"buy_kwh\":%.2f},",
+            gridW, gridMode, label(GRID_MODES, gridMode), gridMode == 1 ? "true" : "false", vgrid, igrid, fgrid, pgrid, eImpTotal,
+            buyActive ? "true" : "false", buyActive ? buySinceTs : 0L, buyActive ? buyKwh : 0.0));
         String[] lcModes = { "Disabled", "Switch", "Time", "Off-Grid Cutoff" };
         String[] ptModes = { "Generator", "Smart Load", "Backup" };
         boolean lightOn = backupMode == 1 || vout > 180.0 || backupW > 10 || gridMode == 1;

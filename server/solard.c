@@ -122,6 +122,9 @@ static int port_mode = -1;                       /* 45300: 0 generator, 1 smart/
 static int load_ctrl_mode = -1;                  /* 47595: 0 off, 1 switch, 2 time, 3 off-grid cutoff */
 static int load_ctrl_switch = -1;                /* 47596: load control switch state */
 static int load_ctrl_soc = -1;                   /* 47597: backup/heavy load cutoff SoC % */
+static int buy_active;                           /* 1 while actively buying (> 100 W) from the grid */
+static long long buy_since_ts, buy_low_ts, buy_prev_ts;
+static double buy_kwh, buy_prev_w;
 static double bat_ema = 0;                       /* battery power averaged over ~5 min, W */
 static int ema_init = 0;
 static char last_err[160] = "starting";
@@ -608,9 +611,75 @@ static int load_recs(int date, rec2_t *out, int max) {
     return k;
 }
 
+static void seed_buy_session(int date) {
+    if (ntoday <= 0 || today_recs[ntoday - 1].grid >= -100) return;
+    int low = 0, start_min = today_recs[ntoday - 1].t, start_date = date;
+    double kwh = 0;
+    for (int i = ntoday - 1; i >= 0; i--) {
+        if (today_recs[i].grid < -100) {
+            low = 0; start_min = today_recs[i].t;
+            kwh += (-today_recs[i].grid) / 60000.0;
+        } else if (++low >= 3) break;
+    }
+    /* if the session was already running at midnight, walk back into yesterday */
+    if (start_min <= 2) {
+        int yday, ymin;
+        local_parts(now_ms() - 86400000LL, &yday, &ymin);
+        rec2_t *yr = malloc(sizeof(rec2_t) * MAX_REC);
+        if (yr) {
+            int yn = load_recs(yday, yr, MAX_REC);
+            low = 0;
+            for (int i = yn - 1; i >= 0; i--) {
+                if (yr[i].grid < -100) {
+                    low = 0; start_min = yr[i].t; start_date = yday;
+                    kwh += (-yr[i].grid) / 60000.0;
+                } else if (++low >= 3) break;
+            }
+            free(yr);
+        }
+    }
+    struct tm tm; memset(&tm, 0, sizeof tm);
+    tm.tm_year = start_date / 10000 - 1900; tm.tm_mon = start_date / 100 % 100 - 1; tm.tm_mday = start_date % 100;
+    tm.tm_hour = start_min / 60; tm.tm_min = start_min % 60; tm.tm_isdst = -1;
+    long long utc_s;
+    if (utc_off_min != -9999) {
+        int y = start_date / 10000, m = start_date / 100 % 100, d = start_date % 100;
+        y -= m <= 2;
+        long long era = (y >= 0 ? y : y - 399) / 400, yoe = y - era * 400;
+        long long doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;
+        long long doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        utc_s = (era * 146097 + doe - 719468) * 86400LL + start_min * 60LL - (long long)utc_off_min * 60LL;
+    } else {
+        utc_s = (long long)mktime(&tm);
+    }
+    buy_active = 1; buy_since_ts = utc_s * 1000LL; buy_kwh = kwh;
+    buy_low_ts = 0; buy_prev_ts = 0; buy_prev_w = 0;
+}
+
+static void update_buy_session(const reading_t *n) {
+    double imp = n->grid_w < 0 ? -n->grid_w : 0;
+    if (imp > 100.0) {
+        if (!buy_active) {
+            buy_active = 1; buy_since_ts = n->ts; buy_kwh = 0;
+            buy_prev_ts = n->ts; buy_prev_w = imp; buy_low_ts = 0;
+        } else {
+            double dt = buy_prev_ts ? (n->ts - buy_prev_ts) / 1000.0 : 0;
+            if (dt > 0 && dt <= GAP_S) buy_kwh += (buy_prev_w + imp) / 2.0 * dt / 3600000.0;
+            buy_prev_ts = n->ts; buy_prev_w = imp; buy_low_ts = 0;
+        }
+    } else if (buy_active) {
+        double dt = buy_prev_ts ? (n->ts - buy_prev_ts) / 1000.0 : 0;
+        if (dt > 0 && dt <= GAP_S && imp > 0) buy_kwh += (buy_prev_w + imp) / 2.0 * dt / 3600000.0;
+        buy_prev_ts = n->ts; buy_prev_w = imp;
+        if (!buy_low_ts) buy_low_ts = n->ts;
+        else if (n->ts - buy_low_ts >= 180000LL) { buy_active = 0; buy_since_ts = 0; buy_kwh = 0; buy_low_ts = 0; }
+    }
+}
+
 static void load_today(int date) {
     today_date = date;
     ntoday = load_recs(date, today_recs, MAX_REC);
+    if (!buy_active) seed_buy_session(date);
 }
 
 static short s16r(double v) { v += v >= 0 ? .5 : -.5; return (short)(v > 32767 ? 32767 : v < -32767 ? -32767 : v); }
@@ -700,6 +769,7 @@ static void record(const reading_t *n) {
     if (minute != acc.min) { flush_minute(); acc.min = minute; save_state(); }
     accumulate(n);
     integrate(n, date, minute);
+    update_buy_session(n);
 
     day_t *d = day_get(date, 1);
     if (n->soc < d->soc_min) d->soc_min = n->soc;
@@ -1090,9 +1160,10 @@ static void api_now(int fd) {
               r->house_w, r->backup_w, r->load_w, r->ppv + r->bat_w - r->grid_w,
               r->ppv + r->bat_vi_w - r->grid_w - r->house_w);
     sb_printf(&b, "\"grid\":{\"w\":%d,\"mode\":%d,\"mode_label\":\"%s\",\"up\":%s,\"v\":%.1f,\"a\":%.1f,\"hz\":%.2f,"
-              "\"inv_port_w\":%d,\"import_total_kwh\":%.1f},",
+              "\"inv_port_w\":%d,\"import_total_kwh\":%.1f,\"buy_active\":%s,\"buy_since_ts\":%lld,\"buy_kwh\":%.2f},",
               r->grid_w, r->grid_mode, LABEL(GRID_MODES, r->grid_mode), r->grid_mode == 1 ? "true" : "false",
-              r->vgrid, r->igrid, r->fgrid, r->pgrid, r->e_imp_total);
+              r->vgrid, r->igrid, r->fgrid, r->pgrid, r->e_imp_total,
+              buy_active ? "true" : "false", buy_active ? buy_since_ts : 0LL, buy_active ? buy_kwh : 0.0);
     {
         static const char *const LC_MODES[] = { "Disabled", "Switch", "Time", "Off-Grid Cutoff" };
         static const char *const PT_MODES[] = { "Generator", "Smart Load", "Backup" };

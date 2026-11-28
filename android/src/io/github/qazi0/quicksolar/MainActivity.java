@@ -9,6 +9,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
@@ -102,6 +103,15 @@ public final class MainActivity extends Activity {
         Thread t = poller;
         poller = null;
         if (t != null) t.interrupt();
+    }
+
+    @Override public void onBackPressed() {
+        if (web == null) { super.onBackPressed(); return; }
+        web.evaluateJavascript("(function(){return window.onBackPress?window.onBackPress():false;})()", new ValueCallback<String>() {
+            public void onReceiveValue(String v) {
+                if (!"true".equals(v)) MainActivity.super.onBackPressed();
+            }
+        });
     }
 
     /** Answers the bundled page's API calls. */
