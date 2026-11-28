@@ -32,6 +32,7 @@ final class Inverter {
     private DatagramSocket dsock;
     private int tid;
     private int reserveOn = 10, reserveOff = 10, chargeLimit = -1;   // -1: the inverter doesn't report it
+    private int portMode = -1, loadCtrlMode = -1, loadCtrlSwitch = -1, loadCtrlSoc = -1;
     private boolean haveReserve;
     private double batEma;
     private boolean emaInit;
@@ -60,6 +61,16 @@ final class Inverter {
                 if (v[2] <= 100) reserveOff = v[2];
                 try { int[] u = read(47760, 1); if (u[0] >= 10 && u[0] <= 100) chargeLimit = u[0]; }   // SoC upper limit
                 catch (IOException ignored) { }                                                        // not reported: 100 %
+                try { int[] p = read(45300, 1); if (p[0] <= 2) portMode = p[0]; }                      // 0 gen, 1 smart load, 2 backup
+                catch (IOException ignored) { }
+                try {
+                    int[] lc = read(47595, 3);                                                         // load control mode, switch, cutoff SoC
+                    if (lc[0] <= 3) {
+                        loadCtrlMode = lc[0];
+                        loadCtrlSwitch = lc[1] <= 1 ? lc[1] : -1;
+                        loadCtrlSoc = lc[2] <= 100 ? lc[2] : -1;
+                    }
+                } catch (IOException ignored) { }
                 haveReserve = true;
             }
             int[] r = read(35100, 125);
@@ -248,6 +259,7 @@ final class Inverter {
         double vgrid = volt10(u16(r, B, 35121)), igrid = volt10(u16(r, B, 35122)), fgrid = s16(r, B, 35123) / 100.0;
         int pgrid = s16(r, B, 35125), gridMode = u16(r, B, 35136), invTotalW = s16(r, B, 35138), gridW = s16(r, B, 35140);
         double vout = volt10(u16(r, B, 35145)), iout = volt10(u16(r, B, 35146)), fout = s16(r, B, 35147) / 100.0;
+        int backupMode = u16(r, B, 35148);
         int pout = s16(r, B, 35150);
         int backupW = s16(r, B, 35170), loadW = s16(r, B, 35172), upsLoad = u16(r, B, 35173);
         int tAir = s16(r, B, 35174), tMod = s16(r, B, 35175), tInv = s16(r, B, 35176);
@@ -290,6 +302,23 @@ final class Inverter {
         j.append(String.format(Locale.US, "\"grid\":{\"w\":%d,\"mode\":%d,\"mode_label\":\"%s\",\"up\":%s,\"v\":%.1f,\"a\":%.1f,\"hz\":%.2f,"
             + "\"inv_port_w\":%d,\"import_total_kwh\":%.1f},",
             gridW, gridMode, label(GRID_MODES, gridMode), gridMode == 1 ? "true" : "false", vgrid, igrid, fgrid, pgrid, eImpTotal));
+        String[] lcModes = { "Disabled", "Switch", "Time", "Off-Grid Cutoff" };
+        String[] ptModes = { "Generator", "Smart Load", "Backup" };
+        boolean lightOn = backupMode == 1 || vout > 180.0 || backupW > 10 || gridMode == 1;
+        boolean heavyOn = lightOn, shed = false;
+        if (loadCtrlMode == 3) {
+            if (gridMode == 1) { heavyOn = true; shed = false; }
+            else if (loadCtrlSoc >= 0 && soc <= loadCtrlSoc) { heavyOn = false; shed = true; }
+            else { heavyOn = lightOn; shed = false; }
+        } else if (loadCtrlMode == 1 && loadCtrlSwitch >= 0) {
+            heavyOn = loadCtrlSwitch == 1; shed = !heavyOn;
+        } else if (gridMode == 1) {
+            heavyOn = true;
+        }
+        j.append(String.format(Locale.US, "\"loads\":{\"light_on\":%s,\"heavy_on\":%s,\"shed\":%s,\"control_mode\":%d,"
+            + "\"control_mode_label\":\"%s\",\"control_switch\":%d,\"cutoff_soc\":%d,\"port_mode\":%d,\"port_mode_label\":\"%s\"},",
+            lightOn ? "true" : "false", heavyOn ? "true" : "false", shed ? "true" : "false",
+            loadCtrlMode, label(lcModes, loadCtrlMode), loadCtrlSwitch, loadCtrlSoc, portMode, label(ptModes, portMode)));
         j.append(String.format(Locale.US, "\"battery\":{\"w\":%d,\"w_vi\":%.0f,\"w_avg\":%.0f,\"v\":%.1f,\"a\":%.1f,\"soc\":%d,\"soh\":%d,\"temp\":%s,"
             + "\"mode\":\"%s\",\"capacity_kwh\":%.1f,\"reserve\":%d,\"stored_kwh\":%.2f,\"usable_kwh\":%.2f,"
             + "\"hours_to_empty\":%.2f,\"hours_to_full\":%.2f,\"charge_limit\":%s,",

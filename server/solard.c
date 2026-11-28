@@ -94,6 +94,7 @@ typedef struct {
     /* AC output (back-up port) and loads */
     double vout, iout, fout;
     int pout;                   /* backup_p1 */
+    int backup_mode;            /* 35148 load_mode_l1: 1 = back-up output active */
     int backup_w, load_w;       /* backup_ptotal, load_ptotal */
     int house_w;                /* house load = inverter AC output + grid import (see poll_inverter) */
     int ups_load;
@@ -117,6 +118,10 @@ typedef struct {
 
 static reading_t cur;
 static int reserve_on = 10, reserve_off = 10;    /* % the inverter keeps back */
+static int port_mode = -1;                       /* 45300: 0 generator, 1 smart/heavy load, 2 backup */
+static int load_ctrl_mode = -1;                  /* 47595: 0 off, 1 switch, 2 time, 3 off-grid cutoff */
+static int load_ctrl_switch = -1;                /* 47596: load control switch state */
+static int load_ctrl_soc = -1;                   /* 47597: backup/heavy load cutoff SoC % */
 static double bat_ema = 0;                       /* battery power averaged over ~5 min, W */
 static int ema_init = 0;
 static char last_err[160] = "starting";
@@ -733,6 +738,7 @@ static int poll_inverter(void) {
     n.inv_total_w = S16(r, 35138);
     n.grid_w = S16(r, 35140);
     n.vout = volt10(U16(r, 35145)); n.iout = volt10(U16(r, 35146)); n.fout = S16(r, 35147) / 100.0;
+    n.backup_mode = U16(r, 35148);
     n.pout = S16(r, 35150);
     n.backup_w = S16(r, 35170); n.load_w = S16(r, 35172); n.ups_load = U16(r, 35173);
     n.t_air = temp10(S16(r, 35174)); n.t_module = temp10(S16(r, 35175)); n.inv_temp = temp10(S16(r, 35176));
@@ -810,6 +816,12 @@ static void poll_settings(void) {
         if (v[2] <= 100) reserve_off = v[2];
     }
     if (mb_read(47760, 1, v) == 0 && v[0] >= 10 && v[0] <= 100) charge_limit = v[0];   /* SoC upper limit */
+    if (mb_read(45300, 1, v) == 0 && v[0] <= 2) port_mode = v[0];                      /* 0 gen, 1 smart load, 2 backup */
+    if (mb_read(47595, 3, v) == 0 && v[0] <= 3) {                                      /* load control mode, switch, cutoff SoC */
+        load_ctrl_mode = v[0];
+        load_ctrl_switch = v[1] <= 1 ? (int)v[1] : -1;
+        load_ctrl_soc = v[2] <= 100 ? (int)v[2] : -1;
+    }
 }
 
 /* ---------------------------------------------------------------- discovery
@@ -1081,6 +1093,28 @@ static void api_now(int fd) {
               "\"inv_port_w\":%d,\"import_total_kwh\":%.1f},",
               r->grid_w, r->grid_mode, LABEL(GRID_MODES, r->grid_mode), r->grid_mode == 1 ? "true" : "false",
               r->vgrid, r->igrid, r->fgrid, r->pgrid, r->e_imp_total);
+    {
+        static const char *const LC_MODES[] = { "Disabled", "Switch", "Time", "Off-Grid Cutoff" };
+        static const char *const PT_MODES[] = { "Generator", "Smart Load", "Backup" };
+        int light_on = r->backup_mode == 1 || r->vout > 180.0 || r->backup_w > 10 || r->grid_mode == 1;
+        int heavy_on = light_on, shed = 0;
+        if (load_ctrl_mode == 3) {
+            if (r->grid_mode == 1) { heavy_on = 1; shed = 0; }
+            else if (load_ctrl_soc >= 0 && r->soc <= load_ctrl_soc) { heavy_on = 0; shed = 1; }
+            else { heavy_on = light_on; shed = 0; }
+        } else if (load_ctrl_mode == 1 && load_ctrl_switch >= 0) {
+            heavy_on = load_ctrl_switch == 1; shed = !heavy_on;
+        } else if (r->grid_mode == 1) {
+            heavy_on = 1;
+        }
+        sb_printf(&b, "\"loads\":{\"light_on\":%s,\"heavy_on\":%s,\"shed\":%s,\"control_mode\":%d,"
+                  "\"control_mode_label\":\"%s\",\"control_switch\":%d,\"cutoff_soc\":%d,"
+                  "\"port_mode\":%d,\"port_mode_label\":\"%s\"},",
+                  light_on ? "true" : "false", heavy_on ? "true" : "false", shed ? "true" : "false",
+                  load_ctrl_mode, load_ctrl_mode >= 0 && load_ctrl_mode <= 3 ? LC_MODES[load_ctrl_mode] : "Unknown",
+                  load_ctrl_switch, load_ctrl_soc, port_mode,
+                  port_mode >= 0 && port_mode <= 2 ? PT_MODES[port_mode] : "Unknown");
+    }
     sb_printf(&b, "\"battery\":{\"w\":%d,\"w_vi\":%.0f,\"w_avg\":%.0f,\"v\":%.1f,\"a\":%.1f,\"soc\":%d,\"soh\":%d,\"temp\":%s,"
               "\"mode\":\"%s\",\"capacity_kwh\":%.1f,\"reserve\":%d,\"stored_kwh\":%.2f,\"usable_kwh\":%.2f,"
               "\"hours_to_empty\":%.2f,\"hours_to_full\":%.2f,\"charge_limit\":%s,",
