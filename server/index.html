@@ -132,15 +132,18 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
 .legend b{font-size:3.4vh;font-weight:600}
 .legend span{display:block;font-size:1.95vh;color:#a3a8b1;margin-top:1px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.bill-strip{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;-webkit-justify-content:space-between;justify-content:space-between;
-  -webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:1.35vh;padding-top:.95vh;border-top:1px solid #262a32;font-size:1.95vh;color:#a3a8b1;line-height:1.3;cursor:pointer}
+.bill-strip{display:-webkit-flex;display:flex;-webkit-align-items:stretch;align-items:stretch;margin-top:1.15vh;padding-top:.85vh;border-top:1px solid #262a32;cursor:pointer}
+.bill-strip .bcol{-webkit-flex:1;flex:1;min-width:0}
+.bill-strip .bcol + .bcol{border-left:1px solid #262a32;padding-left:14px;margin-left:14px}
+.bill-strip .bk{display:block;font-size:1.5vh;font-weight:600;letter-spacing:1.1px;color:#80858f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bill-strip .bv{display:block;margin-top:.2vh;font-size:1.95vh;color:#c4c8cf;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bill-strip:hover .bv{color:#ffffff}
-.bill-strip .bk{font-size:1.65vh;font-weight:600;letter-spacing:1.2px;color:#80858f;white-space:nowrap;margin-right:10px}
-.bill-strip .bv{color:#c4c8cf;font-weight:500;white-space:nowrap}
 .bill-strip .bv strong{font-weight:600;color:#ffc94d}
+.bill-strip .bv .bprev{font-weight:600;color:#e3e6ea}
 .bill-strip .bv em{font-style:normal;font-weight:600;color:#9cbdf7}
 .bill-strip .bv .bch{color:#6f7683;margin-left:5px}
-.bill-strip .bset{color:#7d828c;font-size:1.85vh}
+.bill-strip .bset{color:#7d828c;font-size:1.8vh}
+.bill-strip.one{-webkit-align-items:baseline;align-items:baseline;-webkit-justify-content:space-between;justify-content:space-between}
 
 /* scene text (SVG) */
 .lbl{font-size:14px;font-weight:600;letter-spacing:1.8px;fill:#8b919c;text-anchor:middle}
@@ -316,14 +319,20 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
   box-shadow:0 24px 64px rgba(0,0,0,.68);-webkit-transform:scale(.94) translateY(10px);transform:scale(.94) translateY(10px);
   -webkit-transition:-webkit-transform .24s cubic-bezier(.16,1,.3,1);transition:transform .24s cubic-bezier(.16,1,.3,1)}
 #billdlg.open .bd-card{-webkit-transform:scale(1) translateY(0);transform:scale(1) translateY(0)}
-.bd-sum{margin-top:14px;background:#0e1015;border:1px solid #20242d;border-radius:14px;padding:13px 16px}
-.bd-top{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:wrap;flex-wrap:wrap}
-.bd-top .bd-big{font-size:26px;font-weight:600;color:#ffc94d;letter-spacing:-.4px}
-.bd-top .bd-u{font-size:15px;font-weight:500;color:#9cbdf7}
-.bd-sub{font-size:12.5px;color:#8b909a;margin-top:3px}
-.bd-tiers{margin-top:10px;padding-top:9px;border-top:1px solid #1e222b;font-size:12.5px;color:#a3a8b1}
-.bd-tier{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;margin:3px 0}
-.bd-tier b{font-weight:500;color:#e3e6ea}
+.bd-sum{margin-top:14px}
+.bd-pair{display:-webkit-flex;display:flex}
+.bd-box{-webkit-flex:1;flex:1;min-width:0;background:#0e1015;border:1px solid #20242d;border-radius:14px;padding:12px 14px}
+.bd-box + .bd-box{margin-left:10px}
+.bd-box.cur{border-color:rgba(255,177,59,.32)}
+.bd-box .bd-k{font-size:10.5px;font-weight:600;letter-spacing:1.1px;color:#80858f;text-transform:uppercase}
+.bd-box.cur .bd-k{color:#ffc94d}
+.bd-box .bd-big{font-size:23px;font-weight:600;color:#f3f4f6;letter-spacing:-.4px;margin-top:3px;line-height:1.15}
+.bd-box.cur .bd-big{color:#ffc94d}
+.bd-box .bd-u{font-size:13px;font-weight:500;color:#9cbdf7;margin-top:2px}
+.bd-sub{font-size:11.5px;color:#8b909a;margin-top:4px;line-height:1.35}
+.bd-tiers{margin-top:8px;padding-top:8px;border-top:1px solid #1e222b;font-size:11.5px;color:#a3a8b1}
+.bd-tier{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;margin:2px 0}
+.bd-tier b{font-weight:500;color:#e3e6ea;margin-left:8px;white-space:nowrap}
 .bd-form{margin-top:14px}
 .bd-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:10px 0;border-top:1px solid #20242d}
 .bd-row:first-child{border-top:0;padding-top:2px}
@@ -554,14 +563,17 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
   .ud-pri{padding:12px 14px;font-size:14.5px} .ud-link,.ud-no{font-size:12.5px;padding:7px 9px}
   #billdlg{padding:12px}
   #billdlg .bd-card{padding:18px 14px 16px;border-radius:18px}
-  .bd-top .bd-big{font-size:22px} .bd-row{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .bd-pair{-webkit-flex-direction:column;flex-direction:column}
+  .bd-box + .bd-box{margin:8px 0 0}
+  .bd-box .bd-big{font-size:21px} .bd-row{-webkit-flex-wrap:wrap;flex-wrap:wrap}
   .bd-pills{margin-top:8px}
   .tou-row{padding-bottom:8px;border-bottom:1px solid #1b1f28}
   .tou-row:last-of-type{padding-bottom:0;border-bottom:0}
   .tou-row input[type=time]{width:116px;font-size:12px} .tou-row input[type=number]{width:68px;font-size:12.5px;margin-top:6px}
   .tou-row .tou-sep{margin:0 5px} .tou-row .tou-u,.tou-row .tou-del{margin-top:6px}
-  .bill-strip{margin-top:14px;padding-top:11px;font-size:13.5px}
-  .bill-strip .bk{font-size:11.5px} .bill-strip .bset{font-size:13px}
+  .bill-strip{margin-top:14px;padding-top:11px}
+  .bill-strip .bcol + .bcol{padding-left:10px;margin-left:10px}
+  .bill-strip .bk{font-size:10px;letter-spacing:.8px} .bill-strip .bv{font-size:13.5px;margin-top:3px} .bill-strip .bset{font-size:12.5px}
   #day-power{height:190px !important}
   #day-soc{height:96px !important}
   #hist-bars{height:240px !important}
@@ -2690,7 +2702,7 @@ $('about-close').onclick = closeAbout;
 $('about').onclick = function(e){ if (e.target === this) closeAbout(); };
 
 /* ================= BILLING CYCLE & TARIFF ESTIMATOR ================= */
-var billData = null, billModalOpen = false, bdCloseT = null, BD = null;
+var billData = null, prevBillData = null, billModalOpen = false, bdCloseT = null, BD = null;
 var MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function ordDay(d){ var s = ['th','st','nd','rd'], v = d % 100; return d + (s[(v - 20) % 10] || s[v] || s[0]); }
 function fmtShortDate(d){ return d.getDate() + ' ' + MON3[d.getMonth()]; }
@@ -2719,7 +2731,12 @@ function billCycleBounds(billDay, refDate){
   var start = clampDate(y, startM, billDay);
   var next = clampDate(start.getFullYear(), start.getMonth() + 1, billDay);
   var end = new Date(next.getTime() - 86400000);
-  return { start: start, end: end, next: next, fromNum: ymd(start), toNum: ymd(d) };
+  var prevStart = clampDate(start.getFullYear(), start.getMonth() - 1, billDay);
+  var prevEnd = new Date(start.getTime() - 86400000);
+  return {
+    start: start, end: end, next: next, fromNum: ymd(start), toNum: ymd(d),
+    prevStart: prevStart, prevEnd: prevEnd, prevFromNum: ymd(prevStart), prevToNum: ymd(prevEnd)
+  };
 }
 function billCycleSub(billDay){
   var b = billCycleBounds(billDay);
@@ -2819,61 +2836,105 @@ function renderBillStrip(){
   if (!el) return;
   var cfg = curBillCfg();
   if (!(cfg.day >= 1 && cfg.day <= 31)) {
+    el.className = 'bill-strip one';
     el.innerHTML = '<span class="bk">BILLING CYCLE</span><span class="bv"><span class="bset">Set bill date &amp; rate &#8250;</span></span>';
     return;
   }
-  var bounds = billCycleBounds(cfg.day);
-  var sinceLbl = fmtShortDate(bounds.start).toUpperCase();
+  var b = billCycleBounds(cfg.day);
+  var prevLbl = (fmtShortDate(b.prevStart) + ' – ' + fmtShortDate(b.prevEnd)).toUpperCase();
+  var curLbl = fmtShortDate(b.start).toUpperCase();
   if (billData && !billData.offline) {
-    var est = calcBill(billData, cfg);
-    var uLbl = est.imp.toFixed(1) + ' ' + (Math.abs(est.imp - 1) < 0.05 ? 'unit' : 'units');
+    var curEst = calcBill(billData, cfg);
     var hasPrice = cfg.rate > 0 || (cfg.touOn && cfg.tou.some(function(x){ return x.r > 0; }));
-    el.innerHTML = '<span class="bk">' + (hasPrice ? 'EST. BILL' : 'BILL CYCLE') + ' &middot; SINCE ' + sinceLbl + '</span>' +
-      '<span class="bv"><em>' + uLbl + '</em>' +
-      (hasPrice ? ' &nbsp;&middot;&nbsp; <strong>' + escHtml(fmtMoney(cfg.cur, est.cost)) + '</strong>' : '') +
-      '<span class="bch">&#8250;</span></span>';
+    var prevVal;
+    if (prevBillData && !prevBillData.offline && prevBillData.days > 0) {
+      var prevEst = calcBill(prevBillData, cfg);
+      prevVal = '<em>' + prevEst.imp.toFixed(1) + ' u</em>' +
+        (hasPrice ? ' &middot; <span class="bprev">' + escHtml(fmtMoney(cfg.cur, prevEst.cost)) + '</span>' : '');
+    } else {
+      prevVal = '<span class="bset">No data</span>';
+    }
+    var curVal = '<em>' + curEst.imp.toFixed(1) + ' u</em>' +
+      (hasPrice ? ' &middot; <strong>' + escHtml(fmtMoney(cfg.cur, curEst.cost)) + '</strong>' : '') +
+      '<span class="bch">&#8250;</span>';
+    el.className = 'bill-strip';
+    el.innerHTML =
+      '<div class="bcol"><span class="bk">PREV BILL &middot; ' + prevLbl + '</span><span class="bv">' + prevVal + '</span></div>' +
+      '<div class="bcol"><span class="bk">CURRENT &middot; SINCE ' + curLbl + '</span><span class="bv">' + curVal + '</span></div>';
   } else if (directMode()) {
-    el.innerHTML = '<span class="bk">BILL CYCLE &middot; SINCE ' + sinceLbl + '</span><span class="bv"><span class="bset">Needs history server &#8250;</span></span>';
+    el.className = 'bill-strip one';
+    el.innerHTML = '<span class="bk">BILL CYCLE &middot; SINCE ' + curLbl + '</span><span class="bv"><span class="bset">Needs history server &#8250;</span></span>';
   } else {
-    el.innerHTML = '<span class="bk">BILL CYCLE &middot; SINCE ' + sinceLbl + '</span><span class="bv"><span class="bset">Loading…</span></span>';
+    el.className = 'bill-strip one';
+    el.innerHTML = '<span class="bk">BILL CYCLE &middot; SINCE ' + curLbl + '</span><span class="bv"><span class="bset">Loading…</span></span>';
   }
 }
 function billDetailNote(){
   var cfg = curBillCfg();
   if (!(cfg.day >= 1 && cfg.day <= 31) || !billData || billData.offline) return '';
-  var bounds = billCycleBounds(cfg.day);
-  var est = calcBill(billData, cfg);
+  var b = billCycleBounds(cfg.day);
+  var curEst = calcBill(billData, cfg);
   var hasPrice = cfg.rate > 0 || (cfg.touOn && cfg.tou.some(function(x){ return x.r > 0; }));
-  return ' · Cycle (since ' + fmtShortDate(bounds.start) + '): <em>' + est.imp.toFixed(1) + ' units' +
-    (hasPrice ? ' · est. ' + escHtml(fmtMoney(cfg.cur, est.cost)) : '') + '</em>';
+  var out = '';
+  if (prevBillData && !prevBillData.offline && prevBillData.days > 0) {
+    var prevEst = calcBill(prevBillData, cfg);
+    out += ' · Prev (' + fmtShortDate(b.prevStart) + '–' + fmtShortDate(b.prevEnd) + '): <em>' + prevEst.imp.toFixed(1) + ' u' +
+      (hasPrice ? ' · ' + escHtml(fmtMoney(cfg.cur, prevEst.cost)) : '') + '</em>';
+  }
+  out += ' · Current (since ' + fmtShortDate(b.start) + '): <em>' + curEst.imp.toFixed(1) + ' u' +
+    (hasPrice ? ' · ' + escHtml(fmtMoney(cfg.cur, curEst.cost)) : '') + '</em>';
+  return out;
+}
+function fetchBillingRange(fromNum, toNum, cb){
+  get('/api/billing?from=' + fromNum + '&to=' + toNum, function(e, r){
+    if (!e && r && r.import_kwh != null) { cb(r); return; }
+    /* fallback for older solard without /api/billing: sum grid import from /api/days */
+    get('/api/days?from=' + fromNum + '&to=' + toNum, function(e2, r2){
+      if (!e2 && r2 && r2.days) {
+        var imp = 0;
+        for (var i = 0; i < r2.days.length; i++) imp += r2.days[i][5] || 0;
+        cb({ from: fromNum, to: toNum, days: r2.days.length, import_kwh: imp, slots: null, offline: !!r2.offline });
+      } else {
+        cb(null);
+      }
+    });
+  });
 }
 function loadBilling(cb){
   var cfg = curBillCfg();
   renderBillStrip();
-  if (!(cfg.day >= 1 && cfg.day <= 31)) { billData = null; if (cb) cb(); return; }
-  var b = billCycleBounds(cfg.day);
-  get('/api/billing?from=' + b.fromNum + '&to=' + b.toNum, function(e, r){
-    if (!e && r && r.import_kwh != null) {
-      billData = r;
-      renderBillStrip();
-      if (billModalOpen) renderBillModalSummary();
-      if (cb) cb();
-      return;
+  if (!(cfg.day >= 1 && cfg.day <= 31)) { billData = null; prevBillData = null; if (cb) cb(); return; }
+  var b = billCycleBounds(cfg.day), done = 0;
+  function finish(){
+    if (++done < 2) return;
+    renderBillStrip();
+    if (billModalOpen) renderBillModalSummary();
+    if (cb) cb();
+  }
+  fetchBillingRange(b.fromNum, b.toNum, function(r){ billData = r; finish(); });
+  fetchBillingRange(b.prevFromNum, b.prevToNum, function(r){ prevBillData = r; finish(); });
+}
+function renderBillCardHtml(title, isCur, data, rangeLbl, cfg){
+  var hasPrice = cfg.rate > 0 || (cfg.touOn && cfg.tou.some(function(x){ return x.r > 0; }));
+  if (!data || data.offline || (!isCur && !(data.days > 0))) {
+    return '<div class="bd-box' + (isCur ? ' cur' : '') + '"><div class="bd-k">' + title + '</div>' +
+      '<div class="bd-big" style="font-size:17px;color:#6c717b;margin-top:8px">No Data</div>' +
+      '<div class="bd-sub">' + rangeLbl + '</div></div>';
+  }
+  var est = calcBill(data, cfg);
+  var h = '<div class="bd-box' + (isCur ? ' cur' : '') + '"><div class="bd-k">' + title + '</div>' +
+    '<div class="bd-big">' + (hasPrice ? escHtml(fmtMoney(cfg.cur, est.cost)) : (est.imp.toFixed(1) + ' units')) + '</div>' +
+    '<div class="bd-u">' + est.imp.toFixed(1) + ' units imported</div>' +
+    '<div class="bd-sub">' + rangeLbl + ' · ' + (data.days || 0) + ' ' + ((data.days || 0) === 1 ? 'day' : 'days') + '</div>';
+  if (cfg.touOn && cfg.tou.length && est.hasSlots) {
+    h += '<div class="bd-tiers">';
+    for (var i = 0; i < est.tiers.length; i++) {
+      var tr = est.tiers[i];
+      h += '<div class="bd-tier"><span>' + escHtml(tr.label) + ' (' + tr.kwh.toFixed(1) + ' u)</span><b>' + escHtml(fmtMoney(cfg.cur, tr.cost)) + '</b></div>';
     }
-    /* fallback for older solard without /api/billing: sum grid import from /api/days */
-    get('/api/days?from=' + b.fromNum + '&to=' + b.toNum, function(e2, r2){
-      if (!e2 && r2 && r2.days) {
-        var imp = 0;
-        for (var i = 0; i < r2.days.length; i++) imp += r2.days[i][5] || 0;
-        billData = { from: b.fromNum, to: b.toNum, days: r2.days.length, import_kwh: imp, slots: null, offline: !!r2.offline };
-      } else {
-        billData = null;
-      }
-      renderBillStrip();
-      if (billModalOpen) renderBillModalSummary();
-      if (cb) cb();
-    });
-  });
+    h += '</div>';
+  }
+  return h + '</div>';
 }
 function renderBillModalSummary(){
   var sum = $('bd-sum');
@@ -2884,28 +2945,19 @@ function renderBillModalSummary(){
     return;
   }
   var b = billCycleBounds(BD.day);
-  $('bd-sub').textContent = fmtShortDate(b.start) + ' – ' + fmtShortDate(b.end) + ' · Resets on ' + ordDay(BD.day);
+  $('bd-sub').textContent = 'Resets on the ' + ordDay(BD.day) + ' of every month';
   if (!billData || billData.offline) {
     sum.style.display = 'block';
-    sum.innerHTML = '<div class="bd-sub">' + (directMode() ? 'Connect a history server (solard) to total units across your billing cycle.' : 'Loading imported units since ' + fmtShortDate(b.start) + '…') + '</div>';
+    sum.innerHTML = '<div class="bd-box"><div class="bd-sub">' + (directMode() ? 'Connect a history server (solard) to total units across your billing cycles.' : 'Loading billing cycles…') + '</div></div>';
     return;
   }
-  var est = calcBill(billData, BD);
-  var hasPrice = BD.rate > 0 || (BD.touOn && BD.tou.some(function(x){ return x.r > 0; }));
-  var h = '<div class="bd-top">' +
-    '<span class="bd-big">' + (hasPrice ? escHtml(fmtMoney(BD.cur, est.cost)) : (est.imp.toFixed(1) + ' units')) + '</span>' +
-    '<span class="bd-u">' + est.imp.toFixed(1) + ' units imported</span></div>' +
-    '<div class="bd-sub">' + (billData.days || 0) + ' ' + ((billData.days || 0) === 1 ? 'day' : 'days') + ' recorded since ' + fmtShortDate(b.start) + ' · Resets ' + fmtShortDate(b.next) + '</div>';
-  if (BD.touOn && BD.tou.length && est.hasSlots) {
-    h += '<div class="bd-tiers">';
-    for (var i = 0; i < est.tiers.length; i++) {
-      var tr = est.tiers[i];
-      h += '<div class="bd-tier"><span>' + escHtml(tr.label) + ' (' + tr.kwh.toFixed(1) + ' u &times; ' + escHtml(BD.cur) + ' ' + tr.rate + ')</span><b>' + escHtml(fmtMoney(BD.cur, tr.cost)) + '</b></div>';
-    }
-    h += '</div>';
-  }
+  var prevRange = fmtShortDate(b.prevStart) + ' – ' + fmtShortDate(b.prevEnd);
+  var curRange = fmtShortDate(b.start) + ' – Now · resets ' + fmtShortDate(b.next);
   sum.style.display = 'block';
-  sum.innerHTML = h;
+  sum.innerHTML = '<div class="bd-pair">' +
+    renderBillCardHtml('Previous Bill', false, prevBillData, prevRange, BD) +
+    renderBillCardHtml('Current Bill', true, billData, curRange, BD) +
+    '</div>';
 }
 function drawBillModalForm(){
   var f = $('bd-form');
@@ -2930,9 +2982,8 @@ function drawBillModalForm(){
     BD.day = (!isNaN(v) && v >= 1 && v <= 31) ? v : 0;
     if (BD.day > 0) {
       var b = billCycleBounds(BD.day);
-      get('/api/billing?from=' + b.fromNum + '&to=' + b.toNum, function(e, r){
-        if (!e && r && r.import_kwh != null) { billData = r; renderBillModalSummary(); }
-      });
+      fetchBillingRange(b.fromNum, b.toNum, function(r){ billData = r; renderBillModalSummary(); });
+      fetchBillingRange(b.prevFromNum, b.prevToNum, function(r){ prevBillData = r; renderBillModalSummary(); });
     }
     renderBillModalSummary();
   };
