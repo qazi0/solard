@@ -573,7 +573,7 @@ html,body{background:#0c0d10;color:#f3f4f6;height:100%;overflow:hidden;
   .tou-row .tou-sep{margin:0 5px} .tou-row .tou-u,.tou-row .tou-del{margin-top:6px}
   .bill-strip{margin-top:14px;padding-top:11px}
   .bill-strip .bcol + .bcol{padding-left:10px;margin-left:10px}
-  .bill-strip .bk{font-size:10px;letter-spacing:.8px} .bill-strip .bv{font-size:13.5px;margin-top:3px} .bill-strip .bset{font-size:12.5px}
+  .bill-strip .bk{font-size:10px;letter-spacing:.6px} .bill-strip .bv{font-size:13px;margin-top:3px} .bill-strip .bset{font-size:12.5px}
   #day-power{height:190px !important}
   #day-soc{height:96px !important}
   #hist-bars{height:240px !important}
@@ -2841,8 +2841,13 @@ function renderBillStrip(){
     return;
   }
   var b = billCycleBounds(cfg.day);
-  var prevLbl = (fmtShortDate(b.prevStart) + ' – ' + fmtShortDate(b.prevEnd)).toUpperCase();
+  var narrow = window.innerWidth < 760;
+  var prevMon = b.prevStart.getMonth() === b.prevEnd.getMonth()
+    ? MON3[b.prevStart.getMonth()].toUpperCase()
+    : (MON3[b.prevStart.getMonth()] + '–' + MON3[b.prevEnd.getMonth()]).toUpperCase();
+  var prevHdr = narrow ? ('PREV &middot; ' + prevMon) : ('PREV BILL &middot; ' + (fmtShortDate(b.prevStart) + '–' + fmtShortDate(b.prevEnd)).toUpperCase());
   var curLbl = fmtShortDate(b.start).toUpperCase();
+  var curHdr = narrow ? ('CURRENT &middot; ' + curLbl + '+') : ('CURRENT &middot; SINCE ' + curLbl);
   if (billData && !billData.offline) {
     var curEst = calcBill(billData, cfg);
     var hasPrice = cfg.rate > 0 || (cfg.touOn && cfg.tou.some(function(x){ return x.r > 0; }));
@@ -2859,8 +2864,8 @@ function renderBillStrip(){
       '<span class="bch">&#8250;</span>';
     el.className = 'bill-strip';
     el.innerHTML =
-      '<div class="bcol"><span class="bk">PREV BILL &middot; ' + prevLbl + '</span><span class="bv">' + prevVal + '</span></div>' +
-      '<div class="bcol"><span class="bk">CURRENT &middot; SINCE ' + curLbl + '</span><span class="bv">' + curVal + '</span></div>';
+      '<div class="bcol"><span class="bk">' + prevHdr + '</span><span class="bv">' + prevVal + '</span></div>' +
+      '<div class="bcol"><span class="bk">' + curHdr + '</span><span class="bv">' + curVal + '</span></div>';
   } else if (directMode()) {
     el.className = 'bill-strip one';
     el.innerHTML = '<span class="bk">BILL CYCLE &middot; SINCE ' + curLbl + '</span><span class="bv"><span class="bset">Needs history server &#8250;</span></span>';
@@ -3139,7 +3144,23 @@ function drawBat24(nowMin){
     s += '<rect x="' + bx.toFixed(1) + '" y="' + (bottom - bh2).toFixed(1) + '" width="' + bw2.toFixed(1) + '" height="' + bh2.toFixed(1) +
          '" rx="1.5" fill="' + (avgB > 0 ? 'rgba(255,138,92,.36)' : 'rgba(56,189,248,.36)') + '"/>';
   }
-  /* smooth SoC curve + emerald gradient fill */
+  /* smooth SoC curve + emerald gradient fill + explicit shading & dashed bridge for signal gaps */
+  var bmGaps = [];
+  for (var gi = 1; gi < pts.length; gi++) {
+    var gp0 = pts[gi - 1], gp1 = pts[gi];
+    if (gp1.off - gp0.off > 10) {
+      bmGaps.push({ a: gp0, b: gp1, mins: Math.round(gp1.off - gp0.off) });
+    }
+  }
+  bmGeo.gaps = bmGaps;
+  for (var gi = 0; gi < bmGaps.length; gi++) {
+    var gg = bmGaps[gi], gx0 = x(gg.a.off), gx1 = x(gg.b.off), gw = gx1 - gx0;
+    s += '<rect x="' + gx0.toFixed(1) + '" y="' + top + '" width="' + Math.max(1, gw).toFixed(1) + '" height="' + (bottom - top) + '" fill="rgba(255,255,255,.045)"/>';
+    s += '<line x1="' + gx0.toFixed(1) + '" x2="' + gx0.toFixed(1) + '" y1="' + top + '" y2="' + bottom + '" stroke="#343946" stroke-dasharray="2 3"/>';
+    s += '<line x1="' + gx1.toFixed(1) + '" x2="' + gx1.toFixed(1) + '" y1="' + top + '" y2="' + bottom + '" stroke="#343946" stroke-dasharray="2 3"/>';
+    s += '<line x1="' + gx0.toFixed(1) + '" y1="' + ySoc(gg.a.p[5]).toFixed(1) + '" x2="' + gx1.toFixed(1) + '" y2="' + ySoc(gg.b.p[5]).toFixed(1) + '" stroke="#3ddc84" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 4"/>';
+    if (gw >= 42) s += '<text class="ax" x="' + ((gx0 + gx1) / 2).toFixed(1) + '" y="' + (top + 14) + '" text-anchor="middle" style="font-size:10px;fill:#6f7683">gap ' + gg.mins + 'm</text>';
+  }
   var seg = [], prevOff = -9999;
   function flushBm(){
     if (seg.length < 2) { seg = []; return; }
@@ -3151,11 +3172,15 @@ function drawBat24(nowMin){
   var stepI = pts.length > 500 ? Math.max(1, Math.floor(pts.length / 360)) : 1;
   for (var k = 0; k < pts.length; k += stepI) {
     var pt = pts[k];
-    if (prevOff > -9000 && pt.off - prevOff > 15) flushBm();
+    if (prevOff > -9000 && pt.off - prevOff > 10) flushBm();
     seg.push([x(pt.off), ySoc(pt.p[5])]);
     prevOff = pt.off;
   }
-  if (pts.length && (pts.length - 1) % stepI !== 0) seg.push([x(pts[pts.length - 1].off), ySoc(pts[pts.length - 1].p[5])]);
+  if (pts.length && (pts.length - 1) % stepI !== 0) {
+    var lastPt = pts[pts.length - 1];
+    if (prevOff > -9000 && lastPt.off - prevOff > 10) flushBm();
+    seg.push([x(lastPt.off), ySoc(lastPt.p[5])]);
+  }
   flushBm();
   s += '</g>';
   s += '<line id="bm-xh" x1="0" x2="0" y1="' + top + '" y2="' + bottom + '" stroke="#e9ecf1" stroke-width="1.3" stroke-dasharray="3 3" style="display:none"/>' +
@@ -3191,6 +3216,20 @@ function bmSeekClientX(clientX){
   var r = $('bm-svg').getBoundingClientRect();
   var sx = (clientX - r.left) * bmGeo.w / r.width;
   var off = ((sx - bmGeo.pl) / (bmGeo.w - bmGeo.pl - bmGeo.pr)) * 1440 - 1440;
+  var gaps = bmGeo.gaps || [];
+  for (var gi = 0; gi < gaps.length; gi++) {
+    var gg = gaps[gi];
+    if (off > gg.a.off + 2 && off < gg.b.off - 2) {
+      var px = Math.max(bmGeo.pl, Math.min(bmGeo.w - bmGeo.pr, sx));
+      var xh = $('bm-xh'), dot = $('bm-dot');
+      if (xh) { xh.setAttribute('x1', px.toFixed(1)); xh.setAttribute('x2', px.toFixed(1)); xh.style.display = ''; }
+      if (dot) dot.style.display = 'none';
+      $('bm-read').innerHTML =
+        '<span class="bm-when">No Data · ' + minLabel(gg.a.m) + ' – ' + minLabel(gg.b.m) + '</span>' +
+        '<span class="bm-vals"><span class="bm-v">Inverter signal gap (' + gg.mins + ' min · ' + gg.a.p[5] + '% &#8594; ' + gg.b.p[5] + '%)</span></span>';
+      return;
+    }
+  }
   var best = 0, bd = 1e9;
   for (var i = 0; i < bmPts.length; i++) { var dd = Math.abs(bmPts[i].off - off); if (dd < bd) { bd = dd; best = i; } }
   bmSeekIdx(best);

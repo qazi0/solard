@@ -746,7 +746,17 @@ static void integrate(const reading_t *n, int date, int minute) {
                 if (yc[Q_LOAD] >= 0 && c[Q_LOAD] > 0.2 && c[Q_LOAD] >= yc[Q_LOAD] - 0.05) ref = yc;
             }
         } else if (dt > 0) d->gap_s += dt;
-        for (q = 0; q < NFILL; q++) d->f[q] += ctr_delta(ref[q], c[q]);
+        for (q = 0; q < NFILL; q++) {
+            double df = ctr_delta(ref[q], c[q]);
+            if (q == Q_IMP) {
+                /* Some GoodWe hybrids leave e_buy_day (35202) near 0 during grid bypass;
+                   counter_load - counter_35199 (AC output) tracks grid bypass to ~0.2 kWh. */
+                double d_load = ctr_delta(ref[Q_LOAD], c[Q_LOAD]);
+                double d_ac   = ctr_delta(ref[Q_EXP],  c[Q_EXP]);
+                if (d_load - d_ac > df + 0.15) df = d_load - d_ac;
+            }
+            d->f[q] += df;
+        }
     }
     if (d->first_min < 0) d->first_min = minute;
     for (q = 0; q < NCTR; q++) d->c[q] = c[q];
